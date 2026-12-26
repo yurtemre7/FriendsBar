@@ -42,6 +42,7 @@ internal sealed class FriendBarsConfig
             + "and effects such as hunger limit it to 80%.");
         Preview = config.Bind(
             Section, "Preview", false,
-            "Also show bars for your own character, to check the look when playing alone.");
+            "For trying the bars alone: also shows your own bar and two pretend friends, who stand near you "
+            + "as capsules. Only you see them.");
     }
 }

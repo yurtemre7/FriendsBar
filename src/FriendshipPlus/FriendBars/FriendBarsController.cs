@@ -15,9 +15,12 @@ internal sealed class FriendBarsController : MonoBehaviour
     // Leaves room for the game's name tag below the bars.
     private const float OverheadGap = 45f;
 
-    private readonly Dictionary<Character, FriendBar> cornerBars = [];
-    private readonly Dictionary<Character, FriendBar> overheadBars = [];
-    private readonly List<Character> listed = [];
+    private readonly Dictionary<IFriend, FriendBar> cornerBars = [];
+    private readonly Dictionary<IFriend, FriendBar> overheadBars = [];
+    private readonly List<IFriend> listed = [];
+
+    private readonly List<PretendFigure> pretendFriends =
+        Enumerable.Range(0, PretendFriend.Count).Select(index => new PretendFigure(index)).ToList();
 
     private FriendBarsConfig config = null!;
     private int failures;
@@ -51,8 +54,7 @@ internal sealed class FriendBarsController : MonoBehaviour
         {
             failures++;
             retryAt = Time.unscaledTime + RetryDelay;
-            Clear(cornerBars);
-            Clear(overheadBars);
+            RemoveAll();
             Plugin.Log.LogError(
                 failures < MaxFailures
                     ? $"Couldn't update friends' stamina bars, trying again soon: {e}"
@@ -65,8 +67,7 @@ internal sealed class FriendBarsController : MonoBehaviour
         GUIManager gui = GUIManager.instance;
         if (gui == null || gui.hudCanvas == null || gui.bar == null || Character.localCharacter == null)
         {
-            Clear(cornerBars);
-            Clear(overheadBars);
+            RemoveAll();
             return;
         }
 
@@ -78,17 +79,28 @@ internal sealed class FriendBarsController : MonoBehaviour
 
     private void FindListed()
     {
+        bool preview = config.Preview.Value;
         listed.Clear();
-        foreach (Character character in PlayerHandler.GetAllPlayerCharacters())
+        listed.AddRange(
+            PlayerHandler.GetAllPlayerCharacters()
+                .Where(character => character != null
+                    && IsReady(character)
+                    && BarRules.IsListed(character.IsLocal, character.IsObserved, preview))
+                .OrderBy(character => character.photonView.OwnerActorNr)
+                .Select(character => new RealFriend(character)));
+
+        foreach (PretendFigure friend in pretendFriends)
         {
-            if (character != null
-                && IsReady(character)
-                && BarRules.IsListed(character.IsLocal, character.IsObserved, config.Preview.Value))
+            if (preview)
             {
-                listed.Add(character);
+                friend.StandNear(Character.localCharacter);
+                listed.Add(friend);
+            }
+            else
+            {
+                friend.Remove();
             }
         }
-        listed.Sort((a, b) => a.photonView.OwnerActorNr.CompareTo(b.photonView.OwnerActorNr));
     }
 
     /// <summary>
@@ -119,7 +131,7 @@ internal sealed class FriendBarsController : MonoBehaviour
             bar.Rect.anchorMin = bar.Rect.anchorMax = bar.Rect.pivot = anchor;
             bar.Rect.anchoredPosition = new Vector2(x, y);
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
-            bar.Show(listed[row], showName: true, config.Percentages.Value);
+            bar.Show(listed[row].Read(), showName: true, config.Percentages.Value);
         }
     }
 
@@ -137,24 +149,28 @@ internal sealed class FriendBarsController : MonoBehaviour
         Camera? uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         float scale = config.Scale.Value;
 
-        foreach (Character character in listed)
+        foreach (IFriend friend in listed)
         {
-            Vector3 position = TagPosition(character);
+            if (!friend.HasOverheadBar)
+            {
+                continue;
+            }
+
+            Vector3 position = friend.TagPosition;
             Vector3 screen = camera!.WorldToScreenPoint(position);
             float distance = Vector3.Distance(camera.transform.position, position);
-            FriendState state = BarRules.StateOf(
-                character.data.dead, character.data.passedOut || character.data.fullyPassedOut);
+            FriendValues values = friend.Read();
 
-            if (!BarRules.ShowsAboveHead(distance, screen.z, config.OverheadRange.Value, state))
+            if (!BarRules.ShowsAboveHead(distance, screen.z, config.OverheadRange.Value, values.State))
             {
-                if (overheadBars.TryGetValue(character, out FriendBar hidden))
+                if (overheadBars.TryGetValue(friend, out FriendBar hidden))
                 {
                     hidden.gameObject.SetActive(false);
                 }
                 continue;
             }
 
-            FriendBar bar = GetOrCreate(overheadBars, character, canvas);
+            FriendBar bar = GetOrCreate(overheadBars, friend, canvas);
             bar.gameObject.SetActive(true);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screen, uiCamera, out Vector2 point);
             // The point is relative to the canvas pivot, wherever that is.
@@ -162,30 +178,14 @@ internal sealed class FriendBarsController : MonoBehaviour
             bar.Rect.pivot = new Vector2(0.5f, 0f);
             bar.Rect.anchoredPosition = point + new Vector2(0f, OverheadGap);
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
-            bar.Show(character, showName: !HasVisibleNameTag(character), config.Percentages.Value);
+            bar.Show(values, showName: !friend.HasVisibleNameTag, config.Percentages.Value);
         }
     }
 
-    private static Vector3 TagPosition(Character character)
-    {
-        IsLookedAt tag = character.GetComponentInChildren<IsLookedAt>(includeInactive: true);
-        return tag != null && tag.playerNamePos != null
-            ? tag.playerNamePos.position
-            : character.Head + Vector3.up;
-    }
-
-    /// <summary>Up close the game already shows the name, so the bar doesn't repeat it.</summary>
-    private static bool HasVisibleNameTag(Character character) =>
-        GUIManager.instance.playerNames.playerNameText.Any(tag =>
-            tag != null
-            && tag.gameObject.activeSelf
-            && tag.characterInteractable != null
-            && tag.characterInteractable.character == character);
-
-    private static FriendBar GetOrCreate(Dictionary<Character, FriendBar> bars, Character character, Canvas canvas)
+    private static FriendBar GetOrCreate(Dictionary<IFriend, FriendBar> bars, IFriend friend, Canvas canvas)
     {
         // A scene change destroys the canvas and the bars with it.
-        if (bars.TryGetValue(character, out FriendBar bar) && bar != null)
+        if (bars.TryGetValue(friend, out FriendBar bar) && bar != null)
         {
             return bar;
         }
@@ -193,28 +193,35 @@ internal sealed class FriendBarsController : MonoBehaviour
         bar = FriendBar.Create(canvas.transform);
         // Drawn first, so the game's own HUD and menus stay on top.
         bar.transform.SetAsFirstSibling();
-        bars[character] = bar;
+        bars[friend] = bar;
         return bar;
     }
 
-    private void RemoveUnlisted(Dictionary<Character, FriendBar> bars, bool visible)
+    private void RemoveUnlisted(Dictionary<IFriend, FriendBar> bars, bool visible)
     {
         if (bars.Count == 0)
         {
             return;
         }
 
-        foreach (Character character in bars.Keys.Where(c => !visible || !listed.Contains(c)).ToList())
+        foreach (IFriend friend in bars.Keys.Where(f => !visible || !listed.Contains(f)).ToList())
         {
-            if (bars[character] != null)
+            if (bars[friend] != null)
             {
-                Destroy(bars[character].gameObject);
+                Destroy(bars[friend].gameObject);
             }
-            bars.Remove(character);
+            bars.Remove(friend);
         }
     }
 
-    private static void Clear(Dictionary<Character, FriendBar> bars)
+    private void RemoveAll()
+    {
+        Clear(cornerBars);
+        Clear(overheadBars);
+        pretendFriends.ForEach(friend => friend.Remove());
+    }
+
+    private static void Clear(Dictionary<IFriend, FriendBar> bars)
     {
         foreach (FriendBar bar in bars.Values)
         {

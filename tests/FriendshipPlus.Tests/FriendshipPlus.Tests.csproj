@@ -8,6 +8,8 @@
   <ItemGroup>
     <!-- Compiled in directly, so the tests run without Unity or the game. -->
     <Compile Include="../../src/FriendshipPlus/FriendBars/BarRules.cs" Link="BarRules.cs" />
+    <Compile Include="../../src/FriendshipPlus/FriendBars/FriendValues.cs" Link="FriendValues.cs" />
+    <Compile Include="../../src/FriendshipPlus/FriendBars/PretendFriend.cs" Link="PretendFriend.cs" />
   </ItemGroup>
 
   <ItemGroup>

@@ -221,35 +221,29 @@ internal sealed class FriendBar : MonoBehaviour
         return text;
     }
 
-    internal void Show(Character character, bool showName, bool showPercentages)
+    internal void Show(FriendValues values, bool showName, bool showPercentages)
     {
-        CharacterData data = character.data;
-        CharacterAfflictions afflictions = character.refs.afflictions;
-        FriendState state = BarRules.StateOf(data.dead, data.passedOut || data.fullyPassedOut);
-
-        group.alpha = state == FriendState.Fine ? 1f : DimmedAlpha;
+        group.alpha = values.State == FriendState.Fine ? 1f : DimmedAlpha;
         nameText.enabled = showName;
-        nameText.text = BarRules.Label(
-            BarRules.DisplayName(character.characterName, character.photonView.Owner?.NickName), state);
+        nameText.text = BarRules.Label(values.Name, values.State);
         percentagesText.enabled = showPercentages;
         percentagesText.text = BarRules.Percentages(
-            data.currentStamina, character.GetMaxStamina(), data.extraStamina, state);
+            values.Stamina, values.MaxStamina, values.Extra, values.State);
 
         float blend = snapToValues ? 1f : Mathf.Min(1f, Time.deltaTime * 10f);
         snapToValues = false;
 
         float barWidth = fullBar.sizeDelta.x;
-        SetFill(stamina, BarRules.FillWidth(data.currentStamina, barWidth, staminaOffset), blend);
-        SetFill(maxStamina, BarRules.FillWidth(character.GetMaxStamina(), barWidth, staminaOffset), blend);
+        SetFill(stamina, BarRules.FillWidth(values.Stamina, barWidth, staminaOffset), blend);
+        SetFill(maxStamina, BarRules.FillWidth(values.MaxStamina, barWidth, staminaOffset), blend);
 
-        float statusSum = afflictions.statusSum;
+        float statusSum = values.StatusSum;
         SetWidth(outline, BarRules.OutlineWidth(statusSum, barWidth));
         overflowLine.gameObject.SetActive(statusSum > 1.005f);
 
-        float petrify = data.petrifyAmount / 100f;
         foreach (StatusSegment segment in segments)
         {
-            float amount = segment.IsPetrify ? petrify : afflictions.GetCurrentStatus(segment.Type);
+            float amount = segment.IsPetrify ? values.Petrify : values.Statuses[(int)segment.Type];
             float width = BarRules.StatusWidth(amount, barWidth, minStatusWidth);
             segment.Rect.gameObject.SetActive(width > 0f);
             segment.Number.enabled = showPercentages;
@@ -257,10 +251,10 @@ internal sealed class FriendBar : MonoBehaviour
             SetWidth(segment.Rect, width == 0f ? 0f : Mathf.Lerp(segment.Rect.sizeDelta.x, width, blend));
         }
 
-        ShowExtra(data.extraStamina * barWidth, barWidth, petrify > 0.01f, blend);
+        ShowExtra(values.Extra * barWidth, barWidth, values.Petrify > 0.01f, blend);
 
-        shield.SetActive(data.isInvincible);
-        campfire.SetActive(!afflictions.canGetHungry);
+        shield.SetActive(values.Shielded);
+        campfire.SetActive(values.SafeFromHunger);
     }
 
     private void ShowExtra(float target, float barWidth, bool petrified, float blend)
