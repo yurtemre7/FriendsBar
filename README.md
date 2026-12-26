@@ -14,7 +14,7 @@ You need PEAK on Windows from Steam. The mod was made for PEAK 3.2.0.
 
 ### 1. Get the mod
 
-There is no public download yet, so either get `yurtemre7-FriendshipPlus-0.1.0.zip` from someone who has it, or [build it yourself](#building).
+Open the [latest release](https://github.com/yurtemre7/FriendshipPlus/releases/latest) and download the zip whose name starts with `yurtemre7-FriendshipPlus` under **Assets**. The "Source code" files don't contain the built mod.
 
 ### 2. Install the mod loader
 
