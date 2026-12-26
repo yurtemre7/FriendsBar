@@ -15,3 +15,7 @@ Without the game installed, the project builds against Unity's public reference 
 `dotnet build -c Release` also creates a Thunderstore package in `artifacts/thunderstore/`.
 
 Created from the [PEAK BepInEx template](https://github.com/PEAKModding/BepInExTemplate).
+
+## License
+
+[MIT](LICENSE)
