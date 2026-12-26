@@ -1,8 +1,8 @@
 using BepInEx;
 using BepInEx.Logging;
-using FriendshipPlus.FriendBars;
+using FriendsBar.FriendBars;
 
-namespace FriendshipPlus;
+namespace FriendsBar;
 
 // Here are some basic resources on code style and naming conventions to help
 // you in your first CSharp plugin!
@@ -15,7 +15,7 @@ namespace FriendshipPlus;
 // For more info, see https://github.com/Hamunii/BepInEx.AutoPlugin
 
 /// <summary>
-/// The BepInEx plugin class of FriendshipPlus.
+/// The BepInEx plugin class of FriendsBar.
 /// </summary>
 [BepInAutoPlugin]
 public partial class Plugin : BaseUnityPlugin

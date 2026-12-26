@@ -1,7 +1,7 @@
 using BepInEx.Configuration;
 using UnityEngine;
 
-namespace FriendshipPlus.FriendBars;
+namespace FriendsBar.FriendBars;
 
 internal sealed class FriendBarsConfig
 {

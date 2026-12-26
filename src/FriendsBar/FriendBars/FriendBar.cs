@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace FriendshipPlus.FriendBars;
+namespace FriendsBar.FriendBars;
 
 /// <summary>
 /// A copy of the game's stamina bar that shows one friend. The game's own <see cref="StaminaBar"/>
@@ -63,7 +63,7 @@ internal sealed class FriendBar : MonoBehaviour
         Transform originalGroup = original.transform.parent;
 
         // Inactive until it's finished, so none of the game's scripts run on the copy.
-        var root = new GameObject("FriendshipPlus friend bar", typeof(RectTransform));
+        var root = new GameObject("FriendsBar friend bar", typeof(RectTransform));
         root.SetActive(false);
         try
         {

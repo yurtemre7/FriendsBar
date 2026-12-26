@@ -1,6 +1,6 @@
 using System;
 
-namespace FriendshipPlus.FriendBars;
+namespace FriendsBar.FriendBars;
 
 /// <summary>
 /// Made-up values for trying the bars alone. They exist only on this screen and are never sent to anyone.
