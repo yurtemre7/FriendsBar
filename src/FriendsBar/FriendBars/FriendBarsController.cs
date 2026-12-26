@@ -4,7 +4,7 @@ using System.Linq;
 using BepInEx;
 using UnityEngine;
 
-namespace FriendshipPlus.FriendBars;
+namespace FriendsBar.FriendBars;
 
 /// <summary>Decides which friends get a bar and where it goes. Only reads game state.</summary>
 internal sealed class FriendBarsController : MonoBehaviour
@@ -28,7 +28,7 @@ internal sealed class FriendBarsController : MonoBehaviour
 
     internal static void Launch(FriendBarsConfig config)
     {
-        var host = new GameObject("FriendshipPlus friend bars") { hideFlags = HideFlags.HideAndDontSave };
+        var host = new GameObject("FriendsBar friend bars") { hideFlags = HideFlags.HideAndDontSave };
         DontDestroyOnLoad(host);
         host.AddComponent<FriendBarsController>().config = config;
     }

@@ -1,4 +1,4 @@
-# Friendship Plus
+# Friends Bar
 
 A [PEAK](https://peak.wiki.gg/) mod that improves co-op features.
 
@@ -15,14 +15,14 @@ You need PEAK on Windows from Steam. The mod was made for PEAK 3.2.0.
 ### The easy way: a mod manager
 
 1. Install a mod manager that supports PEAK, such as the [Thunderstore app](https://www.overwolf.com/app/Thunderstore-Thunderstore_Mod_Manager), and choose PEAK in it.
-2. Open [Friendship Plus on Thunderstore](https://thunderstore.io/c/peak/p/emredev/FriendshipPlus/) and choose **Install with App**. This installs BepInExPack PEAK too.
+2. Open [Friends Bar on Thunderstore](https://thunderstore.io/c/peak/p/emredev/FriendsBar/) and choose **Install with App**. This installs BepInExPack PEAK too.
 3. Start PEAK from the mod manager, not from Steam.
 
 The mod manager also updates and removes the mod, and has an editor for its [settings](#settings). To install by hand instead, follow the steps below.
 
 ### 1. Get the mod
 
-Open the [latest release](https://github.com/yurtemre7/FriendshipPlus/releases/latest) and download the zip whose name starts with `emredev-FriendshipPlus` under **Assets**. The "Source code" files don't contain the built mod.
+Open the [latest release](https://github.com/yurtemre7/FriendshipPlus/releases/latest) and download the zip whose name starts with `emredev-FriendsBar` under **Assets**. The "Source code" files don't contain the built mod.
 
 ### 2. Install the mod loader
 
@@ -36,11 +36,11 @@ PEAK needs BepInEx to load mods. Skip this step if you already use other PEAK mo
 
 `winhttp.dll` and the `BepInEx` folder should now be right next to `PEAK.exe`.
 
-### 3. Install Friendship Plus
+### 3. Install Friends Bar
 
-1. Extract the Friendship Plus zip into another new folder.
+1. Extract the Friends Bar zip into another new folder.
 2. In the game folder, open `BepInEx` and create a folder named `plugins` if there isn't one.
-3. Copy `yurtemre7.FriendshipPlus.dll` from the zip's `plugins` folder into `BepInEx/plugins`.
+3. Copy `yurtemre7.FriendsBar.dll` from the zip's `plugins` folder into `BepInEx/plugins`.
 
 ```
 PEAK/
@@ -49,13 +49,13 @@ PEAK/
 └── BepInEx/
     ├── core/
     └── plugins/
-        └── yurtemre7.FriendshipPlus.dll
+        └── yurtemre7.FriendsBar.dll
 ```
 
 ### 4. Check that it works
 
 1. Start PEAK from Steam.
-2. Open `BepInEx/LogOutput.log` in the game folder. It should contain `Plugin Friendship Plus is loaded!`.
+2. Open `BepInEx/LogOutput.log` in the game folder. It should contain `Plugin Friends Bar is loaded!`.
 3. Join a lobby with a friend. Their bar appears at the top left.
 
 To see the bars without a friend, turn on [Preview](#settings) and start an offline game.
@@ -70,7 +70,7 @@ You aren't in the list, and neither is a friend you're spectating, because the g
 
 ## Settings
 
-Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.FriendshipPlus.cfg` with a text editor such as Notepad. With a mod manager, use its config editor instead. Changes apply the next time you start the game.
+Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.FriendsBar.cfg` with a text editor such as Notepad. With a mod manager, use its config editor instead. Changes apply the next time you start the game.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
@@ -90,29 +90,29 @@ Your settings are kept when you update. The [changelog](CHANGELOG.md) lists what
 
 1. Close PEAK.
 2. Open the mod manager, choose PEAK and your profile, and go to your installed mods.
-3. If Friendship Plus has an update, choose **Update**.
+3. If Friends Bar has an update, choose **Update**.
 4. Start PEAK from the mod manager.
 
 **By hand**
 
 1. Close PEAK. Windows can't replace the file while the game is running.
 2. Download the new zip from the [latest release](https://github.com/yurtemre7/FriendshipPlus/releases/latest) and extract it into a new folder.
-3. Copy `yurtemre7.FriendshipPlus.dll` from the zip's `plugins` folder into `BepInEx/plugins` in the game folder, and choose to replace the old file.
+3. Copy `yurtemre7.FriendsBar.dll` from the zip's `plugins` folder into `BepInEx/plugins` in the game folder, and choose to replace the old file.
 4. Start PEAK.
 
-To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friendship Plus 0.1.0]`.
+To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.2.0]`.
 
 ## Removing
 
 With a mod manager, uninstall the mod there. If you installed it by hand, close PEAK first.
 
-- **Remove the mod:** delete `yurtemre7.FriendshipPlus.dll` from `BepInEx/plugins`.
+- **Remove the mod:** delete `yurtemre7.FriendsBar.dll` from `BepInEx/plugins`.
 - **Remove all mods and BepInEx:** delete `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version` and the `BepInEx` folder from the game folder.
 
 ## Problems
 
 - **There is no `LogOutput.log`:** BepInEx isn't loading. Check that `winhttp.dll` is right next to `PEAK.exe`, not in a subfolder.
-- **The log doesn't mention Friendship Plus:** check that the `.dll` file itself is in `BepInEx/plugins`, not the zip.
+- **The log doesn't mention Friends Bar:** check that the `.dll` file itself is in `BepInEx/plugins`, not the zip.
 - **The mod is loaded but there are no bars:** press F7, since they may be off, and check that a friend is in the lobby.
 - **The bars disappeared after a PEAK update:** look for errors in `LogOutput.log` and [open an issue](https://github.com/yurtemre7/FriendshipPlus/issues) with them.
 - **PEAK crashes when it starts:** the BepInExPack page suggests adding `-dx12` to the launch options.
@@ -127,7 +127,7 @@ Requires the [.NET SDK](https://dotnet.microsoft.com/en-us/download) 10 or newer
 
 The mod uses PEAK's own classes, so it only builds on a computer with the game installed.
 
-`dotnet test tests/FriendshipPlus.Tests` runs the unit tests, which don't need the game.
+`dotnet test tests/FriendsBar.Tests` runs the unit tests, which don't need the game.
 
 `dotnet build -c Release` also creates a Thunderstore package in `artifacts/thunderstore/`.
 
@@ -136,17 +136,17 @@ The mod uses PEAK's own classes, so it only builds on a computer with the game i
 You need a computer with PEAK installed and the project [set up for building](#building). GitHub can't build the mod, because it doesn't have the game's files.
 
 1. Change the code and try it in the game.
-2. Choose the new version number: `0.1.1` for a fix, `0.2.0` for something new. A number can be used only once on Thunderstore.
-3. Set it in `<Version>` in `src/FriendshipPlus/FriendshipPlus.csproj`.
+2. Choose the new version number: `0.2.1` for a fix, `0.3.0` for something new. A number can be used only once on Thunderstore.
+3. Set it in `<Version>` in `src/FriendsBar/FriendsBar.csproj`.
 4. Add an entry at the top of `CHANGELOG.md`. It becomes the text of the GitHub release:
 
    ```
-   ## [0.1.1] - 2027-01-31
+   ## [0.2.1] - 2027-01-31
 
    - Fixed the bars being in the wrong corner.
    ```
 
-5. Run `dotnet test tests/FriendshipPlus.Tests`, then `dotnet build -c Release`.
+5. Run `dotnet test tests/FriendsBar.Tests`, then `dotnet build -c Release`.
 6. Delete the old zip in `package/` and copy the new one there from `artifacts/thunderstore/release/`.
 7. Commit everything and merge it into `main`.
 

@@ -6,7 +6,7 @@ schemaVersion = "0.0.1"
 
 [package]
 namespace = "emredev"
-name = "FriendshipPlus"
+name = "FriendsBar"
 
 [publish]
 repository = "https://thunderstore.io"

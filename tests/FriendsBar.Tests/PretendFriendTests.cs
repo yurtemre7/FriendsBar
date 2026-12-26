@@ -1,7 +1,7 @@
-using FriendshipPlus.FriendBars;
+using FriendsBar.FriendBars;
 using Xunit;
 
-namespace FriendshipPlus.Tests;
+namespace FriendsBar.Tests;
 
 public class PretendFriendTests
 {

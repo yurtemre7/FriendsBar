@@ -1,7 +1,7 @@
 using System.Linq;
 using UnityEngine;
 
-namespace FriendshipPlus.FriendBars;
+namespace FriendsBar.FriendBars;
 
 /// <summary>Someone who can have a bar: a real player or a pretend one.</summary>
 internal interface IFriend
@@ -77,7 +77,7 @@ internal sealed class PretendFigure : IFriend
         if (body == null)
         {
             body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            body.name = "FriendshipPlus pretend friend";
+            body.name = "FriendsBar pretend friend";
             // Nothing can touch it, so it can't affect the game.
             Object.DestroyImmediate(body.GetComponent<Collider>());
             body.GetComponent<Renderer>().sharedMaterial =

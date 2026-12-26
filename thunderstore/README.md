@@ -1,4 +1,4 @@
-# Friendship Plus
+# Friends Bar
 
 See your friends' stamina bars, extra stamina and effects such as hunger or injury, in a corner of the screen, above their heads, or both.
 
@@ -16,6 +16,6 @@ To install by hand, follow the [step-by-step tutorial](https://github.com/yurtem
 
 ## Settings
 
-Start PEAK with the mod once. Then change the settings in your mod manager's config editor, or in `BepInEx/config/yurtemre7.FriendshipPlus.cfg`. Changes apply the next time you start the game.
+Start PEAK with the mod once. Then change the settings in your mod manager's config editor, or in `BepInEx/config/yurtemre7.FriendsBar.cfg`. Changes apply the next time you start the game.
 
 You can choose the corner, the size, the key, how far away bars above heads are shown, and whether numbers are shown. Turn on `Preview` to try the bars alone: it adds two pretend friends that only you can see. All settings are listed [on GitHub](https://github.com/yurtemre7/FriendshipPlus#settings).

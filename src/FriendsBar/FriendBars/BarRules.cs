@@ -1,6 +1,6 @@
 using System;
 
-namespace FriendshipPlus.FriendBars;
+namespace FriendsBar.FriendBars;
 
 public enum BarPlacement
 {
