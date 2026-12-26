@@ -85,7 +85,7 @@ internal sealed class FriendBarsController : MonoBehaviour
             PlayerHandler.GetAllPlayerCharacters()
                 .Where(character => character != null
                     && IsReady(character)
-                    && BarRules.IsListed(character.IsLocal, character.IsObserved, preview))
+                    && BarRules.IsListed(character.IsLocal, character.IsObserved))
                 .OrderBy(character => character.photonView.OwnerActorNr)
                 .Select(character => new RealFriend(character)));
 
@@ -151,11 +151,6 @@ internal sealed class FriendBarsController : MonoBehaviour
 
         foreach (IFriend friend in listed)
         {
-            if (!friend.HasOverheadBar)
-            {
-                continue;
-            }
-
             Vector3 position = friend.TagPosition;
             Vector3 screen = camera!.WorldToScreenPoint(position);
             float distance = Vector3.Distance(camera.transform.position, position);

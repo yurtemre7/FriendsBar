@@ -16,7 +16,7 @@ Press **F7** to step through a list in a screen corner, bars above heads, both a
 | Scale | 0.6 | Size of the bars, where 1 is the size of your own |
 | Overhead range | 30 | How far away bars above heads are shown, in metres |
 | Percentages | true | Shows stamina, extra stamina and effects as numbers. Each effect's percentage is inside its part of the bar. Stamina reads like `64 / 80%  +20%`: 64% of the whole bar is left, effects limit it to 80%, and there is 20% extra |
-| Preview | false | For trying the bars alone: adds your own bar and two pretend friends, who stand near you as capsules only you can see |
+| Preview | false | For trying the bars alone: adds two pretend friends, who stand near you as capsules only you can see |
 
 ## Building
 

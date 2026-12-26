@@ -15,7 +15,7 @@ internal sealed class FriendBar : MonoBehaviour
     internal const float Width = 660f;
     internal const float Height = 172f;
 
-    private const float TextHeight = 40f;
+    private const float TextRowHeight = 40f;
     private const float NameWidth = 340f;
     private const float PercentagesWidth = 260f;
     private const float DimmedAlpha = 0.45f;
@@ -176,11 +176,11 @@ internal sealed class FriendBar : MonoBehaviour
         TextMeshProUGUI text = CreateText(objectName, group.transform, alignment);
         RectTransform rect = text.rectTransform;
         rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
-        rect.pivot = new Vector2(0f, 1f);
-        rect.anchoredPosition = new Vector2(x, 0f);
-        rect.sizeDelta = new Vector2(width, TextHeight);
-        text.fontSize = 30f;
-        text.overflowMode = TextOverflowModes.Ellipsis;
+        rect.pivot = new Vector2(0f, 0.5f);
+        rect.anchoredPosition = new Vector2(x, -TextRowHeight / 2f);
+        // Taller than its row, because text that is too tall for its box isn't drawn at full size, or at all.
+        rect.sizeDelta = new Vector2(width, TextRowHeight * 2f);
+        ShrinkToFit(text, maxSize: 30f);
         return text;
     }
 
@@ -194,11 +194,17 @@ internal sealed class FriendBar : MonoBehaviour
         rect.pivot = new Vector2(0.5f, 0.5f);
         rect.anchoredPosition = Vector2.zero;
         rect.sizeDelta = new Vector2(0f, 8f);
+        ShrinkToFit(text, maxSize: 24f);
+        return text;
+    }
+
+    private static void ShrinkToFit(TextMeshProUGUI text, float maxSize)
+    {
         text.enableAutoSizing = true;
         text.fontSizeMin = 12f;
-        text.fontSizeMax = 24f;
+        text.fontSizeMax = maxSize;
+        // Ellipsis would drop the whole line when the font is taller than the box.
         text.overflowMode = TextOverflowModes.Overflow;
-        return text;
     }
 
     /// <summary>A copy of the game's name tag text, so it has the game's font and outline.</summary>
@@ -211,7 +217,6 @@ internal sealed class FriendBar : MonoBehaviour
         text.rectTransform.localScale = Vector3.one;
         text.enabled = true;
         text.color = Color.white;
-        text.enableAutoSizing = false;
         text.alignment = alignment;
         text.textWrappingMode = TextWrappingModes.NoWrap;
         text.raycastTarget = false;

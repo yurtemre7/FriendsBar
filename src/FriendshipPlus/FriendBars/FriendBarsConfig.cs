@@ -42,7 +42,7 @@ internal sealed class FriendBarsConfig
             + "and effects such as hunger limit it to 80%.");
         Preview = config.Bind(
             Section, "Preview", false,
-            "For trying the bars alone: also shows your own bar and two pretend friends, who stand near you "
+            "For trying the bars alone: adds two pretend friends, who stand near you "
             + "as capsules. Only you see them.");
     }
 }

@@ -51,8 +51,7 @@ public static class BarRules
         placement is BarPlacement.Overhead or BarPlacement.Both;
 
     /// <summary>The observed player is left out because the game's main bar already shows them.</summary>
-    public static bool IsListed(bool isLocal, bool isObserved, bool preview) =>
-        isLocal ? preview : !isObserved;
+    public static bool IsListed(bool isLocal, bool isObserved) => !isLocal && !isObserved;
 
     public static FriendState StateOf(bool dead, bool passedOut) =>
         dead ? FriendState.Dead : passedOut ? FriendState.PassedOut : FriendState.Fine;
@@ -63,10 +62,6 @@ public static class BarRules
         FriendState.Dead => $"{name} (dead)",
         _ => name,
     };
-
-    /// <summary>In an offline game the game may never set a character's name, so use the player's own.</summary>
-    public static string DisplayName(string? name, string? fallback) =>
-        string.IsNullOrWhiteSpace(name) ? fallback ?? "" : name!;
 
     /// <summary>
     /// Everything is a share of the whole bar. Once effects take up part of it, the most stamina the

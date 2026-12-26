@@ -6,9 +6,6 @@ namespace FriendshipPlus.FriendBars;
 /// <summary>Someone who can have a bar: a real player or a pretend one.</summary>
 internal interface IFriend
 {
-    /// <summary>Your own head is behind the camera, so there's nowhere to put a bar.</summary>
-    bool HasOverheadBar { get; }
-
     Vector3 TagPosition { get; }
 
     /// <summary>Up close the game already shows the name, so the bar doesn't repeat it.</summary>
@@ -20,8 +17,6 @@ internal interface IFriend
 /// <summary>Equal when they wrap the same character, so bars can be looked up by friend.</summary>
 internal sealed record RealFriend(Character Character) : IFriend
 {
-    public bool HasOverheadBar => !Character.IsLocal;
-
     public Vector3 TagPosition
     {
         get
@@ -45,7 +40,8 @@ internal sealed record RealFriend(Character Character) : IFriend
         CharacterData data = Character.data;
         CharacterAfflictions afflictions = Character.refs.afflictions;
         return new FriendValues(
-            BarRules.DisplayName(Character.characterName, Character.photonView.Owner?.NickName),
+            // Not set yet while someone is joining.
+            Character.characterName ?? "",
             BarRules.StateOf(data.dead, data.passedOut || data.fullyPassedOut),
             data.currentStamina,
             Character.GetMaxStamina(),
@@ -67,8 +63,6 @@ internal sealed class PretendFigure : IFriend
     private GameObject? body;
 
     internal PretendFigure(int index) => this.index = index;
-
-    public bool HasOverheadBar => true;
 
     public Vector3 TagPosition => body!.transform.position + Vector3.up * 1.5f;
 

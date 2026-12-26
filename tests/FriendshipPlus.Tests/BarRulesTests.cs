@@ -25,13 +25,13 @@ public class BarRulesTests
     }
 
     [Theory]
-    [InlineData(false, false, false, true)] // a friend
-    [InlineData(false, true, false, false)] // the friend being spectated
-    [InlineData(true, true, false, false)] // yourself
-    [InlineData(true, true, true, true)] // yourself with preview on
-    public void Lists_friends_but_not_whoever_the_main_bar_shows(
-        bool isLocal, bool isObserved, bool preview, bool listed) =>
-        Assert.Equal(listed, BarRules.IsListed(isLocal, isObserved, preview));
+    [InlineData(false, false, true)] // a friend
+    [InlineData(false, true, false)] // the friend being spectated
+    [InlineData(true, true, false)] // yourself
+    [InlineData(true, false, false)] // yourself while spectating a friend
+    public void Lists_friends_but_not_you_or_whoever_the_main_bar_shows(
+        bool isLocal, bool isObserved, bool listed) =>
+        Assert.Equal(listed, BarRules.IsListed(isLocal, isObserved));
 
     [Fact]
     public void Dead_wins_over_passed_out()
@@ -112,14 +112,6 @@ public class BarRulesTests
     [Fact]
     public void Dead_friends_have_no_percentages() =>
         Assert.Equal("", BarRules.Percentages(0.5f, 1f, 0f, FriendState.Dead));
-
-    [Theory]
-    [InlineData("Mika", "steam name", "Mika")]
-    [InlineData("", "steam name", "steam name")]
-    [InlineData(null, "steam name", "steam name")]
-    [InlineData(null, null, "")]
-    public void Name_falls_back_while_the_game_has_not_set_one(string? name, string? fallback, string expected) =>
-        Assert.Equal(expected, BarRules.DisplayName(name, fallback));
 
     [Theory]
     [InlineData(0.3f, "30")]
