@@ -1,6 +1,94 @@
 # Friendship Plus
 
-A [PEAK](https://peak.wiki.gg/) mod that improves co-op features. No features are implemented yet.
+A [PEAK](https://peak.wiki.gg/) mod that improves co-op features.
+
+## Friends' stamina bars
+
+See each friend's stamina, extra stamina and effects such as hunger or injury, in a list in a screen corner, above their heads, or both.
+
+Your friends don't need the mod, because PEAK already sends these values to every player. The bars have been tried in the game with pretend friends, but not yet in a lobby with real ones.
+
+## Installing
+
+You need PEAK on Windows from Steam. The mod was made for PEAK 3.2.0.
+
+### 1. Get the mod
+
+There is no public download yet, so either get `yurtemre7-FriendshipPlus-0.1.0.zip` from someone who has it, or [build it yourself](#building).
+
+### 2. Install the mod loader
+
+PEAK needs BepInEx to load mods. Skip this step if you already use other PEAK mods.
+
+1. Close PEAK.
+2. Open [BepInExPack PEAK](https://thunderstore.io/c/peak/p/BepInEx/BepInExPack_PEAK/) and choose **Download**, not **Install with App**.
+3. Extract the zip into a new folder, **not** into the game folder.
+4. In Steam, right-click PEAK and choose **Manage > Browse local files**. This opens the game folder, the one with `PEAK.exe`.
+5. Open the `BepInExPack_PEAK` folder you extracted and move everything **inside** it into the game folder.
+
+`winhttp.dll` and the `BepInEx` folder should now be right next to `PEAK.exe`.
+
+### 3. Install Friendship Plus
+
+1. Extract the Friendship Plus zip into another new folder.
+2. In the game folder, open `BepInEx` and create a folder named `plugins` if there isn't one.
+3. Copy `yurtemre7.FriendshipPlus.dll` from the zip's `plugins` folder into `BepInEx/plugins`.
+
+```
+PEAK/
+├── PEAK.exe
+├── winhttp.dll
+└── BepInEx/
+    ├── core/
+    └── plugins/
+        └── yurtemre7.FriendshipPlus.dll
+```
+
+### 4. Check that it works
+
+1. Start PEAK from Steam.
+2. Open `BepInEx/LogOutput.log` in the game folder. It should contain `Plugin Friendship Plus is loaded!`.
+3. Join a lobby with a friend. Their bar appears at the top left.
+
+To see the bars without a friend, turn on [Preview](#settings) and start an offline game.
+
+## Using it
+
+Press **F7** to step through the corner list, bars above heads, both and off.
+
+Numbers such as `64 / 80%  +20%` mean that 64% of the whole bar is left, effects limit it to 80%, and there is 20% extra stamina. The number on each effect is how much of the bar it takes up, in percent.
+
+You aren't in the list, and neither is a friend you're spectating, because the game's own bar already shows them.
+
+## Settings
+
+Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.FriendshipPlus.cfg` with a text editor such as Notepad. Changes apply the next time you start the game.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Placement | Corner | Corner, Overhead, Both or Off |
+| Switch key | F7 | Steps through the placements |
+| Corner | TopLeft | Which corner holds the list |
+| Scale | 0.6 | Size of the bars, where 1 is the size of your own |
+| Overhead range | 30 | How far away bars above heads are shown, in metres |
+| Percentages | true | Shows the numbers |
+| Preview | false | Adds two pretend friends, who stand near you as capsules only you can see |
+
+## Updating and removing
+
+Close PEAK first.
+
+- **Update:** replace `yurtemre7.FriendshipPlus.dll` in `BepInEx/plugins` with the new one. Your settings are kept.
+- **Remove the mod:** delete that file.
+- **Remove all mods and BepInEx:** delete `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version` and the `BepInEx` folder from the game folder.
+
+## Problems
+
+- **There is no `LogOutput.log`:** BepInEx isn't loading. Check that `winhttp.dll` is right next to `PEAK.exe`, not in a subfolder.
+- **The log doesn't mention Friendship Plus:** check that the `.dll` file itself is in `BepInEx/plugins`, not the zip.
+- **The mod is loaded but there are no bars:** press F7, since they may be off, and check that a friend is in the lobby.
+- **The bars disappeared after a PEAK update:** look for errors in `LogOutput.log` and [open an issue](https://github.com/yurtemre7/FriendshipPlus/issues) with them.
+- **PEAK crashes when it starts:** the BepInExPack page suggests adding `-dx12` to the launch options.
 
 ## Building
 
@@ -10,7 +98,9 @@ Requires the [.NET SDK](https://dotnet.microsoft.com/en-us/download) 10 or newer
 2. If PEAK isn't in the default Steam folder, set `PEAKGameRootDir` in it. If BepInEx is in a mod manager profile, set `PEAKBepInExDir` to that profile's `BepInEx` folder.
 3. Run `dotnet build`. The mod is copied to `BepInEx/plugins/`.
 
-Without the game installed, the project builds against Unity's public reference assemblies only, so code that uses PEAK's own classes won't compile.
+The mod uses PEAK's own classes, so it only builds on a computer with the game installed.
+
+`dotnet test tests/FriendshipPlus.Tests` runs the unit tests, which don't need the game.
 
 `dotnet build -c Release` also creates a Thunderstore package in `artifacts/thunderstore/`.
 

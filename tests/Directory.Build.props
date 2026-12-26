@@ -1,0 +1,9 @@
+<Project>
+  <!-- Tests don't need the mod's build setup. This file stops MSBuild from importing it. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)../artifacts</ArtifactsPath>
+  </PropertyGroup>
+</Project>
