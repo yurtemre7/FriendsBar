@@ -12,6 +12,14 @@ Your friends don't need the mod, because PEAK already sends these values to ever
 
 You need PEAK on Windows from Steam. The mod was made for PEAK 3.2.0.
 
+### The easy way: a mod manager
+
+1. Install a mod manager that supports PEAK, such as the [Thunderstore app](https://www.overwolf.com/app/Thunderstore-Thunderstore_Mod_Manager), and choose PEAK in it.
+2. Open [Friendship Plus on Thunderstore](https://thunderstore.io/c/peak/p/emredev/FriendshipPlus/) and choose **Install with App**. This installs BepInExPack PEAK too.
+3. Start PEAK from the mod manager, not from Steam.
+
+The mod manager also updates and removes the mod, and has an editor for its [settings](#settings). To install by hand instead, follow the steps below.
+
 ### 1. Get the mod
 
 Open the [latest release](https://github.com/yurtemre7/FriendshipPlus/releases/latest) and download the zip whose name starts with `emredev-FriendshipPlus` under **Assets**. The "Source code" files don't contain the built mod.
@@ -62,7 +70,7 @@ You aren't in the list, and neither is a friend you're spectating, because the g
 
 ## Settings
 
-Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.FriendshipPlus.cfg` with a text editor such as Notepad. Changes apply the next time you start the game.
+Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.FriendshipPlus.cfg` with a text editor such as Notepad. With a mod manager, use its config editor instead. Changes apply the next time you start the game.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
@@ -76,7 +84,7 @@ Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.Frie
 
 ## Updating and removing
 
-Close PEAK first.
+With a mod manager, update or remove the mod there. If you installed it by hand, close PEAK first.
 
 - **Update:** replace `yurtemre7.FriendshipPlus.dll` in `BepInEx/plugins` with the new one. Your settings are kept.
 - **Remove the mod:** delete that file.
