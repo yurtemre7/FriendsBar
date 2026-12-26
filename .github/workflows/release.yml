@@ -62,7 +62,8 @@ jobs:
           # The tool was made for an older .NET than the one on the runner.
           DOTNET_ROLL_FORWARD: Major
         run: |
-          page="https://thunderstore.io/api/experimental/package/emredev/FriendshipPlus/$VERSION/"
+          # Thunderstore caches "not found" answers, so each run asks with its own address.
+          page="https://thunderstore.io/api/experimental/package/emredev/FriendshipPlus/$VERSION/?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           if curl -fsS -o /dev/null "$page" 2> /dev/null; then
             echo "::notice::Version $VERSION is already on Thunderstore."
             exit 0
