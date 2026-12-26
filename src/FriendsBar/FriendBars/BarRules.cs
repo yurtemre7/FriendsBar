@@ -25,6 +25,10 @@ public enum FriendState
     Dead,
 }
 
+/// <summary>A place on the screen in pixels, from the bottom left corner.</summary>
+/// <param name="Depth">Distance in front of the camera. Negative means behind it.</param>
+public readonly record struct ScreenSpot(float X, float Y, float Depth);
+
 /// <summary>
 /// The rules for friends' bars that need neither Unity nor the game, so they can be unit tested.
 /// </summary>
@@ -87,9 +91,49 @@ public static class BarRules
     private static int Percent(float amount) =>
         (int)Math.Round(Math.Max(0f, amount) * 100f, MidpointRounding.AwayFromZero);
 
-    /// <param name="depth">Distance in front of the camera. Negative means behind it.</param>
-    public static bool ShowsAboveHead(float distance, float depth, float range, FriendState state) =>
-        state != FriendState.Dead && depth > 0f && distance <= range;
+    public static bool ShowsAboveHead(float distance, float range, FriendState state) =>
+        state != FriendState.Dead && distance <= range;
+
+    /// <summary>
+    /// Where a bar belongs: at the name tag, or lower on the friend while the bar would otherwise be cut
+    /// off by the top of the screen. That happens up close and when looking down at someone.
+    /// </summary>
+    /// <param name="headroom">What the bar takes up above its spot, in pixels.</param>
+    /// <returns>Null when the friend is behind the camera.</returns>
+    public static (float X, float Y)? OverheadSpot(
+        ScreenSpot tag, ScreenSpot body, float width, float height, float headroom)
+    {
+        float highest = height - headroom;
+        bool tagInFront = tag.Depth > 0f;
+        bool bodyInView = body.Depth > 0f
+            && body.X >= 0f && body.X <= width
+            && body.Y >= 0f && body.Y <= height;
+
+        if (!bodyInView || (tagInFront && tag.Y <= highest))
+        {
+            return tagInFront ? (tag.X, tag.Y) : null;
+        }
+
+        if (body.Y >= highest)
+        {
+            return (body.X, highest);
+        }
+
+        // Where the line from body to tag crosses the highest row. Pixels times depth change evenly along
+        // that line, even when the tag is behind the camera.
+        float below = (highest - body.Y) * body.Depth;
+        float above = (tag.Y - highest) * tag.Depth;
+        float share = below / (below + above);
+        float depth = body.Depth + share * (tag.Depth - body.Depth);
+        if (!(share >= 0f && share <= 1f && depth > 0f))
+        {
+            // The tag passes the camera without crossing that row.
+            return (body.X, body.Y);
+        }
+
+        float x = body.X * body.Depth + share * (tag.X * tag.Depth - body.X * body.Depth);
+        return (x / depth, highest);
+    }
 
     public static float FillWidth(float amount, float barWidth, float offset) =>
         Math.Max(0f, amount * barWidth + offset);

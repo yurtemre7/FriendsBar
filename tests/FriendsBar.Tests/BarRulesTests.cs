@@ -50,14 +50,13 @@ public class BarRulesTests
     }
 
     [Theory]
-    [InlineData(29f, 5f, FriendState.Fine, true)]
-    [InlineData(31f, 5f, FriendState.Fine, false)]
-    [InlineData(10f, -1f, FriendState.Fine, false)] // behind the camera
-    [InlineData(10f, 5f, FriendState.PassedOut, true)]
-    [InlineData(10f, 5f, FriendState.Dead, false)]
-    public void Overhead_needs_range_and_a_friend_in_front(
-        float distance, float depth, FriendState state, bool shown) =>
-        Assert.Equal(shown, BarRules.ShowsAboveHead(distance, depth, 30f, state));
+    [InlineData(10f, FriendState.Fine, true)]
+    [InlineData(30f, FriendState.Fine, true)]
+    [InlineData(31f, FriendState.Fine, false)]
+    [InlineData(10f, FriendState.PassedOut, true)]
+    [InlineData(10f, FriendState.Dead, false)]
+    public void Overhead_needs_range_and_a_living_friend(float distance, FriendState state, bool shown) =>
+        Assert.Equal(shown, BarRules.ShowsAboveHead(distance, 30f, state));
 
     [Fact]
     public void Fill_width_never_goes_negative()
