@@ -73,8 +73,9 @@ internal sealed class FriendBarsController : MonoBehaviour
 
         FindListed();
         BarPlacement placement = config.Placement.Value;
-        UpdateCorner(gui.hudCanvas, BarRules.ShowsCorner(placement));
-        UpdateOverhead(gui.hudCanvas, BarRules.ShowsOverhead(placement));
+        Camera? camera = MainCamera.instance != null ? MainCamera.instance.cam : null;
+        UpdateCorner(gui.hudCanvas, camera, BarRules.ShowsCorner(placement));
+        UpdateOverhead(gui.hudCanvas, camera, BarRules.ShowsOverhead(placement));
     }
 
     private void FindListed()
@@ -110,7 +111,7 @@ internal sealed class FriendBarsController : MonoBehaviour
     private static bool IsReady(Character character) =>
         character._refsInitialized && character.refs.afflictions.currentStatuses != null;
 
-    private void UpdateCorner(Canvas canvas, bool visible)
+    private void UpdateCorner(Canvas canvas, Camera? camera, bool visible)
     {
         RemoveUnlisted(cornerBars, visible);
         if (!visible)
@@ -131,13 +132,29 @@ internal sealed class FriendBarsController : MonoBehaviour
             bar.Rect.anchorMin = bar.Rect.anchorMax = bar.Rect.pivot = anchor;
             bar.Rect.anchoredPosition = new Vector2(x, y);
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
-            bar.Show(listed[row].Read(), showName: true, config.Percentages.Value);
+            FriendValues values = listed[row].Read();
+            bar.Show(values, showName: true, config.Percentages.Value);
+
+            bool located = config.DistanceAndDirection.Value && camera != null && values.State != FriendState.Dead;
+            bar.ShowWhereabouts(
+                located ? Locate(listed[row], camera!) : null,
+                leftOfBar: corner is ScreenCorner.TopRight or ScreenCorner.BottomRight);
         }
     }
 
-    private void UpdateOverhead(Canvas canvas, bool visible)
+    /// <summary>Measured from whoever is being watched, which is you unless you're spectating.</summary>
+    private static Whereabouts Locate(IFriend friend, Camera camera)
     {
-        Camera? camera = MainCamera.instance != null ? MainCamera.instance.cam : null;
+        Vector3 way = friend.Position - Character.observedCharacter.VirtualCenter;
+        // The camera's right side stays level even when it looks straight up or down.
+        Vector3 right = Vector3.ProjectOnPlane(camera.transform.right, Vector3.up).normalized;
+        Vector3 forward = Vector3.Cross(right, Vector3.up);
+        return Whereabouts.From(
+            Vector3.Dot(way, right), way.y, Vector3.Dot(way, forward), CharacterStats.unitsToMeters);
+    }
+
+    private void UpdateOverhead(Canvas canvas, Camera? camera, bool visible)
+    {
         visible &= camera != null;
         RemoveUnlisted(overheadBars, visible);
         if (!visible)
@@ -153,7 +170,8 @@ internal sealed class FriendBarsController : MonoBehaviour
         {
             Vector3 position = friend.TagPosition;
             Vector3 screen = camera!.WorldToScreenPoint(position);
-            float distance = Vector3.Distance(camera.transform.position, position);
+            float distance =
+                Vector3.Distance(camera.transform.position, position) * CharacterStats.unitsToMeters;
             FriendValues values = friend.Read();
 
             if (!BarRules.ShowsAboveHead(distance, screen.z, config.OverheadRange.Value, values.State))

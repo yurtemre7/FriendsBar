@@ -8,6 +8,14 @@ See each friend's stamina, extra stamina and effects such as hunger or injury, i
 
 Your friends don't need the mod, because PEAK already sends these values to every player. The bars have been tried in the game with pretend friends, but not yet in a lobby with real ones.
 
+The corner list also shows where each friend is: how far away, in which direction, and how far above or below you.
+
+![Two pretend friends in the airport. The list at the top left shows their bars, with an arrow, distance and height beside them, and one also has a bar above their head.](docs/images/corner-and-overhead.jpg)
+
+![Close-up of the corner list: a friend 30 metres away and 6 metres higher, and a dead friend without an arrow.](docs/images/corner-list.jpg)
+
+The friends in these pictures are the pretend ones from the [Preview setting](#settings).
+
 ## Installing
 
 You need PEAK on Windows from Steam. The mod was made for PEAK 3.2.0.
@@ -66,6 +74,8 @@ Press **F7** to step through the corner list, bars above heads, both and off.
 
 Numbers such as `64 / 80%  +20%` mean that 64% of the whole bar is left, effects limit it to 80%, and there is 20% extra stamina. The number on each effect is how much of the bar it takes up, in percent.
 
+The arrow beside a bar points towards that friend. Up means straight ahead of the camera, and down means behind you. Two stacked signs instead of an arrow mean the friend is almost directly above or below. The larger number is the distance, and the smaller one, shown from 5 metres, is how much higher or lower they are. Dead friends have no arrow.
+
 You aren't in the list, and neither is a friend you're spectating, because the game's own bar already shows them.
 
 ## Settings
@@ -78,8 +88,9 @@ Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.Frie
 | Switch key | F7 | Steps through the placements |
 | Corner | TopLeft | Which corner holds the list |
 | Scale | 0.6 | Size of the bars, where 1 is the size of your own |
-| Overhead range | 30 | How far away bars above heads are shown, in metres |
+| Overhead range | 30 | How far away bars above heads are shown, in the game's metres |
 | Percentages | true | Shows the numbers |
+| Distance and direction | true | Shows the distance, arrow and height in the corner list |
 | Preview | false | Adds two pretend friends, who stand near you as capsules only you can see |
 
 ## Updating
@@ -100,7 +111,7 @@ Your settings are kept when you update. The [changelog](CHANGELOG.md) lists what
 3. Copy `yurtemre7.FriendsBar.dll` from the zip's `plugins` folder into `BepInEx/plugins` in the game folder, and choose to replace the old file.
 4. Start PEAK.
 
-To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.2.0]`.
+To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.3.0]`.
 
 ## Removing
 

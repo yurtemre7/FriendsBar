@@ -18,6 +18,10 @@ public static class PretendFriend
     public static FriendValues At(int index, float time, int statusCount) =>
         index == 0 ? Climber(time, statusCount) : Casualty(time, statusCount);
 
+    /// <summary>How far above the ground a pretend friend is, in the engine's units. Only the climber climbs.</summary>
+    public static float ClimbedHeight(int index, float time) =>
+        index == 0 ? 12f * (1f - Swing(time, 30f)) : 0f;
+
     /// <summary>Keeps climbing and resting while getting hungrier, with extra stamina now and then.</summary>
     private static FriendValues Climber(float time, int statusCount)
     {

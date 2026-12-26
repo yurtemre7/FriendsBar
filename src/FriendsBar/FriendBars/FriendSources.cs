@@ -6,6 +6,9 @@ namespace FriendsBar.FriendBars;
 /// <summary>Someone who can have a bar: a real player or a pretend one.</summary>
 internal interface IFriend
 {
+    /// <summary>Where they are, or were last alive.</summary>
+    Vector3 Position { get; }
+
     Vector3 TagPosition { get; }
 
     /// <summary>Up close the game already shows the name, so the bar doesn't repeat it.</summary>
@@ -17,6 +20,8 @@ internal interface IFriend
 /// <summary>Equal when they wrap the same character, so bars can be looked up by friend.</summary>
 internal sealed record RealFriend(Character Character) : IFriend
 {
+    public Vector3 Position => Character.VirtualCenter;
+
     public Vector3 TagPosition
     {
         get
@@ -61,8 +66,11 @@ internal sealed class PretendFigure : IFriend
 
     private readonly int index;
     private GameObject? body;
+    private Vector3 ground;
 
     internal PretendFigure(int index) => this.index = index;
+
+    public Vector3 Position => body!.transform.position;
 
     public Vector3 TagPosition => body!.transform.position + Vector3.up * 1.5f;
 
@@ -74,6 +82,13 @@ internal sealed class PretendFigure : IFriend
     /// <summary>Puts the figure in front of the player, unless it's already nearby.</summary>
     internal void StandNear(Character player)
     {
+        if (body == null || Vector3.Distance(ground, player.Center) >= MaxDistance)
+        {
+            Vector3 forward = Vector3.ProjectOnPlane(player.data.lookDirection, Vector3.up).normalized;
+            Vector3 right = Vector3.Cross(Vector3.up, forward);
+            ground = player.Center + forward * (5f + index * 4f) + right * (index == 0 ? -1.5f : 2f);
+        }
+
         if (body == null)
         {
             body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -84,14 +99,8 @@ internal sealed class PretendFigure : IFriend
                 player.refs.customization.refs.mainRenderer.sharedMaterial;
             body.transform.localScale = new Vector3(0.6f, 0.9f, 0.6f);
         }
-        else if (Vector3.Distance(body.transform.position, player.Center) < MaxDistance)
-        {
-            return;
-        }
 
-        Vector3 forward = Vector3.ProjectOnPlane(player.data.lookDirection, Vector3.up).normalized;
-        Vector3 right = Vector3.Cross(Vector3.up, forward);
-        body.transform.position = player.Center + forward * (5f + index * 4f) + right * (index == 0 ? -1.5f : 2f);
+        body.transform.position = ground + Vector3.up * PretendFriend.ClimbedHeight(index, Time.time);
     }
 
     internal void Remove()

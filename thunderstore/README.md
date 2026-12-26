@@ -2,8 +2,15 @@
 
 See your friends' stamina bars, extra stamina and effects such as hunger or injury, in a corner of the screen, above their heads, or both.
 
+![Two pretend friends in the airport. The list at the top left shows their bars, with an arrow, distance and height beside them, and one also has a bar above their head.](https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/corner-and-overhead.jpg)
+
+![Close-up of the corner list: a friend 30 metres away and 6 metres higher, and a dead friend without an arrow.](https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/corner-list.jpg)
+
+The friends in these pictures are the pretend ones from the Preview setting.
+
 - **Only you need the mod.** Your friends can play without it.
 - **Exact numbers.** `64 / 80%  +20%` means that 64% of the whole bar is left, effects limit it to 80%, and there is 20% extra stamina. Each effect shows its own percentage.
+- **Find your friends.** The corner list shows how far away each friend is, an arrow towards them, and how far above or below you they are. You can turn this off.
 - **Press F7** to step through the corner list, bars above heads, both and off.
 
 Made for PEAK 3.2.0. The bars have been tried in the game with pretend friends, but not yet in a lobby with real ones. If something looks wrong, please [open an issue](https://github.com/yurtemre7/FriendsBar/issues).
@@ -18,4 +25,4 @@ To install by hand, follow the [step-by-step tutorial](https://github.com/yurtem
 
 Start PEAK with the mod once. Then change the settings in your mod manager's config editor, or in `BepInEx/config/yurtemre7.FriendsBar.cfg`. Changes apply the next time you start the game.
 
-You can choose the corner, the size, the key, how far away bars above heads are shown, and whether numbers are shown. Turn on `Preview` to try the bars alone: it adds two pretend friends that only you can see. All settings are listed [on GitHub](https://github.com/yurtemre7/FriendsBar#settings).
+You can choose the corner, the size, the key, how far away bars above heads are shown, and whether numbers, distance and direction are shown. Turn on `Preview` to try the bars alone: it adds two pretend friends that only you can see. All settings are listed [on GitHub](https://github.com/yurtemre7/FriendsBar#settings).
