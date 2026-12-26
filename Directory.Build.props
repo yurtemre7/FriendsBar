@@ -17,7 +17,7 @@
 
   <!-- Shared Thunderstore metadata -->
   <PropertyGroup>
-    <ThunderstoreTeam>yurtemre7</ThunderstoreTeam>
+    <ThunderstoreTeam>emredev</ThunderstoreTeam>
     <!-- Link to the mod repository. -->
     <RepositoryUrl>https://github.com/yurtemre7/FriendshipPlus</RepositoryUrl>
   </PropertyGroup>

@@ -14,7 +14,7 @@ You need PEAK on Windows from Steam. The mod was made for PEAK 3.2.0.
 
 ### 1. Get the mod
 
-Open the [latest release](https://github.com/yurtemre7/FriendshipPlus/releases/latest) and download the zip whose name starts with `yurtemre7-FriendshipPlus` under **Assets**. The "Source code" files don't contain the built mod.
+Open the [latest release](https://github.com/yurtemre7/FriendshipPlus/releases/latest) and download the zip whose name starts with `emredev-FriendshipPlus` under **Assets**. The "Source code" files don't contain the built mod.
 
 ### 2. Install the mod loader
 
@@ -103,6 +103,14 @@ The mod uses PEAK's own classes, so it only builds on a computer with the game i
 `dotnet test tests/FriendshipPlus.Tests` runs the unit tests, which don't need the game.
 
 `dotnet build -c Release` also creates a Thunderstore package in `artifacts/thunderstore/`.
+
+## Releasing
+
+1. Set the new version in `src/FriendshipPlus/FriendshipPlus.csproj`, add it to `CHANGELOG.md`, and merge that.
+2. Run `dotnet build -c Release` on a computer with the game installed.
+3. Create a GitHub release with a tag such as `v0.1.0` and attach the zip from `artifacts/thunderstore/release/`.
+
+Publishing the release uploads the same zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. If that fails, run the **Publish to Thunderstore** workflow again with the tag.
 
 Created from the [PEAK BepInEx template](https://github.com/PEAKModding/BepInExTemplate).
 
