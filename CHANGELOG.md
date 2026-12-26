@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1] - 2026-12-27
+
+- Bars above heads no longer slide off the top of the screen when you stand close to a friend or look down at them. They now stay visible as long as you can see the friend.
+- A few separate errors during a long session no longer turn the bars off until you restart.
+- With Preview on, starting a climb could briefly hide the bars.
+
 ## [0.3.0] - 2026-12-26
 
 - The corner list now shows how far away each friend is, an arrow towards them, and how far above or below you they are. The new setting "Distance and direction" turns this off.

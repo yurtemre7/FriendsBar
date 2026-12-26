@@ -9,22 +9,18 @@ namespace FriendsBar.FriendBars;
 /// <summary>Decides which friends get a bar and where it goes. Only reads game state.</summary>
 internal sealed class FriendBarsController : MonoBehaviour
 {
-    private const int MaxFailures = 3;
-    private const float RetryDelay = 5f;
-
     // Leaves room for the game's name tag below the bars.
     private const float OverheadGap = 45f;
 
     private readonly Dictionary<IFriend, FriendBar> cornerBars = [];
     private readonly Dictionary<IFriend, FriendBar> overheadBars = [];
     private readonly List<IFriend> listed = [];
+    private readonly FailureLimit failures = new();
 
     private readonly List<PretendFigure> pretendFriends =
         Enumerable.Range(0, PretendFriend.Count).Select(index => new PretendFigure(index)).ToList();
 
     private FriendBarsConfig config = null!;
-    private int failures;
-    private float retryAt;
 
     internal static void Launch(FriendBarsConfig config)
     {
@@ -41,7 +37,7 @@ internal sealed class FriendBarsController : MonoBehaviour
             config.Placement.Value = BarRules.Next(config.Placement.Value);
         }
 
-        if (failures >= MaxFailures || Time.unscaledTime < retryAt)
+        if (failures.Blocks(Time.unscaledTime))
         {
             return;
         }
@@ -52,13 +48,12 @@ internal sealed class FriendBarsController : MonoBehaviour
         }
         catch (Exception e)
         {
-            failures++;
-            retryAt = Time.unscaledTime + RetryDelay;
+            failures.Add(Time.unscaledTime);
             RemoveAll();
             Plugin.Log.LogError(
-                failures < MaxFailures
-                    ? $"Couldn't update friends' stamina bars, trying again soon: {e}"
-                    : $"Friends' stamina bars are off until the game restarts: {e}");
+                failures.GaveUp
+                    ? $"Friends' stamina bars are off until the game restarts: {e}"
+                    : $"Couldn't update friends' stamina bars, trying again soon: {e}");
         }
     }
 
@@ -165,18 +160,23 @@ internal sealed class FriendBarsController : MonoBehaviour
         var canvasRect = (RectTransform)canvas.transform;
         Camera? uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         float scale = config.Scale.Value;
+        float headroom = (OverheadGap + FriendBar.Height * scale) * canvas.scaleFactor;
 
         foreach (IFriend friend in listed)
         {
             Vector3 position = friend.TagPosition;
-            Vector3 screen = camera!.WorldToScreenPoint(position);
             float distance =
-                Vector3.Distance(camera.transform.position, position) * CharacterStats.unitsToMeters;
+                Vector3.Distance(camera!.transform.position, position) * CharacterStats.unitsToMeters;
             FriendValues values = friend.Read();
+            (float X, float Y)? spot = BarRules.OverheadSpot(
+                Spot(camera, position), Spot(camera, friend.Position),
+                camera.pixelWidth, camera.pixelHeight, headroom);
 
-            if (!BarRules.ShowsAboveHead(distance, screen.z, config.OverheadRange.Value, values.State))
+            if (spot is not (float x, float y)
+                || !BarRules.ShowsAboveHead(distance, config.OverheadRange.Value, values.State))
             {
-                if (overheadBars.TryGetValue(friend, out FriendBar hidden))
+                // A pretend friend outlives the scene, but their bar doesn't.
+                if (overheadBars.TryGetValue(friend, out FriendBar hidden) && hidden != null)
                 {
                     hidden.gameObject.SetActive(false);
                 }
@@ -185,7 +185,8 @@ internal sealed class FriendBarsController : MonoBehaviour
 
             FriendBar bar = GetOrCreate(overheadBars, friend, canvas);
             bar.gameObject.SetActive(true);
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screen, uiCamera, out Vector2 point);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                canvasRect, new Vector2(x, y), uiCamera, out Vector2 point);
             // The point is relative to the canvas pivot, wherever that is.
             bar.Rect.anchorMin = bar.Rect.anchorMax = canvasRect.pivot;
             bar.Rect.pivot = new Vector2(0.5f, 0f);
@@ -193,6 +194,12 @@ internal sealed class FriendBarsController : MonoBehaviour
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
             bar.Show(values, showName: !friend.HasVisibleNameTag, config.Percentages.Value);
         }
+    }
+
+    private static ScreenSpot Spot(Camera camera, Vector3 position)
+    {
+        Vector3 screen = camera.WorldToScreenPoint(position);
+        return new ScreenSpot(screen.x, screen.y, screen.z);
     }
 
     private static FriendBar GetOrCreate(Dictionary<IFriend, FriendBar> bars, IFriend friend, Canvas canvas)
