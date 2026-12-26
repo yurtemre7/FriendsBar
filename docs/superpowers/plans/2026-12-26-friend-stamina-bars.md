@@ -43,4 +43,5 @@
 
 ### Task 3: In-game check
 
-- [ ] Alone with Preview on, then with a friend, following the design's test list. Needs the user's PC.
+- [x] Alone with Preview on (confirmed by the user).
+- [ ] In a lobby with a friend. Needs the user's PC and a second player.
