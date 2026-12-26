@@ -6,16 +6,16 @@ See your friends' stamina bars, extra stamina and effects such as hunger or inju
 - **Exact numbers.** `64 / 80%  +20%` means that 64% of the whole bar is left, effects limit it to 80%, and there is 20% extra stamina. Each effect shows its own percentage.
 - **Press F7** to step through the corner list, bars above heads, both and off.
 
-Made for PEAK 3.2.0. The bars have been tried in the game with pretend friends, but not yet in a lobby with real ones. If something looks wrong, please [open an issue](https://github.com/yurtemre7/FriendshipPlus/issues).
+Made for PEAK 3.2.0. The bars have been tried in the game with pretend friends, but not yet in a lobby with real ones. If something looks wrong, please [open an issue](https://github.com/yurtemre7/FriendsBar/issues).
 
 ## Installing
 
 With a mod manager, choose **Install with App** on this page and start PEAK from the manager. It installs BepInExPack PEAK for you.
 
-To install by hand, follow the [step-by-step tutorial](https://github.com/yurtemre7/FriendshipPlus#installing).
+To install by hand, follow the [step-by-step tutorial](https://github.com/yurtemre7/FriendsBar#installing).
 
 ## Settings
 
 Start PEAK with the mod once. Then change the settings in your mod manager's config editor, or in `BepInEx/config/yurtemre7.FriendsBar.cfg`. Changes apply the next time you start the game.
 
-You can choose the corner, the size, the key, how far away bars above heads are shown, and whether numbers are shown. Turn on `Preview` to try the bars alone: it adds two pretend friends that only you can see. All settings are listed [on GitHub](https://github.com/yurtemre7/FriendshipPlus#settings).
+You can choose the corner, the size, the key, how far away bars above heads are shown, and whether numbers are shown. Turn on `Preview` to try the bars alone: it adds two pretend friends that only you can see. All settings are listed [on GitHub](https://github.com/yurtemre7/FriendsBar#settings).

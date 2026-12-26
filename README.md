@@ -22,7 +22,7 @@ The mod manager also updates and removes the mod, and has an editor for its [set
 
 ### 1. Get the mod
 
-Open the [latest release](https://github.com/yurtemre7/FriendshipPlus/releases/latest) and download the zip whose name starts with `emredev-FriendsBar` under **Assets**. The "Source code" files don't contain the built mod.
+Open the [latest release](https://github.com/yurtemre7/FriendsBar/releases/latest) and download the zip whose name starts with `emredev-FriendsBar` under **Assets**. The "Source code" files don't contain the built mod.
 
 ### 2. Install the mod loader
 
@@ -96,7 +96,7 @@ Your settings are kept when you update. The [changelog](CHANGELOG.md) lists what
 **By hand**
 
 1. Close PEAK. Windows can't replace the file while the game is running.
-2. Download the new zip from the [latest release](https://github.com/yurtemre7/FriendshipPlus/releases/latest) and extract it into a new folder.
+2. Download the new zip from the [latest release](https://github.com/yurtemre7/FriendsBar/releases/latest) and extract it into a new folder.
 3. Copy `yurtemre7.FriendsBar.dll` from the zip's `plugins` folder into `BepInEx/plugins` in the game folder, and choose to replace the old file.
 4. Start PEAK.
 
@@ -114,7 +114,7 @@ With a mod manager, uninstall the mod there. If you installed it by hand, close 
 - **There is no `LogOutput.log`:** BepInEx isn't loading. Check that `winhttp.dll` is right next to `PEAK.exe`, not in a subfolder.
 - **The log doesn't mention Friends Bar:** check that the `.dll` file itself is in `BepInEx/plugins`, not the zip.
 - **The mod is loaded but there are no bars:** press F7, since they may be off, and check that a friend is in the lobby.
-- **The bars disappeared after a PEAK update:** look for errors in `LogOutput.log` and [open an issue](https://github.com/yurtemre7/FriendshipPlus/issues) with them.
+- **The bars disappeared after a PEAK update:** look for errors in `LogOutput.log` and [open an issue](https://github.com/yurtemre7/FriendsBar/issues) with them.
 - **PEAK crashes when it starts:** the BepInExPack page suggests adding `-dx12` to the launch options.
 
 ## Building
@@ -150,7 +150,7 @@ You need a computer with PEAK installed and the project [set up for building](#b
 6. Delete the old zip in `package/` and copy the new one there from `artifacts/thunderstore/release/`.
 7. Commit everything and merge it into `main`.
 
-The **Release** workflow then creates the GitHub release and uploads the same zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. Look at its result in the [Actions tab](https://github.com/yurtemre7/FriendshipPlus/actions). If it fails, the log says why, and you can run it again there. A push that keeps the version number publishes nothing.
+The **Release** workflow then creates the GitHub release and uploads the same zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. Look at its result in the [Actions tab](https://github.com/yurtemre7/FriendsBar/actions). If it fails, the log says why, and you can run it again there. A push that keeps the version number publishes nothing.
 
 Created from the [PEAK BepInEx template](https://github.com/PEAKModding/BepInExTemplate).
 
