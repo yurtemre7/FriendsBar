@@ -49,6 +49,9 @@ internal sealed class FriendBar : MonoBehaviour
     private GameObject shield = null!;
     private GameObject campfire = null!;
 
+    // Only bars in the corner list get one.
+    private WhereaboutsView? whereabouts;
+
     private float staminaOffset;
     private float minStaminaWidth;
     private float minStatusWidth;
@@ -173,14 +176,23 @@ internal sealed class FriendBar : MonoBehaviour
         string objectName, float x, float width, TextAlignmentOptions alignment)
     {
         // Inside the bars' group, so it's dimmed along with them.
-        TextMeshProUGUI text = CreateText(objectName, group.transform, alignment);
+        return CreateRowText(
+            objectName, group.transform, new Vector2(x, -TextRowHeight / 2f), width, maxSize: 30f, alignment);
+    }
+
+    /// <param name="position">The middle of the text's left edge, from its parent's top left corner.</param>
+    internal static TextMeshProUGUI CreateRowText(
+        string objectName, Transform parent, Vector2 position, float width, float maxSize,
+        TextAlignmentOptions alignment)
+    {
+        TextMeshProUGUI text = CreateText(objectName, parent, alignment);
         RectTransform rect = text.rectTransform;
         rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
         rect.pivot = new Vector2(0f, 0.5f);
-        rect.anchoredPosition = new Vector2(x, -TextRowHeight / 2f);
+        rect.anchoredPosition = position;
         // Taller than its row, because text that is too tall for its box isn't drawn at full size, or at all.
         rect.sizeDelta = new Vector2(width, TextRowHeight * 2f);
-        ShrinkToFit(text, maxSize: 30f);
+        ShrinkToFit(text, maxSize);
         return text;
     }
 
@@ -260,6 +272,24 @@ internal sealed class FriendBar : MonoBehaviour
 
         shield.SetActive(values.Shielded);
         campfire.SetActive(values.SafeFromHunger);
+    }
+
+    /// <summary>
+    /// Kept outside the bars' group, so it stays bright for a passed-out friend who needs to be found.
+    /// </summary>
+    /// <param name="friend">Null hides it.</param>
+    internal void ShowWhereabouts(Whereabouts? friend, bool leftOfBar)
+    {
+        if (friend is Whereabouts known)
+        {
+            whereabouts = whereabouts != null ? whereabouts : WhereaboutsView.Create(transform);
+            whereabouts.gameObject.SetActive(true);
+            whereabouts.Show(known, leftOfBar);
+        }
+        else if (whereabouts != null)
+        {
+            whereabouts.gameObject.SetActive(false);
+        }
     }
 
     private void ShowExtra(float target, float barWidth, bool petrified, float blend)

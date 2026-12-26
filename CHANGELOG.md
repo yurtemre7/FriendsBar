@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.0] - 2026-12-26
+
+- The corner list now shows how far away each friend is, an arrow towards them, and how far above or below you they are. The new setting "Distance and direction" turns this off.
+- "Overhead range" now uses the game's metres. Its 30 metres were really 48, so bars above heads disappear a little sooner than before. Set it to 48 to get the old range back.
+- With Preview on, the pretend climber moves up and down.
+
 ## [0.2.0] - 2026-12-26
 
 - The mod is now called Friends Bar. It was Friendship Plus before.
