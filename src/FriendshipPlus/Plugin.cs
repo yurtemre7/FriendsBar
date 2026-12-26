@@ -1,5 +1,6 @@
 using BepInEx;
 using BepInEx.Logging;
+using FriendshipPlus.FriendBars;
 
 namespace FriendshipPlus;
 
@@ -27,11 +28,7 @@ public partial class Plugin : BaseUnityPlugin
         // See https://lethal.wiki/dev/fundamentals/logging
         Log = Logger;
 
-        // BepInEx also gives us a config file for easy configuration.
-        // See https://lethal.wiki/dev/intermediate/custom-configs
-
-        // We can apply our hooks here.
-        // See https://lethal.wiki/dev/fundamentals/patching-code
+        FriendBarsController.Launch(new FriendBarsConfig(Config));
 
         // Log our awake here so we can see it in LogOutput.log file
         Log.LogInfo($"Plugin {Name} is loaded!");

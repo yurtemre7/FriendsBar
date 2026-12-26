@@ -1,6 +1,6 @@
 # Friends' stamina bars: design
 
-Status: waiting for approval.
+Status: approved.
 
 ## Intent
 

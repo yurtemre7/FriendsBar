@@ -1,0 +1,42 @@
+using BepInEx.Configuration;
+using UnityEngine;
+
+namespace FriendshipPlus.FriendBars;
+
+internal sealed class FriendBarsConfig
+{
+    private const string Section = "Friend stamina bars";
+
+    internal ConfigEntry<BarPlacement> Placement { get; }
+    internal ConfigEntry<KeyCode> SwitchKey { get; }
+    internal ConfigEntry<ScreenCorner> Corner { get; }
+    internal ConfigEntry<float> Scale { get; }
+    internal ConfigEntry<float> OverheadRange { get; }
+    internal ConfigEntry<bool> Preview { get; }
+
+    internal FriendBarsConfig(ConfigFile config)
+    {
+        Placement = config.Bind(
+            Section, "Placement", BarPlacement.Corner,
+            "Where friends' stamina bars appear: in a screen corner, above their heads, both or off.");
+        SwitchKey = config.Bind(
+            Section, "Switch key", KeyCode.F7,
+            "Steps through the placements while playing.");
+        Corner = config.Bind(
+            Section, "Corner", ScreenCorner.TopLeft,
+            "Which screen corner holds the list.");
+        Scale = config.Bind(
+            Section, "Scale", 0.6f,
+            new ConfigDescription(
+                "Size of friends' bars. 1 is the size of your own bar.",
+                new AcceptableValueRange<float>(0.2f, 1.5f)));
+        OverheadRange = config.Bind(
+            Section, "Overhead range", 30f,
+            new ConfigDescription(
+                "How far away, in metres, bars above heads are still shown.",
+                new AcceptableValueRange<float>(1f, 500f)));
+        Preview = config.Bind(
+            Section, "Preview", false,
+            "Also show bars for your own character, to check the look when playing alone.");
+    }
+}
