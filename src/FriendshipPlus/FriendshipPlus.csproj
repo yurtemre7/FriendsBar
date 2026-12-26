@@ -17,14 +17,14 @@
     <IsThunderstorePackable>true</IsThunderstorePackable>
     <!-- Package name on Thunderstore. Must not contain spaces ' ' or dashes '-'. -->
     <ThunderstoreName>FriendshipPlus</ThunderstoreName>
-    <ThunderstoreDescription>Improves co-op features in PEAK.</ThunderstoreDescription>
+    <ThunderstoreDescription>See your friends' stamina, extra stamina and effects, in a screen corner or above their heads. Only you need the mod.</ThunderstoreDescription>
     <!--
       Communities and package categories metadata for publishing with ThunderPipe.
       Communities: https://thunderstore.io/api/experimental/community/
       Categories: https://thunderstore.io/api/experimental/community/peak/category/
     -->
     <ThunderstoreCommunities>peak</ThunderstoreCommunities>
-    <ThunderstoreCategories>mods</ThunderstoreCategories>
+    <ThunderstoreCategories>mods;client;qol;ai-generated</ThunderstoreCategories>
   </PropertyGroup>
 
   <!--
@@ -44,7 +44,7 @@
 
   <!-- Thunderstore package metadata -->
   <ItemGroup>
-    <ThunderstorePackageFile Include="$(SolutionRoot)README.md" />
+    <ThunderstorePackageFile Include="$(SolutionRoot)thunderstore/README.md" />
     <ThunderstorePackageFile Include="$(SolutionRoot)CHANGELOG.md" />
     <ThunderstorePackageFile Include="$(SolutionRoot)icon.png" />
     <ThunderstorePackageFile Include="$(SolutionRoot)LICENSE" />
