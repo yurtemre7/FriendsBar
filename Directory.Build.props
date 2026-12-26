@@ -19,7 +19,7 @@
   <PropertyGroup>
     <ThunderstoreTeam>emredev</ThunderstoreTeam>
     <!-- Link to the mod repository. -->
-    <RepositoryUrl>https://github.com/yurtemre7/FriendshipPlus</RepositoryUrl>
+    <RepositoryUrl>https://github.com/yurtemre7/FriendsBar</RepositoryUrl>
   </PropertyGroup>
 
   <!-- Shared primary configuration for the project -->
