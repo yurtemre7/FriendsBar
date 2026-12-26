@@ -23,11 +23,12 @@ internal sealed class FriendBar : MonoBehaviour
     // Below this the game hides the fill, because its rounded ends would overlap.
     private const float MinExtraWidth = 6.1f;
 
-    private readonly struct StatusSegment(BarAffliction source)
+    private readonly struct StatusSegment(BarAffliction source, TextMeshProUGUI number)
     {
         internal readonly RectTransform Rect = source.rtf;
         internal readonly CharacterAfflictions.STATUSTYPE Type = source.afflictionType;
         internal readonly bool IsPetrify = source.isPetrify;
+        internal readonly TextMeshProUGUI Number = number;
     }
 
     private readonly List<StatusSegment> segments = [];
@@ -115,7 +116,7 @@ internal sealed class FriendBar : MonoBehaviour
 
         foreach (BarAffliction status in copy.GetComponentsInChildren<BarAffliction>(includeInactive: true))
         {
-            segments.Add(new StatusSegment(status));
+            segments.Add(new StatusSegment(status, CreateStatusNumber(status.rtf)));
             status.icon.transform.localScale = Vector3.one;
             DestroyImmediate(status);
         }
@@ -131,8 +132,8 @@ internal sealed class FriendBar : MonoBehaviour
         group.blocksRaycasts = false;
         group.interactable = false;
 
-        nameText = CreateText("Name", 0f, NameWidth, TextAlignmentOptions.Left);
-        percentagesText = CreateText(
+        nameText = CreateHeaderText("Name", 0f, NameWidth, TextAlignmentOptions.Left);
+        percentagesText = CreateHeaderText(
             "Percentages", NameWidth, PercentagesWidth, TextAlignmentOptions.Right);
     }
 
@@ -168,29 +169,51 @@ internal sealed class FriendBar : MonoBehaviour
         rect.anchoredPosition = new Vector2(0f, y);
     }
 
-    private TextMeshProUGUI CreateText(string objectName, float x, float width, TextAlignmentOptions alignment)
+    private TextMeshProUGUI CreateHeaderText(
+        string objectName, float x, float width, TextAlignmentOptions alignment)
     {
-        TextMeshProUGUI template = GUIManager.instance.playerNames.playerNameText[0].text;
-
-        // A copy of the game's name tag text, inside the bars' group so it's dimmed along with them.
-        TextMeshProUGUI text = Instantiate(template, group.transform, worldPositionStays: false);
-        text.name = objectName;
-        text.gameObject.SetActive(true);
-
+        // Inside the bars' group, so it's dimmed along with them.
+        TextMeshProUGUI text = CreateText(objectName, group.transform, alignment);
         RectTransform rect = text.rectTransform;
         rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
         rect.pivot = new Vector2(0f, 1f);
         rect.anchoredPosition = new Vector2(x, 0f);
         rect.sizeDelta = new Vector2(width, TextHeight);
-        rect.localScale = Vector3.one;
+        text.fontSize = 30f;
+        text.overflowMode = TextOverflowModes.Ellipsis;
+        return text;
+    }
 
+    /// <summary>Fills its part of the bar and shrinks to fit, so neighbouring numbers never overlap.</summary>
+    private static TextMeshProUGUI CreateStatusNumber(RectTransform segment)
+    {
+        TextMeshProUGUI text = CreateText("Number", segment, TextAlignmentOptions.Center);
+        RectTransform rect = text.rectTransform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = Vector2.zero;
+        rect.sizeDelta = new Vector2(0f, 8f);
+        text.enableAutoSizing = true;
+        text.fontSizeMin = 12f;
+        text.fontSizeMax = 24f;
+        text.overflowMode = TextOverflowModes.Overflow;
+        return text;
+    }
+
+    /// <summary>A copy of the game's name tag text, so it has the game's font and outline.</summary>
+    private static TextMeshProUGUI CreateText(string objectName, Transform parent, TextAlignmentOptions alignment)
+    {
+        TextMeshProUGUI template = GUIManager.instance.playerNames.playerNameText[0].text;
+        TextMeshProUGUI text = Instantiate(template, parent, worldPositionStays: false);
+        text.name = objectName;
+        text.gameObject.SetActive(true);
+        text.rectTransform.localScale = Vector3.one;
         text.enabled = true;
         text.color = Color.white;
         text.enableAutoSizing = false;
-        text.fontSize = 30f;
         text.alignment = alignment;
         text.textWrappingMode = TextWrappingModes.NoWrap;
-        text.overflowMode = TextOverflowModes.Ellipsis;
         text.raycastTarget = false;
         // Player names are other people's text, so tags in them must not be applied.
         text.richText = false;
@@ -229,6 +252,8 @@ internal sealed class FriendBar : MonoBehaviour
             float amount = segment.IsPetrify ? petrify : afflictions.GetCurrentStatus(segment.Type);
             float width = BarRules.StatusWidth(amount, barWidth, minStatusWidth);
             segment.Rect.gameObject.SetActive(width > 0f);
+            segment.Number.enabled = showPercentages;
+            segment.Number.text = BarRules.StatusNumber(amount);
             SetWidth(segment.Rect, width == 0f ? 0f : Mathf.Lerp(segment.Rect.sizeDelta.x, width, blend));
         }
 

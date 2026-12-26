@@ -86,6 +86,9 @@ public static class BarRules
         return bonus > 0 ? $"{text}  +{bonus}%" : text;
     }
 
+    /// <summary>Shown inside a status's own part of the bar, which is too narrow for a percent sign.</summary>
+    public static string StatusNumber(float amount) => $"{Percent(amount)}";
+
     private static int Percent(float amount) =>
         (int)Math.Round(Math.Max(0f, amount) * 100f, MidpointRounding.AwayFromZero);
 

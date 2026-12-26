@@ -120,4 +120,11 @@ public class BarRulesTests
     [InlineData(null, null, "")]
     public void Name_falls_back_while_the_game_has_not_set_one(string? name, string? fallback, string expected) =>
         Assert.Equal(expected, BarRules.DisplayName(name, fallback));
+
+    [Theory]
+    [InlineData(0.3f, "30")]
+    [InlineData(0.025f, "3")]
+    [InlineData(1.2f, "120")]
+    public void Status_numbers_leave_out_the_percent_sign_to_fit(float amount, string expected) =>
+        Assert.Equal(expected, BarRules.StatusNumber(amount));
 }

@@ -38,7 +38,7 @@ internal sealed class FriendBarsConfig
                 new AcceptableValueRange<float>(1f, 500f)));
         Percentages = config.Bind(
             Section, "Percentages", true,
-            "Show stamina and extra stamina as numbers. 64 / 80% means 64% of the whole bar is left, "
+            "Show stamina, extra stamina and effects as numbers. 64 / 80% means 64% of the whole bar is left, "
             + "and effects such as hunger limit it to 80%.");
         Preview = config.Bind(
             Section, "Preview", false,

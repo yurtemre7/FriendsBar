@@ -32,7 +32,7 @@ See how much stamina, extra stamina and which status effects each friend has, so
 | Corner | TopLeft | Which corner holds the list |
 | Scale | 0.6 | Bar size relative to the game's own bar |
 | Overhead range | 30 | Metres |
-| Percentages | On | Stamina and extra stamina as numbers, measured against the whole bar |
+| Percentages | On | Stamina, extra stamina and each effect as numbers, measured against the whole bar |
 | Preview | Off | Also shows your own character, for testing alone |
 
 ## Goals and non-goals
