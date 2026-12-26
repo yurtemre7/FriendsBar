@@ -82,12 +82,31 @@ Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.Frie
 | Percentages | true | Shows the numbers |
 | Preview | false | Adds two pretend friends, who stand near you as capsules only you can see |
 
-## Updating and removing
+## Updating
 
-With a mod manager, update or remove the mod there. If you installed it by hand, close PEAK first.
+Your settings are kept when you update. The [changelog](CHANGELOG.md) lists what is new.
 
-- **Update:** replace `yurtemre7.FriendshipPlus.dll` in `BepInEx/plugins` with the new one. Your settings are kept.
-- **Remove the mod:** delete that file.
+**With a mod manager**
+
+1. Close PEAK.
+2. Open the mod manager, choose PEAK and your profile, and go to your installed mods.
+3. If Friendship Plus has an update, choose **Update**.
+4. Start PEAK from the mod manager.
+
+**By hand**
+
+1. Close PEAK. Windows can't replace the file while the game is running.
+2. Download the new zip from the [latest release](https://github.com/yurtemre7/FriendshipPlus/releases/latest) and extract it into a new folder.
+3. Copy `yurtemre7.FriendshipPlus.dll` from the zip's `plugins` folder into `BepInEx/plugins` in the game folder, and choose to replace the old file.
+4. Start PEAK.
+
+To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friendship Plus 0.1.0]`.
+
+## Removing
+
+With a mod manager, uninstall the mod there. If you installed it by hand, close PEAK first.
+
+- **Remove the mod:** delete `yurtemre7.FriendshipPlus.dll` from `BepInEx/plugins`.
 - **Remove all mods and BepInEx:** delete `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version` and the `BepInEx` folder from the game folder.
 
 ## Problems
@@ -112,14 +131,26 @@ The mod uses PEAK's own classes, so it only builds on a computer with the game i
 
 `dotnet build -c Release` also creates a Thunderstore package in `artifacts/thunderstore/`.
 
-## Releasing
+## Releasing a new version
 
-1. Set the new version in `src/FriendshipPlus/FriendshipPlus.csproj` and add it to `CHANGELOG.md`.
-2. Run `dotnet build -c Release` on a computer with the game installed. GitHub can't build the mod, because it doesn't have the game's files.
-3. Replace the zip in `package/` with the new one from `artifacts/thunderstore/release/`.
-4. Merge everything into `main`.
+You need a computer with PEAK installed and the project [set up for building](#building). GitHub can't build the mod, because it doesn't have the game's files.
 
-Every push to `main` runs the **Release** workflow. If the version is new, it creates the GitHub release and uploads the same zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. Otherwise it changes nothing. If one part fails, run the workflow again from the **Actions** tab.
+1. Change the code and try it in the game.
+2. Choose the new version number: `0.1.1` for a fix, `0.2.0` for something new. A number can be used only once on Thunderstore.
+3. Set it in `<Version>` in `src/FriendshipPlus/FriendshipPlus.csproj`.
+4. Add an entry at the top of `CHANGELOG.md`. It becomes the text of the GitHub release:
+
+   ```
+   ## [0.1.1] - 2027-01-31
+
+   - Fixed the bars being in the wrong corner.
+   ```
+
+5. Run `dotnet test tests/FriendshipPlus.Tests`, then `dotnet build -c Release`.
+6. Delete the old zip in `package/` and copy the new one there from `artifacts/thunderstore/release/`.
+7. Commit everything and merge it into `main`.
+
+The **Release** workflow then creates the GitHub release and uploads the same zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. Look at its result in the [Actions tab](https://github.com/yurtemre7/FriendshipPlus/actions). If it fails, the log says why, and you can run it again there. A push that keeps the version number publishes nothing.
 
 Created from the [PEAK BepInEx template](https://github.com/PEAKModding/BepInExTemplate).
 
