@@ -10,6 +10,12 @@ Your friends don't need the mod, because PEAK already sends these values to ever
 
 The corner list also shows where each friend is: how far away, in which direction, and how far above or below you.
 
+![Two pretend friends in the airport. The list at the top left shows their bars, with an arrow, distance and height beside them, and one also has a bar above their head.](docs/images/corner-and-overhead.jpg)
+
+![Close-up of the corner list: a friend 30 metres away and 6 metres higher, and a dead friend without an arrow.](docs/images/corner-list.jpg)
+
+The friends in these pictures are the pretend ones from the [Preview setting](#settings).
+
 ## Installing
 
 You need PEAK on Windows from Steam. The mod was made for PEAK 3.2.0.

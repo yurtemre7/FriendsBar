@@ -2,6 +2,12 @@
 
 See your friends' stamina bars, extra stamina and effects such as hunger or injury, in a corner of the screen, above their heads, or both.
 
+![Two pretend friends in the airport. The list at the top left shows their bars, with an arrow, distance and height beside them, and one also has a bar above their head.](https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/corner-and-overhead.jpg)
+
+![Close-up of the corner list: a friend 30 metres away and 6 metres higher, and a dead friend without an arrow.](https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/corner-list.jpg)
+
+The friends in these pictures are the pretend ones from the Preview setting.
+
 - **Only you need the mod.** Your friends can play without it.
 - **Exact numbers.** `64 / 80%  +20%` means that 64% of the whole bar is left, effects limit it to 80%, and there is 20% extra stamina. Each effect shows its own percentage.
 - **Find your friends.** The corner list shows how far away each friend is, an arrow towards them, and how far above or below you they are. You can turn this off.

@@ -39,5 +39,6 @@
 
 ### Task 3: In-game check
 
-- [ ] Alone with Preview on. Needs the user's PC.
+- [x] Alone with Preview on: arrows, distance, height and a dead friend, seen in screenshots.
+- [ ] Turning away from a friend, and standing right under one.
 - [ ] In a lobby with a friend.
