@@ -15,7 +15,9 @@ internal sealed class FriendBar : MonoBehaviour
     internal const float Width = 660f;
     internal const float Height = 172f;
 
-    private const float NameHeight = 40f;
+    private const float TextHeight = 40f;
+    private const float NameWidth = 340f;
+    private const float PercentagesWidth = 260f;
     private const float DimmedAlpha = 0.45f;
 
     // Below this the game hides the fill, because its rounded ends would overlap.
@@ -32,6 +34,7 @@ internal sealed class FriendBar : MonoBehaviour
 
     private CanvasGroup group = null!;
     private TextMeshProUGUI nameText = null!;
+    private TextMeshProUGUI percentagesText = null!;
 
     private RectTransform fullBar = null!;
     private RectTransform stamina = null!;
@@ -128,7 +131,9 @@ internal sealed class FriendBar : MonoBehaviour
         group.blocksRaycasts = false;
         group.interactable = false;
 
-        nameText = CreateNameText();
+        nameText = CreateText("Name", 0f, NameWidth, TextAlignmentOptions.Left);
+        percentagesText = CreateText(
+            "Percentages", NameWidth, PercentagesWidth, TextAlignmentOptions.Right);
     }
 
     /// <summary>
@@ -163,34 +168,37 @@ internal sealed class FriendBar : MonoBehaviour
         rect.anchoredPosition = new Vector2(0f, y);
     }
 
-    private TextMeshProUGUI CreateNameText()
+    private TextMeshProUGUI CreateText(string objectName, float x, float width, TextAlignmentOptions alignment)
     {
         TextMeshProUGUI template = GUIManager.instance.playerNames.playerNameText[0].text;
 
-        var textObject = new GameObject("Name", typeof(RectTransform));
-        // Inside the copy, so it's dimmed along with the bars.
-        textObject.transform.SetParent(group.transform, worldPositionStays: false);
+        // A copy of the game's name tag text, inside the bars' group so it's dimmed along with them.
+        TextMeshProUGUI text = Instantiate(template, group.transform, worldPositionStays: false);
+        text.name = objectName;
+        text.gameObject.SetActive(true);
 
-        var rect = (RectTransform)textObject.transform;
+        RectTransform rect = text.rectTransform;
         rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
         rect.pivot = new Vector2(0f, 1f);
-        rect.anchoredPosition = Vector2.zero;
-        rect.sizeDelta = new Vector2(Width, NameHeight);
+        rect.anchoredPosition = new Vector2(x, 0f);
+        rect.sizeDelta = new Vector2(width, TextHeight);
+        rect.localScale = Vector3.one;
 
-        TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
-        text.font = template.font;
-        text.fontSharedMaterial = template.fontSharedMaterial;
-        text.fontSize = 34f;
-        text.alignment = TextAlignmentOptions.Left;
+        text.enabled = true;
+        text.color = Color.white;
+        text.enableAutoSizing = false;
+        text.fontSize = 30f;
+        text.alignment = alignment;
         text.textWrappingMode = TextWrappingModes.NoWrap;
         text.overflowMode = TextOverflowModes.Ellipsis;
         text.raycastTarget = false;
         // Player names are other people's text, so tags in them must not be applied.
         text.richText = false;
+        text.text = "";
         return text;
     }
 
-    internal void Show(Character character, bool showName)
+    internal void Show(Character character, bool showName, bool showPercentages)
     {
         CharacterData data = character.data;
         CharacterAfflictions afflictions = character.refs.afflictions;
@@ -198,7 +206,11 @@ internal sealed class FriendBar : MonoBehaviour
 
         group.alpha = state == FriendState.Fine ? 1f : DimmedAlpha;
         nameText.enabled = showName;
-        nameText.text = BarRules.Label(character.characterName, state);
+        nameText.text = BarRules.Label(
+            BarRules.DisplayName(character.characterName, character.photonView.Owner?.NickName), state);
+        percentagesText.enabled = showPercentages;
+        percentagesText.text = BarRules.Percentages(
+            data.currentStamina, character.GetMaxStamina(), data.extraStamina, state);
 
         float blend = snapToValues ? 1f : Mathf.Min(1f, Time.deltaTime * 10f);
         snapToValues = false;

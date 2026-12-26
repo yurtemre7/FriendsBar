@@ -119,7 +119,7 @@ internal sealed class FriendBarsController : MonoBehaviour
             bar.Rect.anchorMin = bar.Rect.anchorMax = bar.Rect.pivot = anchor;
             bar.Rect.anchoredPosition = new Vector2(x, y);
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
-            bar.Show(listed[row], showName: true);
+            bar.Show(listed[row], showName: true, config.Percentages.Value);
         }
     }
 
@@ -162,7 +162,7 @@ internal sealed class FriendBarsController : MonoBehaviour
             bar.Rect.pivot = new Vector2(0.5f, 0f);
             bar.Rect.anchoredPosition = point + new Vector2(0f, OverheadGap);
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
-            bar.Show(character, showName: !HasVisibleNameTag(character));
+            bar.Show(character, showName: !HasVisibleNameTag(character), config.Percentages.Value);
         }
     }
 

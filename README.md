@@ -15,6 +15,7 @@ Press **F7** to step through a list in a screen corner, bars above heads, both a
 | Corner | TopLeft | Which corner holds the list |
 | Scale | 0.6 | Size of the bars, where 1 is the size of your own |
 | Overhead range | 30 | How far away bars above heads are shown, in metres |
+| Percentages | true | Shows stamina and extra stamina as numbers, such as `64 / 80%  +20%`: 64% of the whole bar is left, effects limit it to 80%, and there is 20% extra |
 | Preview | false | Also shows your own character, to check the look alone |
 
 ## Building

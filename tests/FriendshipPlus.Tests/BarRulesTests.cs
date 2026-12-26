@@ -97,4 +97,27 @@ public class BarRulesTests
     public void Rows_stack_away_from_the_corner_and_clear_the_games_own_hud(
         ScreenCorner corner, float x, float y) =>
         Assert.Equal((x, y), BarRules.CornerOffset(corner, row: 2, rowHeight: 100f));
+
+    [Theory]
+    [InlineData(0.64f, 1f, 0f, "64%")]
+    [InlineData(0.64f, 0.8f, 0f, "64 / 80%")] // effects take up 20% of the bar
+    [InlineData(0.64f, 0.8f, 0.255f, "64 / 80%  +26%")]
+    [InlineData(1f, 1f, 0.2f, "100%  +20%")]
+    [InlineData(0f, 0f, 0f, "0 / 0%")]
+    [InlineData(-0.1f, 1f, 0.001f, "0%")]
+    public void Percentages_are_measured_against_the_whole_bar(
+        float stamina, float maxStamina, float extra, string expected) =>
+        Assert.Equal(expected, BarRules.Percentages(stamina, maxStamina, extra, FriendState.Fine));
+
+    [Fact]
+    public void Dead_friends_have_no_percentages() =>
+        Assert.Equal("", BarRules.Percentages(0.5f, 1f, 0f, FriendState.Dead));
+
+    [Theory]
+    [InlineData("Mika", "steam name", "Mika")]
+    [InlineData("", "steam name", "steam name")]
+    [InlineData(null, "steam name", "steam name")]
+    [InlineData(null, null, "")]
+    public void Name_falls_back_while_the_game_has_not_set_one(string? name, string? fallback, string expected) =>
+        Assert.Equal(expected, BarRules.DisplayName(name, fallback));
 }

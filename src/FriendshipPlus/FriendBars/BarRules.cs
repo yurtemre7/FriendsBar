@@ -64,6 +64,31 @@ public static class BarRules
         _ => name,
     };
 
+    /// <summary>In an offline game the game may never set a character's name, so use the player's own.</summary>
+    public static string DisplayName(string? name, string? fallback) =>
+        string.IsNullOrWhiteSpace(name) ? fallback ?? "" : name!;
+
+    /// <summary>
+    /// Everything is a share of the whole bar. Once effects take up part of it, the most stamina the
+    /// friend can have is shown too, as in "64 / 80%".
+    /// </summary>
+    public static string Percentages(float stamina, float maxStamina, float extra, FriendState state)
+    {
+        if (state == FriendState.Dead)
+        {
+            return "";
+        }
+
+        int current = Percent(stamina);
+        int most = Percent(maxStamina);
+        int bonus = Percent(extra);
+        string text = most < 100 ? $"{current} / {most}%" : $"{current}%";
+        return bonus > 0 ? $"{text}  +{bonus}%" : text;
+    }
+
+    private static int Percent(float amount) =>
+        (int)Math.Round(Math.Max(0f, amount) * 100f, MidpointRounding.AwayFromZero);
+
     /// <param name="depth">Distance in front of the camera. Negative means behind it.</param>
     public static bool ShowsAboveHead(float distance, float depth, float range, FriendState state) =>
         state != FriendState.Dead && depth > 0f && distance <= range;

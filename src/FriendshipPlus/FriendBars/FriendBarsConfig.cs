@@ -12,6 +12,7 @@ internal sealed class FriendBarsConfig
     internal ConfigEntry<ScreenCorner> Corner { get; }
     internal ConfigEntry<float> Scale { get; }
     internal ConfigEntry<float> OverheadRange { get; }
+    internal ConfigEntry<bool> Percentages { get; }
     internal ConfigEntry<bool> Preview { get; }
 
     internal FriendBarsConfig(ConfigFile config)
@@ -35,6 +36,10 @@ internal sealed class FriendBarsConfig
             new ConfigDescription(
                 "How far away, in metres, bars above heads are still shown.",
                 new AcceptableValueRange<float>(1f, 500f)));
+        Percentages = config.Bind(
+            Section, "Percentages", true,
+            "Show stamina and extra stamina as numbers. 64 / 80% means 64% of the whole bar is left, "
+            + "and effects such as hunger limit it to 80%.");
         Preview = config.Bind(
             Section, "Preview", false,
             "Also show bars for your own character, to check the look when playing alone.");
