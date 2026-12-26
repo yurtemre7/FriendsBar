@@ -1,0 +1,75 @@
+name: Release
+
+# Publishes the zip in package/ as a GitHub release and on Thunderstore.
+# It doesn't build the mod, because that needs PEAK's own files, which can't be
+# in this repository. A push that keeps the version changes nothing, because what is
+# already published is skipped.
+on:
+  push:
+    branches: [main]
+  # For trying again after a failure.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the zip
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/FriendshipPlus/FriendshipPlus.csproj)
+          zip="package/emredev-FriendshipPlus-$version.zip"
+          if [ ! -f "$zip" ]; then
+            echo "::error::The project is at version $version, but $zip is missing."
+            exit 1
+          fi
+          packed=$(unzip -p "$zip" manifest.json | jq -r .version_number)
+          if [ "$packed" != "$version" ]; then
+            echo "::error::$zip holds version $packed."
+            exit 1
+          fi
+          awk -v heading="## [$version]" 'index($0, "## [") == 1 { on = index($0, heading) == 1; next } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no entry for $version."
+            exit 1
+          fi
+          printf '\n**To install:** download `%s` below and follow the [tutorial](https://github.com/%s#installing).\n' \
+            "$(basename "$zip")" "$GITHUB_REPOSITORY" >> "$RUNNER_TEMP/notes.md"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "ZIP=$zip" >> "$GITHUB_ENV"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            echo "::notice::The GitHub release v$VERSION already exists."
+            exit 0
+          fi
+          gh release create "v$VERSION" "$ZIP" --target "$GITHUB_SHA" \
+            --title "Friendship Plus $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+
+      - name: Upload to Thunderstore
+        env:
+          TCLI_AUTH_TOKEN: ${{ secrets.THUNDERSTORE_TOKEN }}
+          # The tool was made for an older .NET than the one on the runner.
+          DOTNET_ROLL_FORWARD: Major
+        run: |
+          page="https://thunderstore.io/api/experimental/package/emredev/FriendshipPlus/$VERSION/"
+          if curl -fsS -o /dev/null "$page" 2> /dev/null; then
+            echo "::notice::Version $VERSION is already on Thunderstore."
+            exit 0
+          fi
+          if [ -z "$TCLI_AUTH_TOKEN" ]; then
+            echo "::error::Add the repository secret THUNDERSTORE_TOKEN first."
+            exit 1
+          fi
+          dotnet tool install tcli --version 0.2.4 --tool-path "$RUNNER_TEMP/tcli"
+          "$RUNNER_TEMP/tcli/tcli" publish --config-path thunderstore/thunderstore.toml --file "$ZIP"

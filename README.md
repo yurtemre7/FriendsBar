@@ -106,11 +106,12 @@ The mod uses PEAK's own classes, so it only builds on a computer with the game i
 
 ## Releasing
 
-1. Set the new version in `src/FriendshipPlus/FriendshipPlus.csproj`, add it to `CHANGELOG.md`, and merge that.
-2. Run `dotnet build -c Release` on a computer with the game installed.
-3. Create a GitHub release with a tag such as `v0.1.0` and attach the zip from `artifacts/thunderstore/release/`.
+1. Set the new version in `src/FriendshipPlus/FriendshipPlus.csproj` and add it to `CHANGELOG.md`.
+2. Run `dotnet build -c Release` on a computer with the game installed. GitHub can't build the mod, because it doesn't have the game's files.
+3. Replace the zip in `package/` with the new one from `artifacts/thunderstore/release/`.
+4. Merge everything into `main`.
 
-Publishing the release uploads the same zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. If that fails, run the **Publish to Thunderstore** workflow again with the tag.
+Every push to `main` runs the **Release** workflow. If the version is new, it creates the GitHub release and uploads the same zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. Otherwise it changes nothing. If one part fails, run the workflow again from the **Actions** tab.
 
 Created from the [PEAK BepInEx template](https://github.com/PEAKModding/BepInExTemplate).
 

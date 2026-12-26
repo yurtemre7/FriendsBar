@@ -1,4 +1,4 @@
-# Used by .github/workflows/publish-thunderstore.yml to upload the zip of a GitHub release.
+# Used by .github/workflows/release.yml to upload the zip in package/.
 # The page's name, description and dependencies come from the manifest inside that zip.
 
 [config]
