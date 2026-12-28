@@ -10,6 +10,8 @@ Your friends don't need the mod, because PEAK already sends these values to ever
 
 The corner list also shows where each friend is: how far away, in which direction, and how far above or below you.
 
+When a friend passes out, their bar counts down the seconds left to help them. A message also tells you when a friend passes out or dies.
+
 ![Two pretend friends in the airport. The list at the top left shows their bars, with an arrow, distance and height beside them, and one also has a bar above their head.](docs/images/corner-and-overhead.jpg)
 
 ![Close-up of the corner list: a friend 30 metres away and 6 metres higher, and a dead friend without an arrow.](docs/images/corner-list.jpg)
@@ -76,6 +78,8 @@ Numbers such as `64 / 80%  +20%` mean that 64% of the whole bar is left, effects
 
 The arrow beside a bar points towards that friend. Up means straight ahead of the camera, and down means behind you. Two stacked signs instead of an arrow mean the friend is almost directly above or below. The larger number is the distance, and the smaller one, shown from 5 metres, is how much higher or lower they are. Dead friends have no arrow.
 
+Beside a passed-out friend's name is the number of seconds until they die. `43 s (carried)` means that someone is carrying them, which stops the countdown. It gets shorter when nobody is left to help. A friend can also give up sooner, and if you join while they are passed out, the number is too high.
+
 You aren't in the list, and neither is a friend you're spectating, because the game's own bar already shows them.
 
 ## Settings
@@ -91,6 +95,8 @@ Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.Frie
 | Overhead range | 30 | How far away bars above heads are shown, in the game's metres |
 | Percentages | true | Shows the numbers |
 | Distance and direction | true | Shows the distance, arrow and height in the corner list |
+| Rescue countdown | true | Shows the seconds left to help a passed-out friend, in place of their stamina percentage |
+| Alerts | true | Shows a message when a friend passes out or dies, even while the bars are off |
 | Preview | false | Adds two pretend friends, who stand near you as capsules only you can see |
 
 ## Updating
@@ -111,7 +117,7 @@ Your settings are kept when you update. The [changelog](CHANGELOG.md) lists what
 3. Copy `yurtemre7.FriendsBar.dll` from the zip's `plugins` folder into `BepInEx/plugins` in the game folder, and choose to replace the old file.
 4. Start PEAK.
 
-To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.3.1]`.
+To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.4.0]`.
 
 ## Removing
 

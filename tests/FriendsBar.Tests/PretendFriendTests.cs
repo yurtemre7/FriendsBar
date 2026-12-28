@@ -41,4 +41,18 @@ public class PretendFriendTests
         Assert.Equal(
             [FriendState.Fine, FriendState.PassedOut, FriendState.Dead],
             Loop(1).Select(values => values.State).Distinct().Order());
+
+    [Fact]
+    public void Second_friend_has_a_countdown_only_while_passed_out() =>
+        Assert.All(Loop(1), values => Assert.Equal(values.State == FriendState.PassedOut, values.Rescue != null));
+
+    [Fact]
+    public void Second_friend_is_carried_before_the_countdown_runs_out()
+    {
+        List<Rescue> countdown = Loop(1).Take(300).Where(values => values.Rescue != null)
+            .Select(values => values.Rescue!.Value).ToList();
+        Assert.True(countdown[0].OnHold);
+        Assert.False(countdown[^1].OnHold);
+        Assert.Equal(1, countdown[^1].Seconds);
+    }
 }

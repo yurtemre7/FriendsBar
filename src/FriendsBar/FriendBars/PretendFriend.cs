@@ -32,18 +32,29 @@ public static class PretendFriend
         return Create("Pretend climber", FriendState.Fine, statuses, Swing(time, 8f), extra);
     }
 
-    /// <summary>Gets hurt, passes out, dies and starts over.</summary>
+    /// <summary>Gets hurt, passes out, is carried for a moment, dies and starts over.</summary>
     private static FriendValues Casualty(float time, int statusCount)
     {
-        float progress = Phase(time, 30f);
+        const float Loop = 30f;
+        const float PutDown = 0.7f;
+        const float Death = 0.8f;
+        float progress = Phase(time, Loop);
         FriendState state = progress < 0.6f ? FriendState.Fine
-            : progress < 0.8f ? FriendState.PassedOut
+            : progress < Death ? FriendState.PassedOut
             : FriendState.Dead;
 
         var statuses = new float[statusCount];
         statuses[Cold] = 0.1f;
         statuses[Injury] = Math.Min(0.9f, 0.1f + progress * 1.4f);
-        return Create("Pretend casualty", state, statuses, state == FriendState.Fine ? 1f : 0f, 0f);
+        FriendValues values =
+            Create("Pretend casualty", state, statuses, state == FriendState.Fine ? 1f : 0f, 0f);
+        if (state != FriendState.PassedOut)
+        {
+            return values;
+        }
+
+        float left = (Death - Math.Max(progress, PutDown)) * Loop;
+        return values with { Rescue = new Rescue((int)Math.Ceiling(left), OnHold: progress < PutDown) };
     }
 
     private static FriendValues Create(

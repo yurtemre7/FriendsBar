@@ -18,6 +18,7 @@ internal sealed class FriendBar : MonoBehaviour
     private const float TextRowHeight = 40f;
     private const float NameWidth = 340f;
     private const float PercentagesWidth = 260f;
+    private const float BarsLeft = 10f;
     private const float DimmedAlpha = 0.45f;
 
     // Below this the game hides the fill, because its rounded ends would overlap.
@@ -36,6 +37,7 @@ internal sealed class FriendBar : MonoBehaviour
     private CanvasGroup group = null!;
     private TextMeshProUGUI nameText = null!;
     private TextMeshProUGUI percentagesText = null!;
+    private TextMeshProUGUI rescueText = null!;
 
     private RectTransform fullBar = null!;
     private RectTransform stamina = null!;
@@ -138,6 +140,10 @@ internal sealed class FriendBar : MonoBehaviour
         nameText = CreateHeaderText("Name", 0f, NameWidth, TextAlignmentOptions.Left);
         percentagesText = CreateHeaderText(
             "Percentages", NameWidth, PercentagesWidth, TextAlignmentOptions.Right);
+        // In place of the percentages, but outside the bars' group, so it stays bright.
+        rescueText = CreateRowText(
+            "Rescue countdown", transform, new Vector2(BarsLeft + NameWidth, -TextRowHeight / 2f),
+            PercentagesWidth, maxSize: 36f, TextAlignmentOptions.Right);
     }
 
     /// <summary>
@@ -153,7 +159,7 @@ internal sealed class FriendBar : MonoBehaviour
         var rect = (RectTransform)copy.transform;
         rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
         rect.pivot = new Vector2(0f, 1f);
-        rect.anchoredPosition = new Vector2(10f, 0f);
+        rect.anchoredPosition = new Vector2(BarsLeft, 0f);
         rect.localScale = Vector3.one;
 
         Place(mainBar, new Vector2(fullBar.sizeDelta.x, 45f), -94f);
@@ -238,12 +244,15 @@ internal sealed class FriendBar : MonoBehaviour
         return text;
     }
 
-    internal void Show(FriendValues values, bool showName, bool showPercentages)
+    internal void Show(FriendValues values, bool showName, bool showPercentages, bool showRescue)
     {
         group.alpha = values.State == FriendState.Fine ? 1f : DimmedAlpha;
         nameText.enabled = showName;
         nameText.text = BarRules.Label(values.Name, values.State);
-        percentagesText.enabled = showPercentages;
+        Rescue? rescue = showRescue ? values.Rescue : null;
+        rescueText.enabled = rescue != null;
+        rescueText.text = rescue?.Text ?? "";
+        percentagesText.enabled = showPercentages && rescue == null;
         percentagesText.text = BarRules.Percentages(
             values.Stamina, values.MaxStamina, values.Extra, values.State);
 

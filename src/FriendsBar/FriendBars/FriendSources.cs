@@ -44,18 +44,31 @@ internal sealed record RealFriend(Character Character) : IFriend
     {
         CharacterData data = Character.data;
         CharacterAfflictions afflictions = Character.refs.afflictions;
+        FriendState state = BarRules.StateOf(data.dead, data.passedOut || data.fullyPassedOut);
         return new FriendValues(
             // Not set yet while someone is joining.
             Character.characterName ?? "",
-            BarRules.StateOf(data.dead, data.passedOut || data.fullyPassedOut),
+            state,
             data.currentStamina,
             Character.GetMaxStamina(),
             data.extraStamina,
             data.petrifyAmount / 100f,
             afflictions.currentStatuses,
             Shielded: data.isInvincible,
-            SafeFromHunger: !afflictions.canGetHungry);
+            SafeFromHunger: !afflictions.canGetHungry,
+            Rescue: state == FriendState.PassedOut ? ReadRescue() : null);
     }
+
+    /// <summary>
+    /// Every player's game runs this timer for every friend. It can't see a friend holding the button to
+    /// give up, so they may die sooner.
+    /// </summary>
+    private Rescue ReadRescue() =>
+        Rescue.From(
+            Character.data.deathTimer,
+            nobodyLeftToHelp: !Character.HasMeaningfulTempStatuses() && Character.NobodyIsAlive(),
+            carried: Character.data.carrier != null,
+            turning: Character.refs.afflictions.willZombify);
 }
 
 /// <summary>A plain capsule standing near you, visible only on this screen, with made-up values.</summary>
