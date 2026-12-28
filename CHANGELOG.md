@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.8.0] - 2026-12-28
+
+- When you or a friend falls 15 metres or more, a message says how far, such as "Mika fell 43 m". The new setting "Fall callouts" turns this off.
+- The end screen now has a note with an award for everyone: the biggest fall, who carried friends the longest, who passed out or died the most, or how they got through the climb. The new setting "Awards after the climb" turns this off.
+
 ## [0.7.0] - 2026-12-28
 
 - When you look at an item, its name now says how much it weighs, such as "(7.5kg)". 1kg takes up 1% of your stamina bar. A backpack's weight includes what is in it, and items that weigh nothing show no weight. The new setting "Item weight" turns this off.

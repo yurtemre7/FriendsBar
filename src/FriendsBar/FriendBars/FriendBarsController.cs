@@ -30,6 +30,7 @@ internal sealed class FriendBarsController : MonoBehaviour
         DontDestroyOnLoad(host);
         host.AddComponent<FriendBarsController>().config = config;
         HoverWeight.AddTo(host, config);
+        ClimbWatcher.AddTo(host, config);
     }
 
     // After the game has moved characters and the camera, so bars above heads don't lag behind.
@@ -124,19 +125,9 @@ internal sealed class FriendBarsController : MonoBehaviour
             FriendValues values = friend.Read();
             return (friend, values.Name, values.State);
         }));
-        if (news.Count == 0 || !config.Alerts.Value)
+        if (config.Alerts.Value)
         {
-            return;
-        }
-
-        PlayerConnectionLog log = FindAnyObjectByType<PlayerConnectionLog>();
-        if (log == null)
-        {
-            return;
-        }
-        foreach (string message in news)
-        {
-            log.AddMessage($"{log.GetColorTag(log.leftColor)}{message}</color>");
+            MessageLog.Add(news);
         }
     }
 

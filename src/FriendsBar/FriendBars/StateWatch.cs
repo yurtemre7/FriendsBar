@@ -21,13 +21,10 @@ public sealed class StateWatch<TFriend> where TFriend : notnull
             current[friend] = state;
             if (known.TryGetValue(friend, out FriendState before) && state > before)
             {
-                news.Add($"{WithoutTags(name)} {(state == FriendState.Dead ? "died" : "passed out")}");
+                news.Add($"{BarRules.WithoutTags(name)} {(state == FriendState.Dead ? "died" : "passed out")}");
             }
         }
         known = current;
         return news;
     }
-
-    /// <summary>The game's message list applies formatting tags, and names are other people's text.</summary>
-    private static string WithoutTags(string name) => name.Replace("<", "").Replace(">", "");
 }
