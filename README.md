@@ -116,7 +116,7 @@ Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.Frie
 | Awards after the climb | true | Shows everyone's award on the end screen, even while the bars are off |
 | Ping hints | true | Points to friends' pings that are out of your view, even while the bars are off |
 | Item weight | true | Shows how much an item weighs when you look at it, even while the bars are off |
-| Preview | false | Adds two pretend friends, who stand near you as capsules, and pings on surfaces around you. F8 opens and closes a pretend end screen with the awards so far. Only you can see any of this |
+| Preview | false | Adds two pretend friends, who stand near you as capsules, and pings on surfaces around you. Only you can see them |
 
 ## Updating
 

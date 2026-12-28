@@ -10,7 +10,7 @@ namespace FriendsBar.FriendBars;
 /// </summary>
 internal sealed class ClimbWatcher : MonoBehaviour
 {
-    private readonly ClimbLog<object> log = new();
+    private readonly ClimbLog<Character> log = new();
     private readonly FailureLimit failures = new();
     private readonly AwardsView awards = new();
 
@@ -35,7 +35,6 @@ internal sealed class ClimbWatcher : MonoBehaviour
         catch (Exception e)
         {
             failures.Add(Time.unscaledTime);
-            awards.ClosePreview();
             Plugin.Log.LogError(
                 failures.GaveUp
                     ? $"Fall callouts and awards are off until the game restarts: {e}"
@@ -60,16 +59,19 @@ internal sealed class ClimbWatcher : MonoBehaviour
         // Winning starts a cutscene that moves everyone.
         if (me.refs.stats.CanRecord)
         {
-            List<(object, string Name, int Metres)> falls = log.Update(Time.time, Scouts());
+            List<(Character, string Name, int Metres)> falls = log.Update(Time.time, Scouts());
             if (config.FallCallouts.Value)
             {
                 MessageLog.Add(falls.Select(fall => $"{BarRules.WithoutTags(fall.Name)} fell {fall.Metres} m"));
             }
         }
-        awards.Update(gui, config, log);
+        if (config.ClimbAwards.Value)
+        {
+            awards.Update(gui, log);
+        }
     }
 
-    private IEnumerable<(object, ScoutMoment)> Scouts()
+    private IEnumerable<(Character, ScoutMoment)> Scouts()
     {
         List<Character> characters = PlayerHandler.GetAllPlayerCharacters()
             .Where(character => character != null && character._refsInitialized).ToList();
@@ -84,16 +86,6 @@ internal sealed class ClimbWatcher : MonoBehaviour
                 holdsOn ? 0f : -data.avarageVelocity.y * CharacterStats.unitsToMeters,
                 CanFall: !character.warping && data.carrier == null,
                 Carrying: characters.Any(other => other.data.carrier == character)));
-        }
-
-        for (int index = 0; config.Preview.Value && index < PretendFriend.Count; index++)
-        {
-            FriendValues values = PretendFriend.At(index, Time.time, CharacterAfflictions.NumStatusTypes);
-            yield return (index, new ScoutMoment(
-                values.Name, values.State,
-                PretendFriend.ClimbedHeight(index, Time.time) * CharacterStats.unitsToMeters,
-                PretendFriend.FallSpeed(index, Time.time) * CharacterStats.unitsToMeters,
-                CanFall: true, Carrying: false));
         }
     }
 }

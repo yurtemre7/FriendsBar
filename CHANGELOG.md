@@ -4,7 +4,6 @@
 
 - When you or a friend falls 15 metres or more, a message says how far, such as "Mika fell 43 m". The new setting "Fall callouts" turns this off.
 - The end screen now has a note with an award for everyone: the biggest fall, who carried friends the longest, who passed out or died the most, or how they got through the climb. The new setting "Awards after the climb" turns this off.
-- With Preview on, the pretend climber now loses their grip and falls 24 metres every half minute. F8 shows the awards so far on a pretend end screen, and F8 again closes it.
 
 ## [0.7.0] - 2026-12-28
 

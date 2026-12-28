@@ -59,7 +59,7 @@ public class WhereaboutsTests
         List<float> heights = Enumerable.Range(0, 600)
             .Select(step => PretendFriend.ClimbedHeight(0, step * 0.1f)).ToList();
         Assert.InRange(heights.Min(), 0f, 0.2f);
-        Assert.InRange(heights.Max(), 14.8f, 15f);
+        Assert.InRange(heights.Max(), 11.8f, 12f);
         Assert.Equal(0f, PretendFriend.ClimbedHeight(1, 7f));
     }
 

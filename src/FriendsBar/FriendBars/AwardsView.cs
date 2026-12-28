@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using BepInEx;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,13 +8,10 @@ using Object = UnityEngine.Object;
 namespace FriendsBar.FriendBars;
 
 /// <summary>
-/// Puts a note with everyone's awards next to the report on the game's end screen. With Preview on, a
-/// key shows a copy of that screen that does nothing, so the climb goes on.
+/// Puts a note with everyone's awards next to the report on the game's end screen.
 /// </summary>
 internal sealed class AwardsView
 {
-    internal const KeyCode PreviewKey = KeyCode.F8;
-
     private const string NoteName = "FriendsBar awards";
 
     // Measured on the game's report, in its canvas units, from the middle of the screen. The note starts
@@ -31,106 +27,28 @@ internal sealed class AwardsView
     // As many as fit above the bottom of the screen. The game itself has at most 4 scouts.
     private const int MostRows = 10;
 
-    private static readonly Color[] PretendColors = [new(0.95f, 0.6f, 0.2f), new(0.35f, 0.65f, 0.95f)];
-
     private EndScreen? done;
-    private GameObject? preview;
 
-    internal void Update(GUIManager gui, FriendBarsConfig config, ClimbLog<object> log)
+    internal void Update(GUIManager gui, ClimbLog<Character> log)
     {
         EndScreen screen = gui.endScreen;
-        if (screen == null)
+        if (screen != null && screen.isOpen && done != screen)
         {
-            return;
-        }
-
-        if (screen.isOpen)
-        {
-            ClosePreview();
-            if (config.ClimbAwards.Value && done != screen)
-            {
-                // Set first, so a failure doesn't add a note again and again.
-                done = screen;
-                AddNote(screen, Rows(log, withPretend: false));
-            }
-            return;
-        }
-
-        if (!config.Preview.Value || !config.ClimbAwards.Value)
-        {
-            ClosePreview();
-        }
-        else if (UnityInput.Current.GetKeyDown(PreviewKey))
-        {
-            if (preview != null)
-            {
-                ClosePreview();
-            }
-            else
-            {
-                OpenPreview(screen, Rows(log, withPretend: true));
-            }
+            // Set first, so a failure doesn't add a note again and again.
+            done = screen;
+            AddNote(screen, Rows(log));
         }
     }
 
-    internal void ClosePreview()
+    private static List<Row> Rows(ClimbLog<Character> log)
     {
-        if (preview != null)
-        {
-            Object.Destroy(preview);
-        }
-        preview = null;
-    }
-
-    private static List<Row> Rows(ClimbLog<object> log, bool withPretend)
-    {
-        List<(object Scout, string Name, Color Color, bool IsLocal)> scouts =
-            PlayerHandler.GetAllPlayerCharacters()
-                .Where(character => character != null && character._refsInitialized)
-                .Select(character => ((object)character, character.characterName ?? "",
-                    character.refs.customization.PlayerColor, character.IsLocal))
-                .ToList();
-        for (int index = 0; withPretend && index < PretendFriend.Count; index++)
-        {
-            string name = PretendFriend.At(index, Time.time, CharacterAfflictions.NumStatusTypes).Name;
-            scouts.Add((index, name, PretendColors[index], false));
-        }
-
-        List<string> awards = log.Awards(scouts.Select(scout => scout.Scout).ToList());
+        List<Character> scouts = PlayerHandler.GetAllPlayerCharacters()
+            .Where(character => character != null && character._refsInitialized).ToList();
+        List<string> awards = log.Awards(scouts);
         return scouts
-            .Select((scout, index) => new Row(scout.Name, scout.Color, scout.IsLocal, awards[index]))
+            .Select((scout, index) => new Row(
+                scout.characterName ?? "", scout.refs.customization.PlayerColor, scout.IsLocal, awards[index]))
             .Take(MostRows).ToList();
-    }
-
-    /// <summary>The game's end screen is switched off until the end, and so is its copy at first.</summary>
-    private void OpenPreview(EndScreen original, List<Row> rows)
-    {
-        if (original.gameObject.activeSelf)
-        {
-            return;
-        }
-
-        preview = Object.Instantiate(original.gameObject, original.transform.parent);
-        preview.name = "FriendsBar pretend end screen";
-        EndScreen screen = preview.GetComponent<EndScreen>();
-        screen.canvasGroup.alpha = 1f;
-        screen.canvasGroup.interactable = screen.canvasGroup.blocksRaycasts = false;
-        screen.buttons.SetActive(false);
-        screen.WaitingForPlayersUI.gameObject.SetActive(false);
-        for (int i = 0; i < screen.scoutWindows.Length; i++)
-        {
-            EndScreenScoutWindow window = screen.scoutWindows[i];
-            window.gameObject.SetActive(i < rows.Count);
-            if (i < rows.Count)
-            {
-                window.Init(rows[i].IsLocal, rows[i].Name, rows[i].Color);
-            }
-        }
-        AddNote(screen, rows);
-
-        // Its script ends the climb, so it has to be gone before the copy is switched on.
-        Object.DestroyImmediate(screen);
-        preview.SetActive(true);
     }
 
     private static void AddNote(EndScreen screen, List<Row> rows)

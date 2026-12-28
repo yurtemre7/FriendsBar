@@ -82,7 +82,6 @@ internal sealed class FriendBarsConfig
         Preview = config.Bind(
             Section, "Preview", false,
             "For trying the bars alone: adds two pretend friends, who stand near you "
-            + "as capsules, and pings around you. F8 shows the awards so far on a pretend end screen, and "
-            + "F8 again closes it. Only you see any of this.");
+            + "as capsules, and pings around you. Only you see them.");
     }
 }
