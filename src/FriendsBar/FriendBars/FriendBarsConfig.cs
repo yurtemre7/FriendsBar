@@ -13,6 +13,7 @@ internal sealed class FriendBarsConfig
     internal ConfigEntry<float> Scale { get; }
     internal ConfigEntry<float> OverheadRange { get; }
     internal ConfigEntry<bool> Percentages { get; }
+    internal ConfigEntry<bool> OwnBarNumbers { get; }
     internal ConfigEntry<bool> DistanceAndDirection { get; }
     internal ConfigEntry<bool> RescueCountdown { get; }
     internal ConfigEntry<bool> Alerts { get; }
@@ -43,6 +44,9 @@ internal sealed class FriendBarsConfig
             Section, "Percentages", true,
             "Show stamina, extra stamina and effects as numbers. 64 / 80% means 64% of the whole bar is left, "
             + "and effects such as hunger limit it to 80%.");
+        OwnBarNumbers = config.Bind(
+            Section, "Numbers on your own bar", true,
+            "Show the same numbers on the game's own stamina bar. Also works while friends' bars are off.");
         DistanceAndDirection = config.Bind(
             Section, "Distance and direction", true,
             "Show in the corner list how far away each friend is, an arrow towards them, and how far above "

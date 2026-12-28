@@ -17,6 +17,7 @@ internal sealed class FriendBarsController : MonoBehaviour
     private readonly List<IFriend> listed = [];
     private readonly StateWatch<IFriend> states = new();
     private readonly FailureLimit failures = new();
+    private readonly OwnBarNumbers ownNumbers = new();
 
     private readonly List<PretendFigure> pretendFriends =
         Enumerable.Range(0, PretendFriend.Count).Select(index => new PretendFigure(index)).ToList();
@@ -67,12 +68,26 @@ internal sealed class FriendBarsController : MonoBehaviour
             return;
         }
 
+        UpdateOwnNumbers(gui.bar);
         FindListed();
         TellNews();
         BarPlacement placement = config.Placement.Value;
         Camera? camera = MainCamera.instance != null ? MainCamera.instance.cam : null;
         UpdateCorner(gui.hudCanvas, camera, BarRules.ShowsCorner(placement));
         UpdateOverhead(gui.hudCanvas, camera, BarRules.ShowsOverhead(placement));
+    }
+
+    private void UpdateOwnNumbers(StaminaBar bar)
+    {
+        Character watched = Character.observedCharacter;
+        if (config.OwnBarNumbers.Value && IsReady(watched))
+        {
+            ownNumbers.Show(bar, new RealFriend(watched).Read());
+        }
+        else
+        {
+            ownNumbers.Remove();
+        }
     }
 
     private void FindListed()
@@ -265,6 +280,7 @@ internal sealed class FriendBarsController : MonoBehaviour
     {
         Clear(cornerBars);
         Clear(overheadBars);
+        ownNumbers.Remove();
         pretendFriends.ForEach(friend => friend.Remove());
     }
 

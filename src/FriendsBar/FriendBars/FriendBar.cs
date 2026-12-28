@@ -90,6 +90,7 @@ internal sealed class FriendBar : MonoBehaviour
     {
         Rect = (RectTransform)transform;
         Rect.sizeDelta = new Vector2(Width, Height);
+        OwnBarNumbers.RemoveFromCopy(copy);
 
         StaminaBar source = copy.GetComponentInChildren<StaminaBar>(includeInactive: true);
         if (source == null || !source.extraBar.IsChildOf(copy.transform))
@@ -203,7 +204,7 @@ internal sealed class FriendBar : MonoBehaviour
     }
 
     /// <summary>Fills its part of the bar and shrinks to fit, so neighbouring numbers never overlap.</summary>
-    private static TextMeshProUGUI CreateStatusNumber(RectTransform segment)
+    internal static TextMeshProUGUI CreateStatusNumber(RectTransform segment)
     {
         TextMeshProUGUI text = CreateText("Number", segment, TextAlignmentOptions.Center);
         RectTransform rect = text.rectTransform;
