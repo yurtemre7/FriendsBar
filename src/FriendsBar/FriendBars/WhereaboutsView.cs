@@ -89,7 +89,7 @@ internal sealed class WhereaboutsView : MonoBehaviour
 
     private static Quaternion Upright(bool up) => Quaternion.Euler(0f, 0f, up ? 0f : 180f);
 
-    private static Sprite Icon(PointerShape shape)
+    internal static Sprite Icon(PointerShape shape)
     {
         if (Icons.TryGetValue(shape, out Sprite icon) && icon != null)
         {

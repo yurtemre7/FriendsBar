@@ -17,6 +17,7 @@ internal sealed class FriendBarsConfig
     internal ConfigEntry<bool> DistanceAndDirection { get; }
     internal ConfigEntry<bool> RescueCountdown { get; }
     internal ConfigEntry<bool> Alerts { get; }
+    internal ConfigEntry<bool> PingHints { get; }
     internal ConfigEntry<bool> ItemWeight { get; }
     internal ConfigEntry<bool> Preview { get; }
 
@@ -60,6 +61,10 @@ internal sealed class FriendBarsConfig
             Section, "Alerts", true,
             "Show a message when a friend passes out or dies, where the game tells you who joined or left. "
             + "Also works while the bars are off.");
+        PingHints = config.Bind(
+            Section, "Ping hints", true,
+            "When a friend pings something out of your view, show an arrow at the edge of the screen with "
+            + "their name and the distance. Also works while the bars are off.");
         ItemWeight = config.Bind(
             Section, "Item weight", true,
             "Show how much an item weighs next to its name when you look at it. 1kg takes up 1% of your "
@@ -67,6 +72,6 @@ internal sealed class FriendBarsConfig
         Preview = config.Bind(
             Section, "Preview", false,
             "For trying the bars alone: adds two pretend friends, who stand near you "
-            + "as capsules. Only you see them.");
+            + "as capsules, and pings around you. Only you see them.");
     }
 }

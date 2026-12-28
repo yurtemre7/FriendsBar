@@ -12,6 +12,8 @@ The corner list also shows where each friend is: how far away, in which directio
 
 When a friend passes out, their bar counts down the seconds left to help them. A message also tells you when a friend passes out or dies.
 
+When a friend pings something you can't see, an arrow at the edge of the screen shows which way to turn.
+
 ![Two pretend friends in the airport. The list at the top left shows their bars, with an arrow, distance and height beside them, and one also has a bar above their head.](docs/images/corner-and-overhead.jpg)
 
 ![Close-up of the corner list: a friend 30 metres away and 6 metres higher, and a dead friend without an arrow.](docs/images/corner-list.jpg)
@@ -82,7 +84,9 @@ Beside a passed-out friend's name is the number of seconds until they die. `43 s
 
 The game's own bar shows the same numbers for you, or for the friend you're spectating.
 
-When you look at an item, its weight is after its name, such as `(7.5kg)`. While you carry it, 1kg takes up 1% of your stamina bar. A backpack's weight includes what is in it. The number on your bar is rounded, so 7.5kg shows up there as 8.
+The arrow for a ping has the friend's name, the distance to the spot and the friend's colour. It lasts 6 seconds. Once you look the right way, it points down at the spot and PEAK's own hand taps there. Pings that were in view from the start get no arrow. PEAK itself hides pings from friends who are far away, and those stay hidden.
+
+When you look at an item, its weight is after its name, such as `(7.5kg)`. While you carry it, 1kg takes up 1% of your stamina bar. A backpack's weight includes what is in it. The number on your bar is rounded, so 7.5kg shows up there as 8. A few items, such as balloons and the passport you hold in the airport, weigh less than nothing and cancel out some of the weight you carry.
 
 You aren't in the list, and neither is a friend you're spectating, because the game's own bar already shows them.
 
@@ -102,8 +106,9 @@ Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.Frie
 | Distance and direction | true | Shows the distance, arrow and height in the corner list |
 | Rescue countdown | true | Shows the seconds left to help a passed-out friend, in place of their stamina percentage |
 | Alerts | true | Shows a message when a friend passes out or dies, even while the bars are off |
+| Ping hints | true | Points to friends' pings that are out of your view, even while the bars are off |
 | Item weight | true | Shows how much an item weighs when you look at it, even while the bars are off |
-| Preview | false | Adds two pretend friends, who stand near you as capsules only you can see |
+| Preview | false | Adds two pretend friends, who stand near you as capsules, and pings on surfaces around you. Only you can see them |
 
 ## Updating
 
