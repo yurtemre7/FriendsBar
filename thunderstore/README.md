@@ -13,6 +13,7 @@ The friends in these pictures are the pretend ones from the Preview setting.
 - **Find your friends.** The corner list shows how far away each friend is, an arrow towards them, and how far above or below you they are. You can turn this off.
 - **Rescue countdown.** See how many seconds are left to help a passed-out friend, and get a message when someone passes out or dies. You can turn both off.
 - **Pings you can't miss.** When a friend pings something out of your view, an arrow at the edge of the screen shows which way to turn. You can turn this off.
+- **Item weight.** Look at an item to see how much it weighs, such as `7.5kg`, including what is in a backpack. 1kg takes up 1% of your bar. You can turn this off.
 - **Press F7** to step through the corner list, bars above heads, both and off.
 
 Made for PEAK 3.2.0. The bars have been tried in the game with pretend friends, but not yet in a lobby with real ones. If something looks wrong, please [open an issue](https://github.com/yurtemre7/FriendsBar/issues).
@@ -27,4 +28,4 @@ To install by hand, follow the [step-by-step tutorial](https://github.com/yurtem
 
 Start PEAK with the mod once. Then change the settings in your mod manager's config editor, or in `BepInEx/config/yurtemre7.FriendsBar.cfg`. Changes apply the next time you start the game.
 
-You can choose the corner, the size, the key, how far away bars above heads are shown, and whether numbers on friends' bars and your own, distance and direction, the rescue countdown, alerts and ping hints are shown. Turn on `Preview` to try the bars alone: it adds two pretend friends that only you can see. All settings are listed [on GitHub](https://github.com/yurtemre7/FriendsBar#settings).
+You can choose the corner, the size, the key, how far away bars above heads are shown, and whether numbers on friends' bars and your own, distance and direction, the rescue countdown, alerts, ping hints and item weights are shown. Turn on `Preview` to try the bars alone: it adds two pretend friends that only you can see. All settings are listed [on GitHub](https://github.com/yurtemre7/FriendsBar#settings).

@@ -18,6 +18,7 @@ internal sealed class FriendBarsConfig
     internal ConfigEntry<bool> RescueCountdown { get; }
     internal ConfigEntry<bool> Alerts { get; }
     internal ConfigEntry<bool> PingHints { get; }
+    internal ConfigEntry<bool> ItemWeight { get; }
     internal ConfigEntry<bool> Preview { get; }
 
     internal FriendBarsConfig(ConfigFile config)
@@ -64,6 +65,10 @@ internal sealed class FriendBarsConfig
             Section, "Ping hints", true,
             "When a friend pings something out of your view, show an arrow at the edge of the screen with "
             + "their name and the distance. Also works while the bars are off.");
+        ItemWeight = config.Bind(
+            Section, "Item weight", true,
+            "Show how much an item weighs next to its name when you look at it. 1kg takes up 1% of your "
+            + "stamina bar. A backpack's weight includes what is in it. Also works while the bars are off.");
         Preview = config.Bind(
             Section, "Preview", false,
             "For trying the bars alone: adds two pretend friends, who stand near you "

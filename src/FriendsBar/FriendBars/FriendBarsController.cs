@@ -29,6 +29,7 @@ internal sealed class FriendBarsController : MonoBehaviour
         var host = new GameObject("FriendsBar friend bars") { hideFlags = HideFlags.HideAndDontSave };
         DontDestroyOnLoad(host);
         host.AddComponent<FriendBarsController>().config = config;
+        HoverWeight.AddTo(host, config);
     }
 
     // After the game has moved characters and the camera, so bars above heads don't lag behind.
