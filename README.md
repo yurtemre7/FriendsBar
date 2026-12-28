@@ -80,6 +80,8 @@ The arrow beside a bar points towards that friend. Up means straight ahead of th
 
 Beside a passed-out friend's name is the number of seconds until they die. `43 s (carried)` means that someone is carrying them, which stops the countdown. It gets shorter when nobody is left to help. A friend can also give up sooner, and if you join while they are passed out, the number is too high.
 
+The game's own bar shows the same numbers for you, or for the friend you're spectating.
+
 You aren't in the list, and neither is a friend you're spectating, because the game's own bar already shows them.
 
 ## Settings
@@ -93,7 +95,8 @@ Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.Frie
 | Corner | TopLeft | Which corner holds the list |
 | Scale | 0.6 | Size of the bars, where 1 is the size of your own |
 | Overhead range | 30 | How far away bars above heads are shown, in the game's metres |
-| Percentages | true | Shows the numbers |
+| Percentages | true | Shows the numbers on friends' bars |
+| Numbers on your own bar | true | Shows the numbers on the game's own stamina bar, even while friends' bars are off |
 | Distance and direction | true | Shows the distance, arrow and height in the corner list |
 | Rescue countdown | true | Shows the seconds left to help a passed-out friend, in place of their stamina percentage |
 | Alerts | true | Shows a message when a friend passes out or dies, even while the bars are off |
@@ -117,7 +120,7 @@ Your settings are kept when you update. The [changelog](CHANGELOG.md) lists what
 3. Copy `yurtemre7.FriendsBar.dll` from the zip's `plugins` folder into `BepInEx/plugins` in the game folder, and choose to replace the old file.
 4. Start PEAK.
 
-To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.4.0]`.
+To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.5.0]`.
 
 ## Removing
 
