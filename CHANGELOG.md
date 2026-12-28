@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.0] - 2026-12-28
+
+- When you look at an item, its name now says how much it weighs, in percent of your stamina bar, such as "(weight 7.5)". A backpack's weight includes what is in it. The new setting "Item weight" turns this off.
+
 ## [0.5.0] - 2026-12-28
 
 - The game's own stamina bar now shows the same numbers as your friends' bars: stamina, extra stamina and each effect. While you spectate, they are the numbers of the friend you watch. The new setting "Numbers on your own bar" turns this off.

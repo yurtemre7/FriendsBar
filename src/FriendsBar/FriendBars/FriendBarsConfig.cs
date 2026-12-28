@@ -17,6 +17,7 @@ internal sealed class FriendBarsConfig
     internal ConfigEntry<bool> DistanceAndDirection { get; }
     internal ConfigEntry<bool> RescueCountdown { get; }
     internal ConfigEntry<bool> Alerts { get; }
+    internal ConfigEntry<bool> ItemWeight { get; }
     internal ConfigEntry<bool> Preview { get; }
 
     internal FriendBarsConfig(ConfigFile config)
@@ -59,6 +60,10 @@ internal sealed class FriendBarsConfig
             Section, "Alerts", true,
             "Show a message when a friend passes out or dies, where the game tells you who joined or left. "
             + "Also works while the bars are off.");
+        ItemWeight = config.Bind(
+            Section, "Item weight", true,
+            "Show how much an item weighs next to its name when you look at it, in percent of your stamina "
+            + "bar. A backpack's weight includes what is in it. Also works while the bars are off.");
         Preview = config.Bind(
             Section, "Preview", false,
             "For trying the bars alone: adds two pretend friends, who stand near you "

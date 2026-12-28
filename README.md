@@ -82,6 +82,8 @@ Beside a passed-out friend's name is the number of seconds until they die. `43 s
 
 The game's own bar shows the same numbers for you, or for the friend you're spectating.
 
+When you look at an item, the number after its name, such as `(weight 7.5)`, is how much of your bar it takes up while you carry it, in percent. A backpack's weight includes what is in it. The number on your bar is rounded, so 7.5 shows up there as 8.
+
 You aren't in the list, and neither is a friend you're spectating, because the game's own bar already shows them.
 
 ## Settings
@@ -100,6 +102,7 @@ Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.Frie
 | Distance and direction | true | Shows the distance, arrow and height in the corner list |
 | Rescue countdown | true | Shows the seconds left to help a passed-out friend, in place of their stamina percentage |
 | Alerts | true | Shows a message when a friend passes out or dies, even while the bars are off |
+| Item weight | true | Shows how much an item weighs when you look at it, even while the bars are off |
 | Preview | false | Adds two pretend friends, who stand near you as capsules only you can see |
 
 ## Updating
@@ -120,7 +123,7 @@ Your settings are kept when you update. The [changelog](CHANGELOG.md) lists what
 3. Copy `yurtemre7.FriendsBar.dll` from the zip's `plugins` folder into `BepInEx/plugins` in the game folder, and choose to replace the old file.
 4. Start PEAK.
 
-To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.5.0]`.
+To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.7.0]`.
 
 ## Removing
 
