@@ -10,8 +10,8 @@ public static class ItemWeight
     private const float KilogramsPerUnit = 2.5f;
 
     /// <summary>
-    /// The same number as the percentage of the whole bar it takes up, like the one in the bar's weight segment. That one is rounded, but
-    /// here a light item's half kilogram matters.
+    /// The same number as the percentage in the bar's weight segment. That one is rounded, but here a
+    /// light item's half kilogram matters.
     /// </summary>
     public static string Label(string name, int units) =>
         $"{name} ({(units * KilogramsPerUnit).ToString("0.#", CultureInfo.InvariantCulture)}kg)";
