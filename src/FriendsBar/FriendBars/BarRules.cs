@@ -18,6 +18,7 @@ public enum ScreenCorner
     BottomRight,
 }
 
+/// <summary>From best to worst.</summary>
 public enum FriendState
 {
     Fine,

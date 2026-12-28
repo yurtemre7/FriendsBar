@@ -14,6 +14,8 @@ internal sealed class FriendBarsConfig
     internal ConfigEntry<float> OverheadRange { get; }
     internal ConfigEntry<bool> Percentages { get; }
     internal ConfigEntry<bool> DistanceAndDirection { get; }
+    internal ConfigEntry<bool> RescueCountdown { get; }
+    internal ConfigEntry<bool> Alerts { get; }
     internal ConfigEntry<bool> Preview { get; }
 
     internal FriendBarsConfig(ConfigFile config)
@@ -45,6 +47,14 @@ internal sealed class FriendBarsConfig
             Section, "Distance and direction", true,
             "Show in the corner list how far away each friend is, an arrow towards them, and how far above "
             + "or below you they are. Turn it off if finding each other should stay a challenge.");
+        RescueCountdown = config.Bind(
+            Section, "Rescue countdown", true,
+            "Show how many seconds are left to help a passed-out friend. It takes the place of their "
+            + "stamina percentage.");
+        Alerts = config.Bind(
+            Section, "Alerts", true,
+            "Show a message when a friend passes out or dies, where the game tells you who joined or left. "
+            + "Also works while the bars are off.");
         Preview = config.Bind(
             Section, "Preview", false,
             "For trying the bars alone: adds two pretend friends, who stand near you "

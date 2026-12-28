@@ -32,19 +32,49 @@ public static class PretendFriend
         return Create("Pretend climber", FriendState.Fine, statuses, Swing(time, 8f), extra);
     }
 
-    /// <summary>Gets hurt, passes out, dies and starts over.</summary>
+    /// <summary>
+    /// Passes out, is carried, put down and rescued. Then passes out again with little time left, dies
+    /// and starts over.
+    /// </summary>
     private static FriendValues Casualty(float time, int statusCount)
     {
-        float progress = Phase(time, 30f);
-        FriendState state = progress < 0.6f ? FriendState.Fine
-            : progress < 0.8f ? FriendState.PassedOut
-            : FriendState.Dead;
+        const float PassesOut = 10f;
+        const float PickedUp = 18f;
+        const float PutDown = 24f;
+        const float Rescued = 28f;
+        const float PassesOutAgain = 36f;
+        const float Dies = 46f;
+        const float StartsOver = 54f;
 
-        var statuses = new float[statusCount];
-        statuses[Cold] = 0.1f;
-        statuses[Injury] = Math.Min(0.9f, 0.1f + progress * 1.4f);
-        return Create("Pretend casualty", state, statuses, state == FriendState.Fine ? 1f : 0f, 0f);
+        float now = time % StartsOver;
+        return now switch
+        {
+            < PassesOut => Conscious(injury: Between(0.1f, 0.9f, now / PassesOut)),
+            < PickedUp => PassedOut(60f - (now - PassesOut), carried: false),
+            < PutDown => PassedOut(60f - (PickedUp - PassesOut), carried: true),
+            < Rescued => PassedOut(60f - (PickedUp - PassesOut) - (now - PutDown), carried: false),
+            < PassesOutAgain => Conscious(
+                injury: Between(0.4f, 0.9f, (now - Rescued) / (PassesOutAgain - Rescued))),
+            < Dies => PassedOut(Dies - now, carried: false),
+            _ => Show(FriendState.Dead, injury: 0.9f, rescue: null),
+        };
+
+        FriendValues Conscious(float injury) => Show(FriendState.Fine, injury, rescue: null);
+
+        FriendValues PassedOut(float secondsLeft, bool carried) => Show(
+            FriendState.PassedOut, injury: 0.9f, new Rescue((int)Math.Ceiling(secondsLeft), carried));
+
+        FriendValues Show(FriendState state, float injury, Rescue? rescue)
+        {
+            var statuses = new float[statusCount];
+            statuses[Cold] = 0.1f;
+            statuses[Injury] = injury;
+            float staminaLeft = state == FriendState.Fine ? 1f : 0f;
+            return Create("Pretend casualty", state, statuses, staminaLeft, extra: 0f) with { Rescue = rescue };
+        }
     }
+
+    private static float Between(float from, float to, float share) => from + (to - from) * share;
 
     private static FriendValues Create(
         string name, FriendState state, float[] statuses, float staminaLeft, float extra)

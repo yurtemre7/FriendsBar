@@ -15,6 +15,7 @@ internal sealed class FriendBarsController : MonoBehaviour
     private readonly Dictionary<IFriend, FriendBar> cornerBars = [];
     private readonly Dictionary<IFriend, FriendBar> overheadBars = [];
     private readonly List<IFriend> listed = [];
+    private readonly StateWatch<IFriend> states = new();
     private readonly FailureLimit failures = new();
 
     private readonly List<PretendFigure> pretendFriends =
@@ -67,6 +68,7 @@ internal sealed class FriendBarsController : MonoBehaviour
         }
 
         FindListed();
+        TellNews();
         BarPlacement placement = config.Placement.Value;
         Camera? camera = MainCamera.instance != null ? MainCamera.instance.cam : null;
         UpdateCorner(gui.hudCanvas, camera, BarRules.ShowsCorner(placement));
@@ -99,6 +101,29 @@ internal sealed class FriendBarsController : MonoBehaviour
         }
     }
 
+    private void TellNews()
+    {
+        List<string> news = states.Update(listed.Select(friend =>
+        {
+            FriendValues values = friend.Read();
+            return (friend, values.Name, values.State);
+        }));
+        if (news.Count == 0 || !config.Alerts.Value)
+        {
+            return;
+        }
+
+        PlayerConnectionLog log = FindAnyObjectByType<PlayerConnectionLog>();
+        if (log == null)
+        {
+            return;
+        }
+        foreach (string message in news)
+        {
+            log.AddMessage($"{log.GetColorTag(log.leftColor)}{message}</color>");
+        }
+    }
+
     /// <summary>
     /// Someone who is still joining has no status values yet. The game's own IsInitialized also waits
     /// for the scout report, which may not start before the climb.
@@ -128,7 +153,7 @@ internal sealed class FriendBarsController : MonoBehaviour
             bar.Rect.anchoredPosition = new Vector2(x, y);
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
             FriendValues values = listed[row].Read();
-            bar.Show(values, showName: true, config.Percentages.Value);
+            bar.Show(values, showName: true, config.Percentages.Value, config.RescueCountdown.Value);
 
             bool located = config.DistanceAndDirection.Value && camera != null && values.State != FriendState.Dead;
             bar.ShowWhereabouts(
@@ -192,7 +217,9 @@ internal sealed class FriendBarsController : MonoBehaviour
             bar.Rect.pivot = new Vector2(0.5f, 0f);
             bar.Rect.anchoredPosition = point + new Vector2(0f, OverheadGap);
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
-            bar.Show(values, showName: !friend.HasVisibleNameTag, config.Percentages.Value);
+            bar.Show(
+                values, showName: !friend.HasVisibleNameTag, config.Percentages.Value,
+                config.RescueCountdown.Value);
         }
     }
 

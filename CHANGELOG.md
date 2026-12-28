@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0] - 2026-12-28
+
+- A passed-out friend's bar now counts down the seconds left to help them, in the list and above their head. The countdown stops while someone carries them. The new setting "Rescue countdown" turns this off.
+- A message appears when a friend passes out or dies. The new setting "Alerts" turns this off.
+- With Preview on, the pretend casualty now passes out, is carried, gets rescued, passes out again and dies, so you can see all of this alone.
+
 ## [0.3.1] - 2026-12-27
 
 - Bars above heads no longer slide off the top of the screen when you stand close to a friend or look down at them. They now stay visible as long as you can see the friend.
