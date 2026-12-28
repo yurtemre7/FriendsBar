@@ -11,18 +11,27 @@ namespace FriendsBar.FriendBars;
 /// </summary>
 internal sealed class PingHintsController : MonoBehaviour
 {
-    private static readonly Color PretendColor = new(1f, 0.6f, 0.2f);
+    // In the engine's units. Pretend pings look for a surface this far.
+    private const float PretendReach = 200f;
+
+    // Keeps the arrow above the hand, as a share of the screen's height.
+    private const float HandHeight = 0.07f;
 
     /// <summary>A friend's latest ping. The game destroys its marker after two seconds.</summary>
-    private sealed class Ping(string name, Color color, Vector3 point, float since)
+    private sealed class Ping(
+        Character character, string name, Vector3 point, Vector3 normal, Vector3 pointing)
     {
+        internal readonly Character Character = character;
         internal readonly string Name = name;
-        internal readonly Color Color = color;
+        internal readonly Color Color = character.refs.customization.PlayerColor;
         internal readonly Vector3 Point = point;
-        internal readonly float Since = since;
+        internal readonly Vector3 Normal = normal;
+        internal readonly Vector3 Pointing = pointing;
+        internal readonly float Since = Time.time;
         internal GameObject? Marker;
         internal bool? Missed;
         internal PingHintView? View;
+        internal PingHand? Hand;
     }
 
     private readonly Dictionary<Character, Ping> pings = [];
@@ -114,9 +123,13 @@ internal sealed class PingHintsController : MonoBehaviour
             {
                 Remove(ping);
             }
+            Vector3 point = marker.transform.position;
             pings[character] = new Ping(
-                character.characterName ?? "", character.refs.customization.PlayerColor,
-                marker.transform.position, Time.time) { Marker = marker };
+                character, character.characterName ?? "", point,
+                marker.GetComponent<PointPing>().hitNormal, (point - character.Head).normalized)
+            {
+                Marker = marker,
+            };
         }
     }
 
@@ -129,36 +142,62 @@ internal sealed class PingHintsController : MonoBehaviour
             return;
         }
 
-        PretendPing made = PretendPing.At(Time.time);
-        if (made.Number == pretendNumber)
+        int number = PretendPing.NumberAt(Time.time);
+        if (number == pretendNumber)
         {
             return;
         }
 
-        pretendNumber = made.Number;
+        pretendNumber = number;
         Remove(pretend);
+        pretend = null;
         (Vector3 right, Vector3 forward) = LevelAxes(camera);
-        Vector3 point = camera.transform.position
-            + right * made.Right + Vector3.up * made.Up + forward * made.Forward;
-        pretend = new Ping("Pretend climber", PretendColor, point, Time.time);
+        foreach ((float toRight, float up, float ahead) in PretendPing.Ways(number))
+        {
+            Vector3 way = right * toRight + Vector3.up * up + forward * ahead;
+            // The same surfaces that the game lets players ping.
+            if (Physics.Raycast(
+                camera.transform.position, way, out RaycastHit hit, PretendReach,
+                HelperFunctions.GetMask(HelperFunctions.LayerType.TerrainMap)))
+            {
+                pretend = new Ping(Character.localCharacter, "Pretend climber", hit.point, hit.normal, way);
+                return;
+            }
+        }
     }
 
     private void Show(Ping ping, Canvas canvas, Camera camera)
     {
+        // Gone with the old scene.
+        if (ping.Character == null)
+        {
+            Remove(ping);
+            return;
+        }
+
         Vector3 screen = camera.WorldToScreenPoint(ping.Point);
         bool inView = PingRules.IsInView(
             new ScreenSpot(screen.x, screen.y, screen.z), camera.pixelWidth, camera.pixelHeight);
         ping.Missed ??= !inView;
 
         float age = Time.time - ping.Since;
-        if (!PingRules.ShowsHint(ping.Missed.Value, age, ping.Marker != null, inView))
+        if (!PingRules.ShowsHint(ping.Missed.Value, age))
         {
             Remove(ping);
             return;
         }
 
+        if (ping.Hand == null && PingRules.NeedsHand(hasMarker: ping.Marker != null, inView))
+        {
+            ping.Hand = PingHand.Create(ping.Character, ping.Point, ping.Normal, ping.Pointing);
+        }
+        if (ping.Hand != null)
+        {
+            ping.Hand.Face(camera);
+        }
+
         float scale = config.Scale.Value * PingRules.Pop(age);
-        (float X, float Y) spot = (screen.x, screen.y);
+        (float X, float Y) spot = (screen.x, screen.y + camera.pixelHeight * HandHeight);
         float? angle = null;
         if (!inView)
         {
@@ -211,10 +250,19 @@ internal sealed class PingHintsController : MonoBehaviour
 
     private static void Remove(Ping? ping)
     {
-        if (ping != null && ping.View != null)
+        if (ping == null)
+        {
+            return;
+        }
+        if (ping.View != null)
         {
             Destroy(ping.View.gameObject);
             ping.View = null;
+        }
+        if (ping.Hand != null)
+        {
+            Destroy(ping.Hand.gameObject);
+            ping.Hand = null;
         }
     }
 }

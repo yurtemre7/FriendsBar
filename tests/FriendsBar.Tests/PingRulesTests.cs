@@ -57,17 +57,19 @@ public class PingRulesTests
         Assert.True(PingRules.EdgeSpot((0f, 1f), 1920f, 1080f).Y > 900f);
     }
 
-    [Theory]
-    [InlineData(true, false, true)] // Out of view: the hint sits at the edge.
-    [InlineData(true, true, false)]
-    [InlineData(false, true, true)] // The game's marker is gone, so the hint shows the spot.
-    public void Leaves_a_ping_to_the_games_marker_while_that_can_be_seen(
-        bool hasMarker, bool inView, bool shows) =>
-        Assert.Equal(shows, PingRules.ShowsHint(missed: true, age: 1f, hasMarker, inView));
-
     [Fact]
-    public void A_ping_that_was_in_view_from_the_start_needs_no_hint() =>
-        Assert.False(PingRules.ShowsHint(missed: false, age: 1f, hasMarker: true, inView: false));
+    public void A_ping_that_was_in_view_from_the_start_needs_no_hint()
+    {
+        Assert.True(PingRules.ShowsHint(missed: true, age: 1f));
+        Assert.False(PingRules.ShowsHint(missed: false, age: 1f));
+    }
+
+    [Theory]
+    [InlineData(false, true, true)]
+    [InlineData(true, true, false)] // The game's own hand is still there.
+    [InlineData(false, false, false)] // Its animation should start when it can be seen.
+    public void Hand_takes_over_from_the_games_own(bool hasMarker, bool inView, bool shows) =>
+        Assert.Equal(shows, PingRules.NeedsHand(hasMarker, inView));
 
     [Fact]
     public void Hint_fades_out_and_ends()
@@ -75,7 +77,7 @@ public class PingRulesTests
         Assert.Equal(1f, PingRules.Alpha(0f));
         Assert.Equal(1f, PingRules.Alpha(4f));
         Assert.InRange(PingRules.Alpha(5.5f), 0.1f, 0.9f);
-        Assert.False(PingRules.ShowsHint(missed: true, age: 6f, hasMarker: false, inView: false));
+        Assert.False(PingRules.ShowsHint(missed: true, age: 6f));
     }
 
     [Fact]

@@ -66,9 +66,12 @@ public static class PingRules
     }
 
     /// <param name="missed">Whether the ping was out of view when it appeared.</param>
-    /// <param name="hasMarker">Whether the game still shows its own marker.</param>
-    public static bool ShowsHint(bool missed, float age, bool hasMarker, bool inView) =>
-        missed && age < Lifetime && !(hasMarker && inView);
+    public static bool ShowsHint(bool missed, float age) => missed && age < Lifetime;
+
+    /// <summary>Whether to add a hand to the spot. It starts moving when it's added.</summary>
+    /// <param name="hasMarker">Whether the game still shows its own hand.</param>
+    public static bool NeedsHand(bool hasMarker, bool inView) =>
+        inView && !hasMarker;
 
     public static float Alpha(float age) => Share((Lifetime - age) / FadeTime);
 

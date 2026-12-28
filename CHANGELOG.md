@@ -2,8 +2,8 @@
 
 ## [0.6.0] - 2026-12-28
 
-- When a friend pings something out of your view, an arrow at the edge of the screen shows which way to turn, with their name and the distance. It lasts 6 seconds, longer than the ping itself, and marks the spot once you look there. The new setting "Ping hints" turns this off.
-- With Preview on, pretend pings appear around you.
+- When a friend pings something out of your view, an arrow at the edge of the screen shows which way to turn, with their name and the distance. It lasts 6 seconds. PEAK's own hand is gone after 2, so it taps on the spot again once you look there. The new setting "Ping hints" turns this off.
+- With Preview on, pretend pings land on surfaces around you.
 
 ## [0.5.0] - 2026-12-28
 

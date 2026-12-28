@@ -54,7 +54,7 @@ internal sealed class PingHintView : MonoBehaviour
     }
 
     /// <param name="point">Relative to the canvas pivot.</param>
-    /// <param name="angle">Clockwise from up. Null when the arrow stands on the pinged spot itself.</param>
+    /// <param name="angle">Clockwise from up. Null when the arrow points down at the spot.</param>
     internal void Show(
         Vector2 canvasPivot, Vector2 point, float? angle, string text, Color color, float scale, float alpha)
     {
@@ -62,7 +62,7 @@ internal sealed class PingHintView : MonoBehaviour
         rect.pivot = new Vector2(0.5f, angle == null ? 0f : 0.5f);
         rect.anchoredPosition = point;
         rect.localScale = new Vector3(scale, scale, 1f);
-        // On the spot the name goes above the arrow, so that the arrow's tip touches the spot.
+        // On the spot the name goes above the arrow, so that nothing is between the arrow and the spot.
         float iconY = angle == null ? ArrowSize / 2f - Height : -ArrowSize / 2f;
         arrow.rectTransform.anchoredPosition = new Vector2(0f, iconY);
         label.rectTransform.anchoredPosition = new Vector2(0f, angle == null ? -Height - TextRow : TextRow);

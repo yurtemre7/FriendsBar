@@ -6,19 +6,29 @@ namespace FriendsBar.Tests;
 public class PretendPingTests
 {
     [Fact]
-    public void Pings_right_behind_left_and_above_in_turn()
+    public void Tries_right_behind_left_and_above_first_in_turn()
     {
-        List<PretendPing> pings =
-            Enumerable.Range(0, 400).Select(step => PretendPing.At(step * 0.1f)).Distinct().ToList();
-        Assert.Equal([0, 1, 2, 3, 4], pings.Select(ping => ping.Number));
-        Assert.True(pings[0].Right > 0f);
-        Assert.True(pings[1].Forward < 0f);
-        Assert.True(pings[2].Right < 0f);
-        Assert.True(pings[3].Up > 0f);
-        Assert.Equal(pings[0] with { Number = 4 }, pings[4]);
+        Assert.True(PretendPing.Ways(0)[0].Right > 0.9f);
+        Assert.True(PretendPing.Ways(1)[0].Forward < -0.9f);
+        Assert.True(PretendPing.Ways(2)[0].Right < -0.9f);
+        Assert.True(PretendPing.Ways(3)[0].Up > 0.9f);
+        Assert.Equal(PretendPing.Ways(0), PretendPing.Ways(4));
     }
 
     [Fact]
-    public void Leaves_a_pause_after_each_hint() =>
+    public void Looks_lower_when_there_is_no_surface_straight_ahead() =>
+        Assert.All(Enumerable.Range(0, 4), number => Assert.Contains(PretendPing.Ways(number), way => way.Up < -0.5f));
+
+    [Fact]
+    public void Every_way_is_out_of_view_of_a_player_looking_ahead() =>
+        Assert.All(
+            Enumerable.Range(0, 4).SelectMany(PretendPing.Ways),
+            way => Assert.True(way.Forward < 0.6f));
+
+    [Fact]
+    public void Leaves_a_pause_after_each_hint()
+    {
         Assert.True(PretendPing.Period > PingRules.Lifetime + 1f);
+        Assert.Equal(1, PretendPing.NumberAt(PretendPing.Period * 1.5f));
+    }
 }
