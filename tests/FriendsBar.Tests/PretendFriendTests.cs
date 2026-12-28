@@ -46,13 +46,30 @@ public class PretendFriendTests
     public void Second_friend_has_a_countdown_only_while_passed_out() =>
         Assert.All(Loop(1), values => Assert.Equal(values.State == FriendState.PassedOut, values.Rescue != null));
 
+    /// <summary>Everything the bars and alerts can show, in the order it happens.</summary>
     [Fact]
-    public void Second_friend_is_carried_before_the_countdown_runs_out()
+    public void Second_friend_is_carried_and_rescued_before_dying_the_next_time()
     {
-        List<Rescue> countdown = Loop(1).Take(300).Where(values => values.Rescue != null)
-            .Select(values => values.Rescue!.Value).ToList();
-        Assert.True(countdown[0].OnHold);
-        Assert.False(countdown[^1].OnHold);
-        Assert.Equal(1, countdown[^1].Seconds);
+        List<string> scenes = [];
+        foreach (FriendValues values in Loop(1).Take(540))
+        {
+            string scene = values.Rescue is { OnHold: true } ? "Carried" : values.State.ToString();
+            if (scenes.LastOrDefault() != scene)
+            {
+                scenes.Add(scene);
+            }
+        }
+        Assert.Equal(["Fine", "PassedOut", "Carried", "PassedOut", "Fine", "PassedOut", "Dead"], scenes);
     }
+
+    [Theory]
+    [InlineData(10.05f, "60 s")]
+    [InlineData(17.95f, "53 s")]
+    [InlineData(18.05f, "52 s (carried)")]
+    [InlineData(23.95f, "52 s (carried)")]
+    [InlineData(27.95f, "49 s")]
+    [InlineData(36.05f, "10 s")]
+    [InlineData(45.95f, "1 s")]
+    public void Second_friends_countdown_runs_and_pauses(float time, string text) =>
+        Assert.Equal(text, PretendFriend.At(1, time, StatusCount).Rescue?.Text);
 }
