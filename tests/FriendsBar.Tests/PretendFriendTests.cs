@@ -72,4 +72,30 @@ public class PretendFriendTests
     [InlineData(45.95f, "1 s")]
     public void Second_friends_countdown_runs_and_pauses(float time, string text) =>
         Assert.Equal(text, PretendFriend.At(1, time, StatusCount).Rescue?.Text);
+
+    /// <summary>Sampled like the mod does it, so this is what the message and the award say.</summary>
+    [Fact]
+    public void First_friend_has_the_same_big_fall_every_half_minute()
+    {
+        var watch = new FallWatch();
+        List<int> falls = [];
+        for (float time = 0f; time < 90f; time += 0.02f)
+        {
+            if (watch.Update(
+                time, PretendFriend.ClimbedHeight(0, time) * 1.6f, PretendFriend.FallSpeed(0, time) * 1.6f)
+                is float metres)
+            {
+                falls.Add((int)Math.Round(metres));
+            }
+        }
+        Assert.Equal([24, 24, 24], falls);
+    }
+
+    [Fact]
+    public void Second_friend_stays_on_the_ground() =>
+        Assert.All(Enumerable.Range(0, 600), step =>
+        {
+            Assert.Equal(0f, PretendFriend.ClimbedHeight(1, step * 0.1f));
+            Assert.Equal(0f, PretendFriend.FallSpeed(1, step * 0.1f));
+        });
 }

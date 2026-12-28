@@ -15,12 +15,31 @@ public static class PretendFriend
     private const int Cold = 2;
     private const int Weight = 7;
 
+    private const float ClimbPeriod = 30f;
+    private const float LosesGrip = 24f;
+    private const float ClimbTop = 15f;
+    private const float Gravity = 20f;
+
     public static FriendValues At(int index, float time, int statusCount) =>
         index == 0 ? Climber(time, statusCount) : Casualty(time, statusCount);
 
-    /// <summary>How far above the ground a pretend friend is, in the engine's units. Only the climber climbs.</summary>
-    public static float ClimbedHeight(int index, float time) =>
-        index == 0 ? 12f * (1f - Swing(time, 30f)) : 0f;
+    /// <summary>
+    /// How far above the ground a pretend friend is, in the engine's units. The climber climbs, falls all
+    /// the way down and rests. The casualty stays on the ground.
+    /// </summary>
+    public static float ClimbedHeight(int index, float time)
+    {
+        float now = time % ClimbPeriod;
+        return index != 0 ? 0f
+            : now < LosesGrip ? ClimbTop * now / LosesGrip
+            : Math.Max(0f, ClimbTop - Gravity / 2f * (now - LosesGrip) * (now - LosesGrip));
+    }
+
+    /// <summary>How quickly a pretend friend is falling, in the engine's units per second.</summary>
+    public static float FallSpeed(int index, float time) =>
+        index == 0 && time % ClimbPeriod >= LosesGrip && ClimbedHeight(index, time) > 0f
+            ? Gravity * (time % ClimbPeriod - LosesGrip)
+            : 0f;
 
     /// <summary>Keeps climbing and resting while getting hungrier, with extra stamina now and then.</summary>
     private static FriendValues Climber(float time, int statusCount)

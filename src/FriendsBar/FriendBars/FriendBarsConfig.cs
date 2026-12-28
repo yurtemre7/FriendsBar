@@ -17,6 +17,8 @@ internal sealed class FriendBarsConfig
     internal ConfigEntry<bool> DistanceAndDirection { get; }
     internal ConfigEntry<bool> RescueCountdown { get; }
     internal ConfigEntry<bool> Alerts { get; }
+    internal ConfigEntry<bool> FallCallouts { get; }
+    internal ConfigEntry<bool> ClimbAwards { get; }
     internal ConfigEntry<bool> PingHints { get; }
     internal ConfigEntry<bool> ItemWeight { get; }
     internal ConfigEntry<bool> Preview { get; }
@@ -61,6 +63,14 @@ internal sealed class FriendBarsConfig
             Section, "Alerts", true,
             "Show a message when a friend passes out or dies, where the game tells you who joined or left. "
             + "Also works while the bars are off.");
+        FallCallouts = config.Bind(
+            Section, "Fall callouts", true,
+            "Show a message when you or a friend falls 15 metres or more, such as \"Mika fell 43 m\". Also "
+            + "works while the bars are off.");
+        ClimbAwards = config.Bind(
+            Section, "Awards after the climb", true,
+            "Show a line for each scout on the end screen, such as \"Biggest fall: 43 m\". Also works while "
+            + "the bars are off.");
         PingHints = config.Bind(
             Section, "Ping hints", true,
             "When a friend pings something out of your view, show an arrow at the edge of the screen with "
@@ -72,6 +82,7 @@ internal sealed class FriendBarsConfig
         Preview = config.Bind(
             Section, "Preview", false,
             "For trying the bars alone: adds two pretend friends, who stand near you "
-            + "as capsules, and pings around you. Only you see them.");
+            + "as capsules, and pings around you. F8 shows the awards so far on a pretend end screen, and "
+            + "F8 again closes it. Only you see any of this.");
     }
 }

@@ -68,6 +68,9 @@ public static class BarRules
         _ => name,
     };
 
+    /// <summary>The game's message list applies formatting tags, and names are other people's text.</summary>
+    public static string WithoutTags(string name) => name.Replace("<", "").Replace(">", "");
+
     /// <summary>
     /// Everything is a share of the whole bar. Once effects take up part of it, the most stamina the
     /// friend can have is shown too, as in "64 / 80%".
