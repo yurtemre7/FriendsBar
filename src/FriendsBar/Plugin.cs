@@ -28,7 +28,9 @@ public partial class Plugin : BaseUnityPlugin
         // See https://lethal.wiki/dev/fundamentals/logging
         Log = Logger;
 
-        FriendBarsController.Launch(new FriendBarsConfig(Config));
+        var config = new FriendBarsConfig(Config);
+        FriendBarsController.Launch(config);
+        PingHintsController.Launch(config);
 
         // Log our awake here so we can see it in LogOutput.log file
         Log.LogInfo($"Plugin {Name} is loaded!");

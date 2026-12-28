@@ -16,6 +16,7 @@ internal sealed class FriendBarsConfig
     internal ConfigEntry<bool> DistanceAndDirection { get; }
     internal ConfigEntry<bool> RescueCountdown { get; }
     internal ConfigEntry<bool> Alerts { get; }
+    internal ConfigEntry<bool> PingHints { get; }
     internal ConfigEntry<bool> Preview { get; }
 
     internal FriendBarsConfig(ConfigFile config)
@@ -55,9 +56,13 @@ internal sealed class FriendBarsConfig
             Section, "Alerts", true,
             "Show a message when a friend passes out or dies, where the game tells you who joined or left. "
             + "Also works while the bars are off.");
+        PingHints = config.Bind(
+            Section, "Ping hints", true,
+            "When a friend pings something out of your view, show an arrow at the edge of the screen with "
+            + "their name and the distance. Also works while the bars are off.");
         Preview = config.Bind(
             Section, "Preview", false,
             "For trying the bars alone: adds two pretend friends, who stand near you "
-            + "as capsules. Only you see them.");
+            + "as capsules, and pings around you. Only you see them.");
     }
 }
