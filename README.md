@@ -82,7 +82,7 @@ Beside a passed-out friend's name is the number of seconds until they die. `43 s
 
 The game's own bar shows the same numbers for you, or for the friend you're spectating.
 
-When you look at an item, the number after its name, such as `(weight 7.5)`, is how much of your bar it takes up while you carry it, in percent. A backpack's weight includes what is in it. The number on your bar is rounded, so 7.5 shows up there as 8.
+When you look at an item, its weight is after its name, such as `(7.5kg)`. While you carry it, 1kg takes up 1% of your stamina bar. A backpack's weight includes what is in it. The number on your bar is rounded, so 7.5kg shows up there as 8.
 
 You aren't in the list, and neither is a friend you're spectating, because the game's own bar already shows them.
 

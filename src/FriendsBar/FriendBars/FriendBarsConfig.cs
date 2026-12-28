@@ -62,8 +62,8 @@ internal sealed class FriendBarsConfig
             + "Also works while the bars are off.");
         ItemWeight = config.Bind(
             Section, "Item weight", true,
-            "Show how much an item weighs next to its name when you look at it, in percent of your stamina "
-            + "bar. A backpack's weight includes what is in it. Also works while the bars are off.");
+            "Show how much an item weighs next to its name when you look at it. 1kg takes up 1% of your "
+            + "stamina bar. A backpack's weight includes what is in it. Also works while the bars are off.");
         Preview = config.Bind(
             Section, "Preview", false,
             "For trying the bars alone: adds two pretend friends, who stand near you "

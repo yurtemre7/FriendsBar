@@ -12,7 +12,7 @@ The friends in these pictures are the pretend ones from the Preview setting.
 - **Exact numbers.** `64 / 80%  +20%` means that 64% of the whole bar is left, effects limit it to 80%, and there is 20% extra stamina. Each effect shows its own percentage. Your own bar gets the same numbers, which you can turn off.
 - **Find your friends.** The corner list shows how far away each friend is, an arrow towards them, and how far above or below you they are. You can turn this off.
 - **Rescue countdown.** See how many seconds are left to help a passed-out friend, and get a message when someone passes out or dies. You can turn both off.
-- **Item weight.** Look at an item to see how much of your bar it would take up, including what is in a backpack. You can turn this off.
+- **Item weight.** Look at an item to see how much it weighs, such as `7.5kg`, including what is in a backpack. 1kg takes up 1% of your bar. You can turn this off.
 - **Press F7** to step through the corner list, bars above heads, both and off.
 
 Made for PEAK 3.2.0. The bars have been tried in the game with pretend friends, but not yet in a lobby with real ones. If something looks wrong, please [open an issue](https://github.com/yurtemre7/FriendsBar/issues).
