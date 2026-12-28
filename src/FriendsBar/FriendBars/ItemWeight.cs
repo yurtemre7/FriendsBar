@@ -11,8 +11,9 @@ public static class ItemWeight
 
     /// <summary>
     /// The same number as the percentage in the bar's weight segment. That one is rounded, but here a
-    /// light item's half kilogram matters.
+    /// light item's half kilogram matters. An item that weighs nothing keeps just its name.
     /// </summary>
-    public static string Label(string name, int units) =>
-        $"{name} ({(units * KilogramsPerUnit).ToString("0.#", CultureInfo.InvariantCulture)}kg)";
+    public static string Label(string name, int units) => units == 0
+        ? name
+        : $"{name} ({(units * KilogramsPerUnit).ToString("0.#", CultureInfo.InvariantCulture)}kg)";
 }

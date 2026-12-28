@@ -86,7 +86,7 @@ The game's own bar shows the same numbers for you, or for the friend you're spec
 
 The arrow for a ping has the friend's name, the distance to the spot and the friend's colour. It lasts 6 seconds. Once you look the right way, it points down at the spot and PEAK's own hand taps there. Pings that were in view from the start get no arrow. PEAK itself hides pings from friends who are far away, and those stay hidden.
 
-When you look at an item, its weight is after its name, such as `(7.5kg)`. While you carry it, 1kg takes up 1% of your stamina bar. A backpack's weight includes what is in it. The number on your bar is rounded, so 7.5kg shows up there as 8. A few items, such as balloons and the passport you hold in the airport, weigh less than nothing and cancel out some of the weight you carry.
+When you look at an item, its weight is after its name, such as `(7.5kg)`. While you carry it, 1kg takes up 1% of your stamina bar. A backpack's weight includes what is in it. The number on your bar is rounded, so 7.5kg shows up there as 8. Items that weigh nothing show no weight. A few items, such as balloons and the passport you hold in the airport, weigh less than nothing and cancel out some of the weight you carry.
 
 You aren't in the list, and neither is a friend you're spectating, because the game's own bar already shows them.
 

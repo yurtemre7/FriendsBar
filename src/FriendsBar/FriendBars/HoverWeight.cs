@@ -9,9 +9,6 @@ namespace FriendsBar.FriendBars;
 /// </summary>
 internal sealed class HoverWeight : MonoBehaviour
 {
-    // What the game reports as the weight modifier of a custom run without item weight.
-    private const int WeightTurnedOff = -1;
-
     private readonly FailureLimit failures = new();
 
     private FriendBarsConfig config = null!;
@@ -49,7 +46,7 @@ internal sealed class HoverWeight : MonoBehaviour
     private static void ShowWeight()
     {
         GUIManager gui = GUIManager.instance;
-        if (gui == null || gui.interactNameText == null || Ascents.itemWeightModifier == WeightTurnedOff)
+        if (gui == null || gui.interactNameText == null)
         {
             return;
         }

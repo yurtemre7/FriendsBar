@@ -15,8 +15,8 @@ public class ItemWeightTests
         Assert.Equal(expected, ItemWeight.Label("Coconut", units));
 
     [Fact]
-    public void An_item_that_weighs_nothing_says_so() =>
-        Assert.Equal("Balloon (0kg)", ItemWeight.Label("Balloon", 0));
+    public void An_item_that_weighs_nothing_keeps_just_its_name() =>
+        Assert.Equal("Bugle", ItemWeight.Label("Bugle", 0));
 
     [Fact]
     public void An_item_that_makes_you_lighter_has_a_minus() =>

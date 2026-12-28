@@ -2,7 +2,7 @@
 
 ## [0.7.0] - 2026-12-28
 
-- When you look at an item, its name now says how much it weighs, such as "(7.5kg)". 1kg takes up 1% of your stamina bar. A backpack's weight includes what is in it. The new setting "Item weight" turns this off.
+- When you look at an item, its name now says how much it weighs, such as "(7.5kg)". 1kg takes up 1% of your stamina bar. A backpack's weight includes what is in it, and items that weigh nothing show no weight. The new setting "Item weight" turns this off.
 
 ## [0.6.0] - 2026-12-28
 
