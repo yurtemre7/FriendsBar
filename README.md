@@ -9,7 +9,7 @@ Friends Bar is on three sites. The mod is the same on each, so pick the one you 
 | Site | Good for |
 | --- | --- |
 | [**Thunderstore**](https://thunderstore.io/c/peak/p/emredev/FriendsBar/) | Installing and updating with a mod manager |
-| [**Nexus Mods**](https://www.nexusmods.com/peak/mods/284) | Installing by hand, with a zip you extract into the game folder |
+| [**Nexus Mods**](https://www.nexusmods.com/peak/mods/284) | Installing by hand, with a zip that has the right folders inside |
 | [**GitHub Releases**](https://github.com/yurtemre7/FriendsBar/releases) | Installing by hand, and finding older versions |
 
 You also need BepInEx, the mod loader. [Installing](#installing) explains every step.
@@ -48,11 +48,9 @@ The mod manager also updates and removes the mod, and has an editor for its [set
 
 ### 1. Get the mod
 
-Download the zip from one of these:
+**[Download Friends Bar](https://github.com/yurtemre7/FriendsBar/releases/latest/download/FriendsBar-manual-install.zip)**. This link always gets the newest version.
 
-- **Nexus Mods:** open the **Files** tab of [Friends Bar on Nexus Mods](https://www.nexusmods.com/peak/mods/284).
-- **GitHub:** open the [latest release](https://github.com/yurtemre7/FriendsBar/releases/latest) and choose the zip whose name starts with `emredev-FriendsBar` under **Assets**. The "Source code" files don't contain the built mod.
-- **Thunderstore:** choose **Download** on [Friends Bar's page](https://thunderstore.io/c/peak/p/emredev/FriendsBar/), not **Install with App**. This is the same zip as on GitHub.
+You can also get the same zip from the **Files** tab of [Friends Bar on Nexus Mods](https://www.nexusmods.com/peak/mods/284).
 
 ### 2. Install the mod loader
 
@@ -68,15 +66,12 @@ PEAK needs BepInEx to load mods. Skip this step if you already use other PEAK mo
 
 ### 3. Install Friends Bar
 
-**With the zip from Nexus Mods,** extract it into the game folder, the one with `PEAK.exe`. It already has the right folders inside.
+1. Close PEAK. In Steam, right-click it and choose **Manage > Browse local files** to open the game folder, the one with `PEAK.exe`.
+2. Open the Friends Bar zip and drag the `BepInEx` folder from it into the game folder. It joins the `BepInEx` folder that is already there, and your other mods stay.
 
-**With the zip from GitHub or Thunderstore:**
+If you have the zip that starts with `emredev-FriendsBar`, from Thunderstore or an older release, drag its `plugins` folder into the game's `BepInEx` folder instead.
 
-1. Extract the zip into another new folder.
-2. In the game folder, open `BepInEx` and create a folder named `plugins` if there isn't one.
-3. Copy `yurtemre7.FriendsBar.dll` from the zip's `plugins` folder into `BepInEx/plugins`.
-
-Either way, the game folder should now look like this:
+The game folder should now look like this:
 
 ```
 PEAK/
@@ -208,7 +203,7 @@ You need a computer with PEAK installed and the project [set up for building](#b
 6. Delete the old zip in `package/` and copy the new one there from `artifacts/thunderstore/release/`.
 7. Commit everything and merge it into `main`.
 
-The **Release** workflow then creates the GitHub release and uploads the same zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. Look at its result in the [Actions tab](https://github.com/yurtemre7/FriendsBar/actions). If it fails, the log says why, and you can run it again there. A push that keeps the version number publishes nothing.
+The **Release** workflow then creates the GitHub release with this zip and one for manual installs, and uploads this zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. Look at its result in the [Actions tab](https://github.com/yurtemre7/FriendsBar/actions). If it fails, the log says why, and you can run it again there. A push that keeps the version number publishes no new version.
 
 ### Nexus Mods
 
@@ -220,7 +215,7 @@ The workflow can also add each new version to a Nexus Mods page. The page and it
 | `NEXUSMODS_FILE_ID` | Variable | The file ID, shown under **Advanced** beside the file in the page's **Files** tab |
 | `NEXUSMODS_MOD_ID` | Variable | The mod ID, shown in the same place. Without it, only the changelog on Nexus Mods is left out |
 
-The zip for Nexus Mods holds `BepInEx/plugins/yurtemre7.FriendsBar.dll`, so players can extract it into the game folder. The workflow makes it from the zip in `package/`. The page's description and pictures don't change by themselves.
+The zip for Nexus Mods is the one for manual installs from the GitHub release, under another name. It holds `BepInEx/plugins/yurtemre7.FriendsBar.dll`, so players can put it straight into the game folder. The workflow makes it from the zip in `package/`. The page's description and pictures don't change by themselves.
 
 Created from the [PEAK BepInEx template](https://github.com/PEAKModding/BepInExTemplate).
 

@@ -4,7 +4,8 @@ name: Release
 # set up, on Nexus Mods.
 # It doesn't build the mod, because that needs PEAK's own files, which can't be
 # in this repository. A push that keeps the version changes nothing, because what is
-# already published is skipped.
+# already published is skipped. It only adds the zip for manual installs to the current
+# release if that is missing.
 on:
   push:
     branches: [main]
@@ -20,6 +21,9 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      # The README links to this name in the latest release, so it has no version.
+      MANUAL_NAME: FriendsBar-manual-install.zip
     steps:
       - uses: actions/checkout@v7
 
@@ -43,20 +47,38 @@ jobs:
           fi
           # The Nexus Mods changelog has a line for each change, without Markdown's dashes.
           sed -n 's/^- //p' "$RUNNER_TEMP/notes.md" > "$RUNNER_TEMP/changes.txt"
-          printf '\n**To install:** download `%s` below and follow the [tutorial](https://github.com/%s#installing).\n' \
-            "$(basename "$zip")" "$GITHUB_REPOSITORY" >> "$RUNNER_TEMP/notes.md"
+          printf '\n**To install by hand:** download `%s` below and follow the [tutorial](https://github.com/%s#installing). `%s` is the package for mod managers.\n' \
+            "$MANUAL_NAME" "$GITHUB_REPOSITORY" "$(basename "$zip")" >> "$RUNNER_TEMP/notes.md"
           echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "ZIP=$zip" >> "$GITHUB_ENV"
+
+      # Players put this one into the game folder, so it has the folders from there.
+      # GitHub and Nexus Mods get it. Thunderstore gets the zip from package/.
+      - name: Make the zip for manual installs
+        run: |
+          folder="$RUNNER_TEMP/manual"
+          mkdir -p "$folder/BepInEx/plugins"
+          unzip -j "$ZIP" 'plugins/*.dll' -d "$folder/BepInEx/plugins"
+          # The zip command would take the variable ZIP as its own options.
+          (cd "$folder" && env -u ZIP zip -r "$MANUAL_NAME" BepInEx)
+          echo "MANUAL_ZIP=$folder/$MANUAL_NAME" >> "$GITHUB_ENV"
 
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "v$VERSION" > /dev/null 2>&1; then
-            echo "::notice::The GitHub release v$VERSION already exists."
+          if assets=$(gh release view "v$VERSION" --json assets --jq '.assets[].name' 2> /dev/null); then
+            if grep -qxF "$MANUAL_NAME" <<< "$assets"; then
+              echo "::notice::The GitHub release v$VERSION already exists."
+              exit 0
+            fi
+            # The README's download link needs this zip in the latest release.
+            gh release upload "v$VERSION" "$MANUAL_ZIP"
+            gh release edit "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+            echo "::notice::Added $MANUAL_NAME to the GitHub release v$VERSION."
             exit 0
           fi
-          gh release create "v$VERSION" "$ZIP" --target "$GITHUB_SHA" \
+          gh release create "v$VERSION" "$MANUAL_ZIP" "$ZIP" --target "$GITHUB_SHA" \
             --title "Friends Bar $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
 
       - name: Upload to Thunderstore
@@ -99,14 +121,10 @@ jobs:
             echo "::notice::Version $VERSION is already on Nexus Mods."
             exit 0
           fi
-          # Players extract this one into the game folder, so it has the folders from there.
-          folder="$RUNNER_TEMP/nexus"
-          mkdir -p "$folder/BepInEx/plugins"
-          unzip -j "$ZIP" 'plugins/*.dll' -d "$folder/BepInEx/plugins"
-          # The zip command would take the variable ZIP as its own options.
-          (cd "$folder" && env -u ZIP zip -r "FriendsBar-$VERSION.zip" BepInEx)
+          nexus_zip="$RUNNER_TEMP/FriendsBar-$VERSION.zip"
+          cp "$MANUAL_ZIP" "$nexus_zip"
           {
-            echo "zip=$folder/FriendsBar-$VERSION.zip"
+            echo "zip=$nexus_zip"
             echo "changes<<END_OF_CHANGES"
             cat "$RUNNER_TEMP/changes.txt"
             echo "END_OF_CHANGES"
