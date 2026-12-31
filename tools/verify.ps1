@@ -37,8 +37,9 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repository = 'https://github.com/yurtemre7/FriendsBar'
 $dllName = 'yurtemre7.FriendsBar.dll'
 
-# Compares what the game can run in two .dll files. Two builds of the same source don't
-# have the same hash, because their debug data is compressed differently on each computer.
+# Compares what the game can run in two .dll files. Up to version 0.8.1, two builds of the
+# same source don't have the same hash, because the files have debug data inside, which is
+# compressed differently on each computer.
 $compareProgram = @'
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
@@ -217,16 +218,21 @@ try {
         finally { Pop-Location }
         if ($LASTEXITCODE -ne 0) { throw "The build failed. If PEAK was updated after version $version came out, its files may not fit anymore." }
 
+        $built = Join-Path $project "artifacts/bin/FriendsBar/release/$dllName"
+        $builtHash = (Get-FileHash -LiteralPath $built -Algorithm SHA256).Hash.ToLowerInvariant()
+        Write-Host "  SHA-256 of the build: $builtHash"
+
         # In a folder of its own, so that the project's settings don't apply to it.
         $compare = Join-Path $work 'compare'
         New-Item -ItemType Directory $compare | Out-Null
         Set-Content -LiteralPath (Join-Path $compare 'compare.cs') -Value $compareProgram -Encoding UTF8
         Push-Location $compare
-        try { & dotnet run compare.cs -- $dll "$project/artifacts/bin/FriendsBar/release/$dllName" | Out-Host }
+        try { & dotnet run compare.cs -- $dll $built | Out-Host }
         finally { Pop-Location }
 
         if ($LASTEXITCODE -eq 0) {
-            Write-Host '  OK: the code in your file is the same as in the public source.' -ForegroundColor Green
+            if ($builtHash -eq $hash) { Write-Host '  OK: the build is exactly your file.' -ForegroundColor Green }
+            else { Write-Host '  OK: the code in your file is the same as in the public source.' -ForegroundColor Green }
             $exitCode = [int](-not $isPublished)
         }
         elseif ($LASTEXITCODE -eq 3) {

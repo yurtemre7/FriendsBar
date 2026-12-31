@@ -215,7 +215,7 @@ powershell -ExecutionPolicy Bypass -File verify.ps1 -Rebuild
 
 If PEAK isn't in the default Steam folder, also add `-PeakFolder` and the folder with `PEAK.exe`. The script downloads the source of your version, builds it in a temporary folder and compares all the code in both files. Your game folder is only read.
 
-- **The SHA-256 of your own build will be different**, even though the code is the same. The `.dll` also holds debug data, which isn't code, and it can come out differently on each computer. The script therefore compares the code, texts and built-in data, and leaves out the debug data and the file's header.
+- **Up to version 0.8.1, the SHA-256 of your own build will be different**, even though the code is the same. Those files also hold debug data, which isn't code and comes out differently on each computer. The script therefore compares the code, texts and built-in data, and leaves out the debug data and the file's header. Newer versions have no debug data, so your build should be exactly the published file.
 - **After a PEAK update**, an older version may not build anymore, or may build differently. That alone doesn't mean that something is wrong with the file.
 
 If the script gives a warning for a file from one of the three sites, please [open an issue](https://github.com/yurtemre7/FriendsBar/issues) with its output.
