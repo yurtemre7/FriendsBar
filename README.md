@@ -136,7 +136,7 @@ Your settings are kept when you update. The [changelog](CHANGELOG.md) lists what
 3. Copy `yurtemre7.FriendsBar.dll` from the zip's `plugins` folder into `BepInEx/plugins` in the game folder, and choose to replace the old file.
 4. Start PEAK.
 
-To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.8.0]`.
+To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.8.1]`.
 
 ## Removing
 
