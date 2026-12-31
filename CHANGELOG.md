@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.8.1] - 2026-12-31
+
+- Nothing changes in the game. This version tests that new versions also reach Nexus Mods automatically.
+
 ## [0.8.0] - 2026-12-28
 
 - When you or a friend falls 15 metres or more, a message says how far, such as "Mika fell 43 m". The new setting "Fall callouts" turns this off.
