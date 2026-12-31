@@ -2,6 +2,18 @@
 
 A [PEAK](https://peak.wiki.gg/) mod that improves co-op features.
 
+## Download
+
+Friends Bar is on three sites. The mod is the same on each, so pick the one you like best:
+
+| Site | Good for |
+| --- | --- |
+| [**Thunderstore**](https://thunderstore.io/c/peak/p/emredev/FriendsBar/) | Installing and updating with a mod manager |
+| [**Nexus Mods**](https://www.nexusmods.com/peak/mods/284) | Installing by hand, with a zip you extract into the game folder |
+| [**GitHub Releases**](https://github.com/yurtemre7/FriendsBar/releases) | Installing by hand, and finding older versions |
+
+You also need BepInEx, the mod loader. [Installing](#installing) explains every step.
+
 ## Friends' stamina bars
 
 See each friend's stamina, extra stamina and effects such as hunger or injury, in a list in a screen corner, above their heads, or both.
@@ -36,7 +48,11 @@ The mod manager also updates and removes the mod, and has an editor for its [set
 
 ### 1. Get the mod
 
-Open the [latest release](https://github.com/yurtemre7/FriendsBar/releases/latest) and download the zip whose name starts with `emredev-FriendsBar` under **Assets**. The "Source code" files don't contain the built mod.
+Download the zip from one of these:
+
+- **Nexus Mods:** open the **Files** tab of [Friends Bar on Nexus Mods](https://www.nexusmods.com/peak/mods/284).
+- **GitHub:** open the [latest release](https://github.com/yurtemre7/FriendsBar/releases/latest) and choose the zip whose name starts with `emredev-FriendsBar` under **Assets**. The "Source code" files don't contain the built mod.
+- **Thunderstore:** choose **Download** on [Friends Bar's page](https://thunderstore.io/c/peak/p/emredev/FriendsBar/), not **Install with App**. This is the same zip as on GitHub.
 
 ### 2. Install the mod loader
 
@@ -52,9 +68,15 @@ PEAK needs BepInEx to load mods. Skip this step if you already use other PEAK mo
 
 ### 3. Install Friends Bar
 
-1. Extract the Friends Bar zip into another new folder.
+**With the zip from Nexus Mods,** extract it into the game folder, the one with `PEAK.exe`. It already has the right folders inside.
+
+**With the zip from GitHub or Thunderstore:**
+
+1. Extract the zip into another new folder.
 2. In the game folder, open `BepInEx` and create a folder named `plugins` if there isn't one.
 3. Copy `yurtemre7.FriendsBar.dll` from the zip's `plugins` folder into `BepInEx/plugins`.
+
+Either way, the game folder should now look like this:
 
 ```
 PEAK/
@@ -132,8 +154,8 @@ Your settings are kept when you update. The [changelog](CHANGELOG.md) lists what
 **By hand**
 
 1. Close PEAK. Windows can't replace the file while the game is running.
-2. Download the new zip from the [latest release](https://github.com/yurtemre7/FriendsBar/releases/latest) and extract it into a new folder.
-3. Copy `yurtemre7.FriendsBar.dll` from the zip's `plugins` folder into `BepInEx/plugins` in the game folder, and choose to replace the old file.
+2. [Download the new zip](#1-get-the-mod).
+3. [Install it](#3-install-friends-bar) the same way as before, and choose to replace the old file.
 4. Start PEAK.
 
 To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.8.1]`.
