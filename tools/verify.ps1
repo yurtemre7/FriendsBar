@@ -168,7 +168,7 @@ try {
     if ([IO.Path]::GetExtension($File) -eq '.zip') { Get-DllFromZip $File $dll }
     else { Copy-Item -LiteralPath $File $dll }
 
-    # Such as 0.8.1+0ca19fa..., the version and the commit that was checked out for the build.
+    # Such as 0.8.2. Up to 0.8.1, the commit that was checked out for the build follows, after a plus.
     $stamp = [Diagnostics.FileVersionInfo]::GetVersionInfo($dll).ProductVersion
     if ($stamp -notmatch '^(\d+\.\d+\.\d+)(?:\+([0-9a-f]{40}))?$') { throw "$File isn't a Friends Bar release. Its version is '$stamp'." }
     $version = $Matches[1]
@@ -209,10 +209,10 @@ try {
 
         $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
         $env:DOTNET_NOLOGO = '1'
-        # The commit is only a label in the file. A build from a downloaded zip doesn't know it.
         $options = @('build', 'src/FriendsBar', '-c', 'Release', '-v', 'quiet', '--disable-build-servers',
-            '-p:RunThunderPipePackAfterBuild=false', "-p:SourceRevisionId=$commit",
-            "-p:PEAKGameRootDir=$($PeakFolder.TrimEnd('\', '/'))/")
+            '-p:RunThunderPipePackAfterBuild=false', "-p:PEAKGameRootDir=$($PeakFolder.TrimEnd('\', '/'))/")
+        # The commit is only a label in the file. A build from a downloaded zip doesn't know it.
+        if ($commit) { $options += "-p:SourceRevisionId=$commit" }
         Push-Location $project
         try { & dotnet $options | Out-Host }
         finally { Pop-Location }

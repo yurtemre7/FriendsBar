@@ -45,6 +45,8 @@
     -->
     <DebugSymbols>false</DebugSymbols>
     <DebugType>none</DebugType>
+    <!-- For the same reason, no commit ID: a release is built before its commit exists. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- Substitute full path to this directory with ./, hiding it from debug symbols. -->
     <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=./</PathMap>
   </PropertyGroup>

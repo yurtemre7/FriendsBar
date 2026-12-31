@@ -253,7 +253,7 @@ You need a computer with PEAK installed and the project [set up for building](#b
 6. Delete the old zip in `package/` and copy the new one there from `artifacts/thunderstore/release/`.
 7. Commit everything and merge it into `main`.
 
-The **Release** workflow then creates the GitHub release with this zip and one for manual installs, and uploads this zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. Look at its result in the [Actions tab](https://github.com/yurtemre7/FriendsBar/actions). If it fails, the log says why, and you can run it again there. A push that keeps the version number publishes no new version.
+The **Release** workflow then creates the GitHub release with this zip and one for manual installs, and uploads this zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. Players can only [rebuild the published file](#rebuild-from-the-source) if the zip was built from exactly the code you commit, so build it last. Look at the workflow's result in the [Actions tab](https://github.com/yurtemre7/FriendsBar/actions). If it fails, the log says why, and you can run it again there. A push that keeps the version number publishes no new version.
 
 ### Nexus Mods
 
