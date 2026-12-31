@@ -186,7 +186,7 @@ None of them reads the code for you. The [source](src/FriendsBar) is there for t
 
 ### Virus scan
 
-The `.dll` of version 0.8.1 was found clean by all 70 scanners in [its VirusTotal report](https://www.virustotal.com/gui/file/222a91b069a76b41a5ec05a71227ee3df5a1a41a38efdb02ded473ff9c33e91e) on 31 December 2026. For another version, upload `yurtemre7.FriendsBar.dll` to [VirusTotal](https://www.virustotal.com/) yourself, or use the link that the script below prints. That link only works if someone has uploaded the same file before.
+The `.dll` of version 0.8.2 was found clean by all 69 scanners in [its VirusTotal report](https://www.virustotal.com/gui/file/d541f2ec3e768adf2f0df0cf469ac914a5314d3a44ddfb9bff4d4bc1da31bc3b) on 31 December 2026. For another version, upload `yurtemre7.FriendsBar.dll` to [VirusTotal](https://www.virustotal.com/) yourself, or use the link that the script below prints. That link only works if someone has uploaded the same file before.
 
 ### Compare with GitHub
 
