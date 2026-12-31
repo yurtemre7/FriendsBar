@@ -1,6 +1,7 @@
 name: Release
 
-# Publishes the zip in package/ as a GitHub release and on Thunderstore.
+# Publishes the zip in package/ as a GitHub release, on Thunderstore and, once that is
+# set up, on Nexus Mods.
 # It doesn't build the mod, because that needs PEAK's own files, which can't be
 # in this repository. A push that keeps the version changes nothing, because what is
 # already published is skipped.
@@ -40,6 +41,8 @@ jobs:
             echo "::error::CHANGELOG.md has no entry for $version."
             exit 1
           fi
+          # The Nexus Mods changelog has a line for each change, without Markdown's dashes.
+          sed -n 's/^- //p' "$RUNNER_TEMP/notes.md" > "$RUNNER_TEMP/changes.txt"
           printf '\n**To install:** download `%s` below and follow the [tutorial](https://github.com/%s#installing).\n' \
             "$(basename "$zip")" "$GITHUB_REPOSITORY" >> "$RUNNER_TEMP/notes.md"
           echo "VERSION=$version" >> "$GITHUB_ENV"
@@ -74,3 +77,52 @@ jobs:
           fi
           dotnet tool install tcli --version 0.2.4 --tool-path "$RUNNER_TEMP/tcli"
           "$RUNNER_TEMP/tcli/tcli" publish --config-path thunderstore/thunderstore.toml --file "$ZIP"
+
+      # Nexus Mods needs a page and a first file made by hand. Until the secret and the
+      # variable for that file exist, this only leaves a notice.
+      - name: Prepare the Nexus Mods upload
+        id: nexus
+        env:
+          API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          FILE_ID: ${{ vars.NEXUSMODS_FILE_ID }}
+        run: |
+          if [ -z "$API_KEY" ] || [ -z "$FILE_ID" ]; then
+            echo "::notice::Skipped Nexus Mods. It needs the secret NEXUSMODS_API_KEY and the variable NEXUSMODS_FILE_ID."
+            exit 0
+          fi
+          if ! versions=$(printf 'apikey: %s' "$API_KEY" | curl -fsS -H @- "https://api.nexusmods.com/v3/mod-files/$FILE_ID/versions"); then
+            echo "::error::Nexus Mods didn't list the file's versions. Check NEXUSMODS_API_KEY and NEXUSMODS_FILE_ID."
+            exit 1
+          fi
+          # Nexus Mods would accept the same version twice.
+          if jq -e --arg v "$VERSION" 'any(.data.versions[]; (.version | ltrimstr("v")) == $v)' <<< "$versions" > /dev/null; then
+            echo "::notice::Version $VERSION is already on Nexus Mods."
+            exit 0
+          fi
+          # Players extract this one into the game folder, so it has the folders from there.
+          folder="$RUNNER_TEMP/nexus"
+          mkdir -p "$folder/BepInEx/plugins"
+          unzip -j "$ZIP" 'plugins/*.dll' -d "$folder/BepInEx/plugins"
+          # The zip command would take the variable ZIP as its own options.
+          (cd "$folder" && env -u ZIP zip -r "FriendsBar-$VERSION.zip" BepInEx)
+          {
+            echo "zip=$folder/FriendsBar-$VERSION.zip"
+            echo "changes<<END_OF_CHANGES"
+            cat "$RUNNER_TEMP/changes.txt"
+            echo "END_OF_CHANGES"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload to Nexus Mods
+        if: steps.nexus.outputs.zip
+        # v1.0.0-beta.11. Pinned to its commit because it gets the API key.
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ vars.NEXUSMODS_FILE_ID }}
+          filename: ${{ steps.nexus.outputs.zip }}
+          display_name: Friends Bar
+          version: ${{ env.VERSION }}
+          update_mod_version: true
+          mod_id: ${{ vars.NEXUSMODS_MOD_ID }}
+          # The changelog is left out if the page's id isn't set.
+          changelog: ${{ vars.NEXUSMODS_MOD_ID && steps.nexus.outputs.changes }}

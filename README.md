@@ -188,6 +188,18 @@ You need a computer with PEAK installed and the project [set up for building](#b
 
 The **Release** workflow then creates the GitHub release and uploads the same zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. Look at its result in the [Actions tab](https://github.com/yurtemre7/FriendsBar/actions). If it fails, the log says why, and you can run it again there. A push that keeps the version number publishes nothing.
 
+### Nexus Mods
+
+The workflow can also add each new version to a Nexus Mods page. The page and its first file have to be made by hand. Until the first two of these are set in the repository's [Actions secrets and variables](https://github.com/yurtemre7/FriendsBar/settings/secrets/actions), it skips Nexus Mods:
+
+| Name | Kind | Value |
+| --- | --- | --- |
+| `NEXUSMODS_API_KEY` | Secret | Your personal key from [Nexus Mods' API key page](https://www.nexusmods.com/settings/api-keys) |
+| `NEXUSMODS_FILE_ID` | Variable | The file ID, shown under **Advanced** beside the file in the page's **Files** tab |
+| `NEXUSMODS_MOD_ID` | Variable | The mod ID, shown in the same place. Without it, only the changelog on Nexus Mods is left out |
+
+The zip for Nexus Mods holds `BepInEx/plugins/yurtemre7.FriendsBar.dll`, so players can extract it into the game folder. The workflow makes it from the zip in `package/`. The page's description and pictures don't change by themselves.
+
 Created from the [PEAK BepInEx template](https://github.com/PEAKModding/BepInExTemplate).
 
 ## License
