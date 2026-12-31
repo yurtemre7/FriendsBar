@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.8.2] - 2027-01-01
+
+- Nothing changes in the game. You can now check that the mod's file is the published one and was made from the public source code. "Checking the files" on the GitHub page explains how.
+- The file is about 28% smaller, because it no longer has debug data inside. Errors in the log still name the method, but not the line.
+
 ## [0.8.1] - 2026-12-31
 
 - Nothing changes in the game. This version tests that new versions also reach Nexus Mods automatically.

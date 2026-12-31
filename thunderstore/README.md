@@ -26,6 +26,10 @@ With a mod manager, choose **Install with App** on this page and start PEAK from
 
 To install by hand, follow the [step-by-step tutorial](https://github.com/yurtemre7/FriendsBar#installing).
 
+## Checking the file
+
+You can check that the mod's file is the published one, and that it was made from the public source code. [Checking the files](https://github.com/yurtemre7/FriendsBar#checking-the-files) on GitHub explains how and has a script for it.
+
 ## Settings
 
 Start PEAK with the mod once. Then change the settings in your mod manager's config editor, or in `BepInEx/config/yurtemre7.FriendsBar.cfg`. Changes apply the next time you start the game.
