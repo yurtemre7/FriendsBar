@@ -213,6 +213,13 @@ try {
             '-p:RunThunderPipePackAfterBuild=false', "-p:PEAKGameRootDir=$($PeakFolder.TrimEnd('\', '/'))/")
         # The commit is only a label in the file. A build from a downloaded zip doesn't know it.
         if ($commit) { $options += "-p:SourceRevisionId=$commit" }
+        # Newer compilers make different code from the same source. Up to 0.8.1, the project
+        # didn't choose one, so this adds the one that those versions were built with.
+        if (-not (Select-String -LiteralPath (Join-Path $project 'Directory.Build.targets') -Pattern 'Microsoft.Net.Compilers.Toolset' -SimpleMatch -Quiet)) {
+            $compiler = Join-Path $work 'compiler.targets'
+            Set-Content -LiteralPath $compiler -Encoding UTF8 -Value '<Project><ItemGroup><PackageReference Include="Microsoft.Net.Compilers.Toolset" Version="5.0.0" PrivateAssets="all" /></ItemGroup></Project>'
+            $options += "-p:CustomBeforeMicrosoftCommonTargets=$compiler"
+        }
         Push-Location $project
         try { & dotnet $options | Out-Host }
         finally { Pop-Location }
@@ -226,8 +233,10 @@ try {
         $compare = Join-Path $work 'compare'
         New-Item -ItemType Directory $compare | Out-Null
         Set-Content -LiteralPath (Join-Path $compare 'compare.cs') -Value $compareProgram -Encoding UTF8
+        $framework = "net$((& dotnet --version).Split('.')[0]).0"
+        Set-Content -LiteralPath (Join-Path $compare 'compare.csproj') -Encoding UTF8 -Value "<Project Sdk=`"Microsoft.NET.Sdk`"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>$framework</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup></Project>"
         Push-Location $compare
-        try { & dotnet run compare.cs -- $dll $built | Out-Host }
+        try { & dotnet run -- $dll $built | Out-Host }
         finally { Pop-Location }
 
         if ($LASTEXITCODE -eq 0) {
