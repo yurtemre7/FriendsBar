@@ -80,61 +80,86 @@ internal sealed record RealFriend(Character Character) : IFriend
     }
 }
 
-/// <summary>A plain capsule standing near you, visible only on this screen, with made-up values.</summary>
+/// <summary>A pretend friend near you, visible only on this screen, with made-up values.</summary>
 internal sealed class PretendFigure : IFriend
 {
     // Far enough to have been left behind, for example after the plane crash.
     private const float MaxDistance = 30f;
 
+    // How far away from its place a figure looks for ground or a wall.
+    private const float GroundReach = 12f;
+    private const float WallReach = 14f;
+
     private readonly int index;
-    private GameObject? body;
+    private PretendScout? scout;
+    private int run = -1;
     private Vector3 ahead;
 
     internal PretendFigure(int index) => this.index = index;
 
-    /// <summary>Where the player was when the figure appeared. Its places are measured from here.</summary>
+    /// <summary>Where the player was when the scene started. Its places are measured from here.</summary>
     internal Vector3 Origin { get; private set; }
 
-    public Vector3 Position => body!.transform.position;
+    public Vector3 Position => scout!.Center;
 
-    public Vector3 TagPosition => body!.transform.position + Vector3.up * 1.5f;
+    public Vector3 TagPosition => scout!.AboveHead;
 
     public bool HasVisibleNameTag => false;
 
-    public FriendValues Read() =>
-        PretendFriend.At(index, Time.time, CharacterAfflictions.NumStatusTypes);
+    public FriendValues Read() => PreviewStage.Scene == PreviewScene.Tour
+        ? PretendFriend.At(index, Time.time, CharacterAfflictions.NumStatusTypes)
+        : PretendScene.Values(
+            PreviewStage.Scene, index, PreviewStage.Age, CharacterAfflictions.NumStatusTypes);
 
-    /// <summary>Puts the figure in front of the player, unless it's already nearby.</summary>
+    /// <summary>Puts the figure in front of the player when a scene starts, and keeps it there.</summary>
     internal void StandNear(Character player)
     {
-        if (body == null || Vector3.Distance(Origin, player.Center) >= MaxDistance)
+        if (scout == null || scout.Gone || run != PreviewStage.Run
+            || Vector3.Distance(Origin, player.Center) >= MaxDistance)
         {
+            run = PreviewStage.Run;
             Origin = player.Center;
             ahead = Vector3.ProjectOnPlane(player.data.lookDirection, Vector3.up).normalized;
         }
-
-        if (body == null)
+        if (scout == null || scout.Gone)
         {
-            body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            body.name = "FriendsBar pretend friend";
-            // Nothing can touch it, so it can't affect the game.
-            Object.DestroyImmediate(body.GetComponent<Collider>());
-            body.GetComponent<Renderer>().sharedMaterial =
-                player.refs.customization.refs.mainRenderer.sharedMaterial;
-            body.transform.localScale = new Vector3(0.6f, 0.9f, 0.6f);
+            scout = PretendScout.Create(player, index);
         }
 
-        (float forward, float right, float up) = PretendFriend.Place(index, Time.time);
-        body.transform.position =
-            Origin + ahead * forward + Vector3.Cross(Vector3.up, ahead) * right + Vector3.up * up;
+        PretendPlace place = PreviewStage.Scene == PreviewScene.Tour
+            ? PretendFriend.Place(index, Time.time)
+            : PretendScene.Place(PreviewStage.Scene, index, PreviewStage.Age);
+        Vector3 facing = Quaternion.AngleAxis(place.Turn, Vector3.up) * ahead;
+        Vector3 spot = Origin + ahead * place.Ahead + Vector3.Cross(Vector3.up, ahead) * place.Right;
+        if (place.Pose == PretendPose.Climbing)
+        {
+            spot += Vector3.up * place.Up;
+            // A cliff to hold on to, if there is one.
+            if (Hits(spot - ahead * 4f, ahead, WallReach, out RaycastHit wall) && Mathf.Abs(wall.normal.y) < 0.6f)
+            {
+                spot = wall.point;
+                facing = -Vector3.ProjectOnPlane(wall.normal, Vector3.up).normalized;
+            }
+        }
+        else
+        {
+            spot = Hits(spot + Vector3.up * GroundReach / 2f, Vector3.down, GroundReach * 2f, out RaycastHit ground)
+                ? ground.point
+                : spot + Vector3.down * 0.9f;
+            spot += Vector3.up * place.Up;
+        }
+        scout.Stand(place.Pose, spot, facing);
     }
+
+    private static bool Hits(Vector3 from, Vector3 way, float reach, out RaycastHit hit) => Physics.Raycast(
+        from, way, out hit, reach, HelperFunctions.GetMask(HelperFunctions.LayerType.TerrainMap));
 
     internal void Remove()
     {
-        if (body != null)
+        if (scout is { Gone: false })
         {
-            Object.Destroy(body);
-            body = null;
+            scout.Remove();
         }
+        scout = null;
     }
 }

@@ -18,6 +18,7 @@
     <Compile Include="../../src/FriendsBar/FriendBars/Whereabouts.cs" Link="Whereabouts.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/FriendValues.cs" Link="FriendValues.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/PretendFriend.cs" Link="PretendFriend.cs" />
+    <Compile Include="../../src/FriendsBar/FriendBars/PretendScene.cs" Link="PretendScene.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/PingRules.cs" Link="PingRules.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/PretendPing.cs" Link="PretendPing.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/Rescue.cs" Link="Rescue.cs" />

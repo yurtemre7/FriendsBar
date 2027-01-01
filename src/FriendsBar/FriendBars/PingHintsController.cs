@@ -19,11 +19,11 @@ internal sealed class PingHintsController : MonoBehaviour
 
     /// <summary>A friend's latest ping. The game destroys its marker after two seconds.</summary>
     private sealed class Ping(
-        Character character, string name, Vector3 point, Vector3 normal, Vector3 pointing)
+        Character character, string name, Vector3 point, Vector3 normal, Vector3 pointing, Color? color = null)
     {
         internal readonly Character Character = character;
         internal readonly string Name = name;
-        internal readonly Color Color = character.refs.customization.PlayerColor;
+        internal readonly Color Color = color ?? character.refs.customization.PlayerColor;
         internal readonly Vector3 Point = point;
         internal readonly Vector3 Normal = normal;
         internal readonly Vector3 Pointing = pointing;
@@ -135,14 +135,18 @@ internal sealed class PingHintsController : MonoBehaviour
 
     private void FindPretendPing(Camera camera)
     {
-        if (!config.Preview.Value)
+        if (!config.Preview.Value || !PreviewStage.HasPings)
         {
             Remove(pretend);
             pretend = null;
             return;
         }
 
-        int number = PretendPing.NumberAt(Time.time);
+        bool tour = PreviewStage.Scene == PreviewScene.Tour;
+        // Negative, so the first ping of a scene is never the one the tour had last.
+        int number = tour
+            ? PretendPing.NumberAt(Time.time)
+            : -2 - 1000 * PreviewStage.Run - (int)(PreviewStage.Age / PretendScene.PingEvery);
         if (number == pretendNumber)
         {
             return;
@@ -152,7 +156,7 @@ internal sealed class PingHintsController : MonoBehaviour
         Remove(pretend);
         pretend = null;
         (Vector3 right, Vector3 forward) = LevelAxes(camera);
-        foreach ((float toRight, float up, float ahead) in PretendPing.Ways(number))
+        foreach ((float toRight, float up, float ahead) in PretendPing.Ways(tour ? number : (int)(PreviewStage.Age / PretendScene.PingEvery)))
         {
             Vector3 way = right * toRight + Vector3.up * up + forward * ahead;
             // The same surfaces that the game lets players ping.
@@ -160,7 +164,9 @@ internal sealed class PingHintsController : MonoBehaviour
                 camera.transform.position, way, out RaycastHit hit, PretendReach,
                 HelperFunctions.GetMask(HelperFunctions.LayerType.TerrainMap)))
             {
-                pretend = new Ping(Character.localCharacter, "Pretend climber", hit.point, hit.normal, way);
+                string name = tour ? PretendFriend.ClimberName : PretendScene.Name(0);
+                pretend = new Ping(
+                    Character.localCharacter, name, hit.point, hit.normal, way, PretendScout.SkinOf(0));
                 return;
             }
         }

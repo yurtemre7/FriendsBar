@@ -22,9 +22,11 @@ internal sealed class FriendBarsController : MonoBehaviour
     private readonly AlertSound alertSound = new();
 
     private readonly List<PretendFigure> pretendFriends =
-        Enumerable.Range(0, PretendFriend.Count).Select(index => new PretendFigure(index)).ToList();
+        Enumerable.Range(0, PretendScene.Friends).Select(index => new PretendFigure(index)).ToList();
 
     private FriendBarsConfig config = null!;
+    private int previewRun;
+    private bool toldFall;
 
     internal static void Launch(FriendBarsConfig config)
     {
@@ -73,6 +75,10 @@ internal sealed class FriendBarsController : MonoBehaviour
         }
 
         UpdateOwnNumbers(gui.bar);
+        if (config.Preview.Value)
+        {
+            UpdatePreview();
+        }
         FindListed();
         Camera? camera = MainCamera.instance != null ? MainCamera.instance.cam : null;
         TellNews(camera);
@@ -80,6 +86,29 @@ internal sealed class FriendBarsController : MonoBehaviour
         BarPlacement placement = config.Placement.Value;
         UpdateCorner(gui.hudCanvas, camera, BarRules.ShowsCorner(placement));
         UpdateOverhead(gui.hudCanvas, camera, BarRules.ShowsOverhead(placement));
+    }
+
+    private void UpdatePreview()
+    {
+        PreviewStage.ReadKeys(config);
+        if (previewRun != PreviewStage.Run)
+        {
+            previewRun = PreviewStage.Run;
+            toldFall = false;
+            // What changes from one scene to the next isn't news.
+            states.Clear();
+            helpLine.Remove();
+        }
+
+        // Real falls are measured from real scouts, so this one is made up.
+        if (PreviewStage.Scene == PreviewScene.BigFall && !toldFall && PreviewStage.Age >= PretendScene.Happens)
+        {
+            toldFall = true;
+            if (config.FallCallouts.Value)
+            {
+                MessageLog.Add([$"{PretendScene.Name(2)} fell {PretendScene.FallMetres} m"]);
+            }
+        }
     }
 
     private void UpdateOwnNumbers(StaminaBar bar)
@@ -107,9 +136,10 @@ internal sealed class FriendBarsController : MonoBehaviour
                 .OrderBy(character => character.photonView.OwnerActorNr)
                 .Select(character => new RealFriend(character)));
 
-        foreach (PretendFigure friend in pretendFriends)
+        for (int i = 0; i < pretendFriends.Count; i++)
         {
-            if (preview)
+            PretendFigure friend = pretendFriends[i];
+            if (preview && i < PreviewStage.Friends)
             {
                 friend.StandNear(Character.localCharacter);
                 listed.Add(friend);

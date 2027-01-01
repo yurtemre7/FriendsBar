@@ -27,6 +27,9 @@ public sealed class StateWatch<TFriend> where TFriend : notnull
 
     private Dictionary<TFriend, Known> known = [];
 
+    /// <summary>Forgets everyone, so the next update has no news.</summary>
+    public void Clear() => known.Clear();
+
     /// <summary>
     /// Compares everyone with the last time. A friend who wasn't there then has no news yet, so joining
     /// a lobby or no longer spectating someone doesn't repeat what happened before.
