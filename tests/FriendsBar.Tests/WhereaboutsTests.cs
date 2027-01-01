@@ -56,12 +56,20 @@ public class WhereaboutsTests
     [Fact]
     public void Only_the_pretend_climber_climbs_and_far_enough_to_show_height()
     {
-        List<float> heights = Enumerable.Range(0, 600)
-            .Select(step => PretendFriend.ClimbedHeight(0, step * 0.1f)).ToList();
-        Assert.InRange(heights.Min(), 0f, 0.2f);
+        List<float> heights = Enumerable.Range(1, 1210)
+            .Select(step => PretendFriend.Place(1, step * 0.1f).Up).ToList();
+        Assert.Equal(0f, heights.Min());
         Assert.InRange(heights.Max(), 11.8f, 12f);
-        Assert.Equal(0f, PretendFriend.ClimbedHeight(1, 7f));
+        Assert.Equal(0f, PretendFriend.Place(0, 7f).Up);
     }
+
+    [Theory]
+    [InlineData(0f, -25f, 0f, ", 40 m below you")]
+    [InlineData(0f, 20f, 5f, ", 32 m above you")]
+    [InlineData(0f, -5f, 20f, ", 33 m away")]
+    [InlineData(0f, 0f, 2f, "")]
+    public void Says_where_a_friend_is(float right, float up, float forward, string end) =>
+        Assert.Equal(end, Whereabouts.From(right, up, forward, 1.6f).Description);
 
     [Theory]
     [InlineData(PointerShape.Arrow)]
@@ -69,13 +77,13 @@ public class WhereaboutsTests
     [InlineData(PointerShape.Triangle)]
     public void Icons_have_a_white_shape_an_outline_and_clear_edges(PointerShape shape)
     {
-        var pixels = (from x in Enumerable.Range(0, 64)
-                      from y in Enumerable.Range(0, 64)
+        var pixels = (from x in Enumerable.Range(1, 64)
+                      from y in Enumerable.Range(1, 64)
                       select PointerShapes.Pixel(shape, x, y, 64)).ToList();
         Assert.Contains(pixels, p => p.Brightness > 0.99f && p.Alpha > 0.99f);
         Assert.Contains(pixels, p => p.Brightness < 0.01f && p.Alpha > 0.99f);
         Assert.All(
-            Enumerable.Range(0, 64),
+            Enumerable.Range(1, 64),
             i => Assert.True(PointerShapes.Pixel(shape, i, 0, 64).Alpha < 0.01f
                 && PointerShapes.Pixel(shape, 0, i, 64).Alpha < 0.01f));
     }

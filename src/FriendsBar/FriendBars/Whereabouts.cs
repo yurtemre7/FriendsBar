@@ -22,6 +22,16 @@ public readonly record struct Whereabouts(Pointing Pointing, float Angle, int Di
     // About 14 degrees from vertical. Closer than that, small steps would swing the arrow around.
     private const float SteepShare = 0.25f;
 
+    // Above this share of the distance, "below you" says more than "away".
+    private const float MostlyHeight = 0.7f;
+
+    /// <summary>The end of a sentence about the friend, such as ", 40 m below you". Empty when they are close.</summary>
+    public string Description =>
+        Distance < MinHeight ? ""
+        : Math.Abs(Height) >= Math.Max(MinHeight, Distance * MostlyHeight)
+            ? $", {Math.Abs(Height)} m {(Height > 0 ? "above" : "below")} you"
+            : $", {Distance} m away";
+
     public bool ShowsHeight => Math.Abs(Height) >= MinHeight;
 
     /// <summary>

@@ -21,6 +21,11 @@ internal sealed class FriendBar : MonoBehaviour
     private const float BarsLeft = 10f;
     private const float DimmedAlpha = 0.45f;
 
+    // The row of the extra stamina, which a passed-out friend rarely has.
+    private const float AdviceRow = -146f;
+
+    private static readonly Color UrgentColor = new(1f, 0.52f, 0.32f);
+
     // Below this the game hides the fill, because its rounded ends would overlap.
     private const float MinExtraWidth = 6.1f;
 
@@ -38,6 +43,7 @@ internal sealed class FriendBar : MonoBehaviour
     private TextMeshProUGUI nameText = null!;
     private TextMeshProUGUI percentagesText = null!;
     private TextMeshProUGUI rescueText = null!;
+    private TextMeshProUGUI adviceText = null!;
 
     private RectTransform fullBar = null!;
     private RectTransform stamina = null!;
@@ -145,6 +151,9 @@ internal sealed class FriendBar : MonoBehaviour
         rescueText = CreateRowText(
             "Rescue countdown", transform, new Vector2(BarsLeft + NameWidth, -TextRowHeight / 2f),
             PercentagesWidth, maxSize: 36f, TextAlignmentOptions.Right);
+        adviceText = CreateRowText(
+            "What helps", transform, new Vector2(BarsLeft, AdviceRow), NameWidth + PercentagesWidth,
+            maxSize: 32f, TextAlignmentOptions.Right);
     }
 
     /// <summary>
@@ -245,14 +254,18 @@ internal sealed class FriendBar : MonoBehaviour
         return text;
     }
 
-    internal void Show(FriendValues values, bool showName, bool showPercentages, bool showRescue)
+    internal void Show(
+        FriendValues values, bool showName, bool showPercentages, bool showRescue, bool showAdvice)
     {
-        group.alpha = values.State == FriendState.Fine ? 1f : DimmedAlpha;
+        group.alpha = values.State == FriendState.Dead ? DimmedAlpha : 1f;
         nameText.enabled = showName;
         nameText.text = BarRules.Label(values.Name, values.State);
         Rescue? rescue = showRescue ? values.Rescue : null;
         rescueText.enabled = rescue != null;
         rescueText.text = rescue?.Text ?? "";
+        rescueText.color = rescue is { Urgent: true } ? UrgentColor : Color.white;
+        adviceText.enabled = showAdvice && values.Rescue != null;
+        adviceText.text = values.Rescue?.Advice(values.StatusSum) ?? "";
         percentagesText.enabled = showPercentages && rescue == null;
         percentagesText.text = BarRules.Percentages(
             values.Stamina, values.MaxStamina, values.Extra, values.State);
