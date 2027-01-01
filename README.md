@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.jpg" alt="Friends Bar. See who needs you. Two scouts among giant mushrooms, one climbing and one with a stamina bar above their head.">
+  <img src="docs/images/banner.jpg" alt="Friends Bar. See who needs you. Two scouts in a forest of giant trees, each with their stamina bar above their head.">
 </p>
 
 <p align="center">
@@ -27,19 +27,21 @@
 
 ### Everyone at a glance
 
-![Mika climbs and Ben waits below. The list at the top left shows the stamina and effects of all three friends, with an arrow, the distance and the height beside each bar. Ben also has a bar above their head.](docs/images/climbing.jpg)
+![Mika and Ben in a forest of giant trees, each with a bar above their head. The list at the top left shows the stamina and effects of all three friends, with an arrow, the distance and the height beside each bar.](docs/images/climbing.jpg)
 
 Stamina, extra stamina and effects such as hunger or injury, in exact numbers. The list also says where everyone is: which way, how far, and how high above or below you. Press **F7** to switch between the list, bars above heads, both and off.
 
 ### A friend is down
 
-![Mika lies passed out next to Ben. Messages say that Mika passed out, and their bar counts 43 seconds and says "heal 20 to wake".](docs/images/needs-help.jpg)
+![Mika lies passed out near Ben in the desert. Messages say that Mika passed out 7 metres away, and their bar counts 43 seconds and says "heal 20 to wake".](docs/images/needs-help.jpg)
 
 You see how many seconds are left and exactly how much healing wakes them. Whoever has the least time is at the top of the list. Messages follow the whole rescue, from `Mika is about to pass out` to `Ben is carrying Mika` and `Mika is awake again`.
 
+![Ben carries Mika along the beach, past the crashed plane. Mika's bar says "31 s (carried)" and "heal 10 to wake".](docs/images/carried.jpg)
+
 ### You are down
 
-![You lie passed out on the beach. Below PEAK's own timer, a green line says "Ben is getting closer".](docs/images/help-is-coming.jpg)
+![You lie passed out in the shallow water. Below PEAK's own timer, a green line says "Ben is getting closer, 19 m".](docs/images/help-is-coming.jpg)
 
 Should you hold on or give up? A line below PEAK's timer says who is nearest, and turns green once someone is getting closer or carries you.
 

@@ -6,19 +6,19 @@
 
 ## Everyone at a glance
 
-![Mika climbs and Ben waits below. The list at the top left shows the stamina and effects of all three friends, with an arrow, the distance and the height beside each bar.](https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/climbing.jpg)
+![Mika and Ben in a forest of giant trees, each with a bar above their head. The list at the top left shows the stamina and effects of all three friends, with an arrow, the distance and the height beside each bar.](https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/climbing.jpg)
 
 Stamina, extra stamina and effects such as hunger or injury, in exact numbers. `64 / 80%  +20%` means that 64% of the whole bar is left, effects limit it to 80%, and there is 20% extra stamina. The list also says which way, how far and how high above or below you everyone is. Press **F7** to switch between the list, bars above heads, both and off.
 
 ## A friend is down
 
-![Mika lies passed out next to Ben. Messages say that Mika passed out, and their bar counts 43 seconds and says "heal 20 to wake".](https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/needs-help.jpg)
+![Mika lies passed out near Ben in the desert. Messages say that Mika passed out 7 metres away, and their bar counts 43 seconds and says "heal 20 to wake".](https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/needs-help.jpg)
 
 You see how many seconds are left and how much healing wakes them. Messages follow the whole rescue, from `Mika is about to pass out` to `Ben is carrying Mika` and `Mika is awake again`.
 
 ## You are down
 
-![You lie passed out on the beach. Below PEAK's own timer, a green line says "Ben is getting closer".](https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/help-is-coming.jpg)
+![You lie passed out in the shallow water. Below PEAK's own timer, a green line says "Ben is getting closer, 19 m".](https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/help-is-coming.jpg)
 
 Hold on or give up? A line below PEAK's timer says who is nearest, and turns green once someone is getting closer or carries you.
 
