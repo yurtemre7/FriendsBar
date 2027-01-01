@@ -1,0 +1,61 @@
+[img]https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/banner.jpg[/img]
+
+[size=4][b]See who needs you[/b][/size]
+
+Friends Bar shows how your friends are doing, and helps you reach them in time. [b]Only you need the mod.[/b] Your friends can play without it.
+
+
+[size=4][b]Everyone at a glance[/b][/size]
+
+[img]https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/climbing.jpg[/img]
+
+Stamina, extra stamina and effects such as hunger or injury, in exact numbers. The list also says which way, how far and how high above or below you everyone is. Press [b]F7[/b] to switch between the list, bars above heads, both and off.
+
+
+[size=4][b]A friend is down[/b][/size]
+
+[img]https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/needs-help.jpg[/img]
+
+You see how many seconds are left and how much healing wakes them. Messages follow the whole rescue, from "Mika is about to pass out" to "Ben is carrying Mika" and "Mika is awake again".
+
+[img]https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/carried.jpg[/img]
+
+
+[size=4][b]You are down[/b][/size]
+
+[img]https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/docs/images/help-is-coming.jpg[/img]
+
+Hold on or give up? A line below PEAK's timer says who is nearest, and turns green once someone is getting closer or carries you.
+
+
+[size=4][b]And the small things[/b][/size]
+
+[list]
+[*][b]Pings you can't miss.[/b] When a friend pings something out of your view, an arrow shows which way to turn.
+[*][b]Fall callouts.[/b] After a big fall, a message says how far, such as "Noa fell 43 m".
+[*][b]Item weight.[/b] Look at an item to see how heavy it is, such as 7.5kg, including what is in a backpack.
+[*][b]Awards after the climb.[/b] The end screen says who had the biggest fall, carried friends the longest, or passed out or died the most.
+[*][b]Your own numbers.[/b] PEAK's own stamina bar gets the same numbers as your friends'.
+[/list]
+Every part can be turned off in the settings.
+
+The pictures are real ones from the game, but the friends in them are pretend scouts, not real players. They come with the mod: turn on Preview to try everything alone, and press 1 to 8 on the number pad for a single moment. The mod is made for PEAK 3.2.0 and has been tried mostly with them so far. If something looks wrong in your lobby, please [url=https://github.com/yurtemre7/FriendsBar/issues]open an issue[/url].
+
+
+[size=4][b]Installing[/b][/size]
+
+[list=1]
+[*]Close PEAK.
+[*]Install [url=https://thunderstore.io/c/peak/p/BepInEx/BepInExPack_PEAK/]BepInExPack PEAK[/url] if you don't have it yet. Choose [b]Download[/b] there, extract the zip into a new folder, and move everything inside its BepInExPack_PEAK folder into the game folder.
+[*]Extract the Friends Bar zip into the game folder, the one with PEAK.exe. In Steam, right-click PEAK and choose [b]Manage > Browse local files[/b] to open it.
+[*]Check that yurtemre7.FriendsBar.dll is now in BepInEx/plugins, then start PEAK from Steam.
+[/list]
+To update, do steps 1 and 3 again with the new zip and replace the old file. To remove the mod, delete yurtemre7.FriendsBar.dll.
+
+[size=4][b]Settings[/b][/size]
+
+Start PEAK with the mod once, close it, then open BepInEx/config/yurtemre7.FriendsBar.cfg with a text editor. Changes apply the next time you start the game. All settings are listed [url=https://github.com/yurtemre7/FriendsBar#settings]on GitHub[/url].
+
+[size=4][b]Use of AI[/b][/size]
+
+The code and this description were written mostly with an AI tool, Claude Code. The source code is [url=https://github.com/yurtemre7/FriendsBar]on GitHub[/url] under the MIT License.
