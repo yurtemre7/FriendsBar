@@ -131,24 +131,30 @@ internal sealed class PretendFigure : IFriend
             : PretendScene.Place(PreviewStage.Scene, index, PreviewStage.Age);
         Vector3 facing = Quaternion.AngleAxis(place.Turn, Vector3.up) * ahead;
         Vector3 spot = Origin + ahead * place.Ahead + Vector3.Cross(Vector3.up, ahead) * place.Right;
-        if (place.Pose == PretendPose.Climbing)
+        PretendPose pose = place.Pose;
+        float up = place.Up;
+        // A cliff to hold on to.
+        if (pose == PretendPose.Climbing
+            && Hits(spot + Vector3.up * up - ahead * 4f, ahead, WallReach, out RaycastHit wall)
+            && Mathf.Abs(wall.normal.y) < 0.6f)
         {
-            spot += Vector3.up * place.Up;
-            // A cliff to hold on to, if there is one.
-            if (Hits(spot - ahead * 4f, ahead, WallReach, out RaycastHit wall) && Mathf.Abs(wall.normal.y) < 0.6f)
-            {
-                spot = wall.point;
-                facing = -Vector3.ProjectOnPlane(wall.normal, Vector3.up).normalized;
-            }
+            spot = wall.point;
+            facing = -Vector3.ProjectOnPlane(wall.normal, Vector3.up).normalized;
         }
         else
         {
+            // Nobody climbs in the air. In the tour they still do, to show the height in the list.
+            if (pose == PretendPose.Climbing && PreviewStage.Scene != PreviewScene.Tour)
+            {
+                pose = PretendPose.Standing;
+                up = 0f;
+            }
             spot = Hits(spot + Vector3.up * GroundReach / 2f, Vector3.down, GroundReach * 2f, out RaycastHit ground)
                 ? ground.point
                 : spot + Vector3.down * 0.9f;
-            spot += Vector3.up * place.Up;
+            spot += Vector3.up * up;
         }
-        scout.Stand(place.Pose, spot, facing);
+        scout.Stand(pose, spot, facing);
     }
 
     private static bool Hits(Vector3 from, Vector3 way, float reach, out RaycastHit hit) => Physics.Raycast(

@@ -257,7 +257,7 @@ internal sealed class FriendBar : MonoBehaviour
     internal void Show(
         FriendValues values, bool showName, bool showPercentages, bool showRescue, bool showAdvice)
     {
-        group.alpha = values.State == FriendState.Fine ? 1f : DimmedAlpha;
+        group.alpha = values.State == FriendState.Dead ? DimmedAlpha : 1f;
         nameText.enabled = showName;
         nameText.text = BarRules.Label(values.Name, values.State);
         Rescue? rescue = showRescue ? values.Rescue : null;

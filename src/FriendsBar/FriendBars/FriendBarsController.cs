@@ -9,6 +9,9 @@ namespace FriendsBar.FriendBars;
 /// <summary>Decides which friends get a bar and where it goes. Only reads game state.</summary>
 internal sealed class FriendBarsController : MonoBehaviour
 {
+    // In canvas units a second. Quick, but not a jump.
+    private const float ListSpeed = 400f;
+
     // Leaves room for the game's name tag below the bars.
     private const float OverheadGap = 45f;
 
@@ -25,6 +28,7 @@ internal sealed class FriendBarsController : MonoBehaviour
         Enumerable.Range(0, PretendScene.Friends).Select(index => new PretendFigure(index)).ToList();
 
     private FriendBarsConfig config = null!;
+    private float listMoved;
     private int previewRun;
     private bool toldFall;
 
@@ -212,12 +216,15 @@ internal sealed class FriendBarsController : MonoBehaviour
             corner is ScreenCorner.TopLeft or ScreenCorner.BottomLeft ? 0f : 1f,
             corner is ScreenCorner.BottomLeft or ScreenCorner.BottomRight ? 0f : 1f);
 
+        float room = BarRules.RoomForMessages(corner, MessageLog.Depth((RectTransform)canvas.transform));
+        listMoved = Mathf.MoveTowards(listMoved, room, ListSpeed * Time.unscaledDeltaTime);
+
         for (int row = 0; row < listed.Count; row++)
         {
             FriendBar bar = GetOrCreate(cornerBars, listed[row], canvas);
             (float x, float y) = BarRules.CornerOffset(corner, row, FriendBar.Height * scale);
             bar.Rect.anchorMin = bar.Rect.anchorMax = bar.Rect.pivot = anchor;
-            bar.Rect.anchoredPosition = new Vector2(x, y);
+            bar.Rect.anchoredPosition = new Vector2(x, y - listMoved);
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
             FriendValues values = listed[row].Read();
             bar.Show(

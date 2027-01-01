@@ -155,8 +155,8 @@ public static class PretendScene
 
         (PreviewScene.Carried, Mika) => age < Happens
             ? new PretendPlace(5f, 0.5f, 0f, PretendPose.Lying, 100f)
-            : new PretendPlace(4.2f, 0.8f, 0f, PretendPose.Carried, -140f),
-        (PreviewScene.Carried, Ben) => new PretendPlace(4.2f, 0.8f, 0f, PretendPose.Standing, -140f),
+            : new PretendPlace(4.2f, 0.8f, 0f, PretendPose.Carried, -105f),
+        (PreviewScene.Carried, Ben) => new PretendPlace(4.2f, 0.8f, 0f, PretendPose.Standing, -105f),
 
         (PreviewScene.LastSeconds, Mika) => new PretendPlace(4f, -0.8f, 0f, PretendPose.Lying, 100f),
         (PreviewScene.LastSeconds, Noa) => new PretendPlace(5.5f, 2f, 0f, PretendPose.Lying, -60f),

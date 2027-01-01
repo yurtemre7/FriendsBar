@@ -98,6 +98,22 @@ public class BarRulesTests
         Assert.Equal((x, y), BarRules.CornerOffset(corner, row: 2, rowHeight: 100f));
 
     [Theory]
+    [InlineData(ScreenCorner.TopLeft, 0f, false)]
+    [InlineData(ScreenCorner.TopLeft, 90f, true)]
+    [InlineData(ScreenCorner.TopRight, 90f, false)]
+    [InlineData(ScreenCorner.BottomLeft, 90f, false)]
+    public void The_list_moves_only_out_of_the_way_of_messages(ScreenCorner corner, float depth, bool moves)
+    {
+        float room = BarRules.RoomForMessages(corner, depth);
+        Assert.Equal(moves, room > 0f);
+        if (moves)
+        {
+            (_, float y) = BarRules.CornerOffset(corner, row: 0, rowHeight: 100f);
+            Assert.True(-y + room > depth);
+        }
+    }
+
+    [Theory]
     [InlineData(0.64f, 1f, 0f, "64%")]
     [InlineData(0.64f, 0.8f, 0f, "64 / 80%")] // effects take up 20% of the bar
     [InlineData(0.64f, 0.8f, 0.255f, "64 / 80%  +26%")]

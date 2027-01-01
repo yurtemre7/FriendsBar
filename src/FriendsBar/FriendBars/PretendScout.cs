@@ -21,7 +21,7 @@ internal sealed class PretendScout
     // From the ankles to the soles.
     private const float SoleHeight = 0.12f;
     private const float LyingHeight = 0.22f;
-    private const float WallGap = 0.45f;
+    private const float WallGap = 0.3f;
 
     private readonly GameObject root;
     private readonly Animator animator;
@@ -88,6 +88,11 @@ internal sealed class PretendScout
             .GroupBy(part => part.partType).ToDictionary(group => group.Key, group => group.First().transform);
 
         Strip(copy);
+        // Smoke and steam went too.
+        foreach (Renderer gone in parts.Where(pair => pair.Value == null).Select(pair => pair.Key).ToList())
+        {
+            parts.Remove(gone);
+        }
         HideShadowBody(parts, look);
         (Renderer[] eyes, Texture eyesOpen) = Dress(parts, look, index);
 
@@ -233,7 +238,7 @@ internal sealed class PretendScout
         {
             // On the back, with the head where they looked.
             PretendPose.Lying => Quaternion.LookRotation(Vector3.up, -facing),
-            PretendPose.Carried => level * Quaternion.Euler(55f, 0f, 0f),
+            PretendPose.Carried => level * Quaternion.Euler(20f, 0f, 0f),
             _ => level,
         };
 
@@ -242,7 +247,7 @@ internal sealed class PretendScout
         {
             PretendPose.Lying => spot + Vector3.up * LyingHeight,
             PretendPose.Climbing => spot - facing * WallGap,
-            PretendPose.Carried => spot - facing * 0.45f + Vector3.up * 0.55f,
+            PretendPose.Carried => spot - facing * 0.55f + Vector3.up * 0.35f,
             _ => spot + Vector3.up * (hip.position.y - feet.Min(foot => foot.position.y) + SoleHeight),
         };
         root.transform.position += wanted - hip.position;
