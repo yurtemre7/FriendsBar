@@ -15,9 +15,9 @@ public static class PretendFriend
 
     public const float Loop = 121f;
 
-    private const int ClimberIndex = 0;
-    internal const string ClimberName = "Pretend climber";
-    private const string CasualtyName = "Pretend casualty";
+    private const int ClimberIndex = 1;
+    internal const string ClimberName = "Ben";
+    private const string CasualtyName = "Mika";
 
     // Positions in the game's CharacterAfflictions.STATUSTYPE.
     private const int Injury = 0;

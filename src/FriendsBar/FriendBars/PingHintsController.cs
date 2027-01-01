@@ -166,7 +166,8 @@ internal sealed class PingHintsController : MonoBehaviour
             {
                 string name = tour ? PretendFriend.ClimberName : PretendScene.Name(0);
                 pretend = new Ping(
-                    Character.localCharacter, name, hit.point, hit.normal, way, PretendScout.SkinOf(0));
+                    Character.localCharacter, name, hit.point, hit.normal, way,
+                    PretendScout.SkinOf(tour ? 1 : 0));
                 return;
             }
         }

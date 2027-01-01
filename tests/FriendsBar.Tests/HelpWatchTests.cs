@@ -176,8 +176,8 @@ public class HelpWatchTests
         }
         Assert.Equal(
             [
-                "Nearest Pretend climber", "GettingCloser Pretend climber", "Beside Pretend climber",
-                "Carrying Pretend climber", "Beside Pretend climber", "Nearest Pretend climber", "NobodyAwake",
+                "Nearest Ben", "GettingCloser Ben", "Beside Ben",
+                "Carrying Ben", "Beside Ben", "Nearest Ben", "NobodyAwake",
             ],
             lines);
     }
