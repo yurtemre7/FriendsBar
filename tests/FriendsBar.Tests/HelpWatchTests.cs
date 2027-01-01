@@ -164,9 +164,9 @@ public class HelpWatchTests
                 : watch.Update(time, default, Enumerable.Range(0, PretendFriend.Count).Select(index =>
                 {
                     FriendValues values = PretendFriend.At(index, time, 15);
-                    (float ahead, float right, float up) = PretendFriend.Place(index, time);
+                    PretendPlace place = PretendFriend.Place(index, time);
                     return (values.Name, values.Name, values.State == FriendState.Fine,
-                        new Vector3(ahead, right, up) * 1.6f);
+                        new Vector3(place.Ahead, place.Right, place.Up) * 1.6f);
                 }))!.Value;
             string text = $"{line.Kind} {line.Name}".Trim();
             if (lines.LastOrDefault() != text)
@@ -176,8 +176,8 @@ public class HelpWatchTests
         }
         Assert.Equal(
             [
-                "Nearest Pretend climber", "GettingCloser Pretend climber", "Beside Pretend climber",
-                "Carrying Pretend climber", "Beside Pretend climber", "Nearest Pretend climber", "NobodyAwake",
+                "Nearest Ben", "GettingCloser Ben", "Beside Ben",
+                "Carrying Ben", "Beside Ben", "Nearest Ben", "NobodyAwake",
             ],
             lines);
     }

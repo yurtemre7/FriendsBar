@@ -15,9 +15,9 @@ public static class PretendFriend
 
     public const float Loop = 121f;
 
-    private const int ClimberIndex = 0;
-    private const string ClimberName = "Pretend climber";
-    private const string CasualtyName = "Pretend casualty";
+    private const int ClimberIndex = 1;
+    internal const string ClimberName = "Ben";
+    private const string CasualtyName = "Mika";
 
     // Positions in the game's CharacterAfflictions.STATUSTYPE.
     private const int Injury = 0;
@@ -53,21 +53,33 @@ public static class PretendFriend
             : Helper(index, now, statusCount);
     }
 
-    /// <summary>
-    /// Where a pretend friend is, in the engine's units from you: ahead, to the right and above.
-    /// </summary>
-    public static (float Ahead, float Right, float Up) Place(int index, float time)
+    public static PretendPlace Place(int index, float time)
     {
         float now = time % Loop;
         if (now >= YourTurn)
         {
-            return index == ClimberIndex ? (HelperDistance(now), 0f, 0f) : (26f, 12f, 0f);
+            PretendPose helping = now >= EveryoneOut ? PretendPose.Lying
+                : index == ClimberIndex && now is >= ClimberComes and < ClimberArrives ? PretendPose.Walking
+                : PretendPose.Standing;
+            return index == ClimberIndex
+                ? new PretendPlace(HelperDistance(now), 0f, 0f, helping)
+                : new PretendPlace(26f, 12f, 0f, helping);
         }
+
+        bool carrying = now is >= PickedUp and < PutDown;
         if (index == ClimberIndex)
         {
-            return (5f, -1.5f, ClimbedHeight(now));
+            float height = ClimbedHeight(now);
+            return new PretendPlace(
+                5f, -1.5f, height, height > 0f ? PretendPose.Climbing : PretendPose.Standing,
+                height > 0f ? 0f : 180f);
         }
-        return now is >= PickedUp and < PutDown ? (5.6f, -1.5f, 0.5f) : (9f, 2f, 0f);
+        if (carrying)
+        {
+            return new PretendPlace(5f, -1.5f, 0f, PretendPose.Carried);
+        }
+        bool awake = now is < PassesOut or (>= Rescued and < FallsAsleep) or (>= WakesAlone and < Turns);
+        return new PretendPlace(9f, 2f, 0f, awake ? PretendPose.Standing : PretendPose.Lying);
     }
 
     /// <summary>Your own countdown, or null while you're awake.</summary>

@@ -1,42 +1,76 @@
-# Friends Bar
+<p align="center">
+  <img src="docs/images/banner.jpg" alt="Friends Bar. See who needs you. Two scouts in a forest of giant trees, each with their stamina bar above their head.">
+</p>
 
-A [PEAK](https://peak.wiki.gg/) mod that improves co-op features.
+<p align="center">
+  <b>A <a href="https://peak.wiki.gg/">PEAK</a> mod that shows how your friends are doing, and helps you reach them in time.</b><br>
+  Only you need it. Your friends can play without it.
+</p>
+
+<p align="center">
+  <a href="https://github.com/yurtemre7/FriendsBar/releases/latest"><img src="https://img.shields.io/github/v/release/yurtemre7/FriendsBar?label=version&color=57c40c" alt="Newest version"></a>
+  <a href="https://thunderstore.io/c/peak/p/emredev/FriendsBar/"><img src="https://img.shields.io/badge/Thunderstore-install-23ffb0" alt="Install from Thunderstore"></a>
+  <a href="https://www.nexusmods.com/peak/mods/284"><img src="https://img.shields.io/badge/Nexus%20Mods-download-d98f40" alt="Download from Nexus Mods"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="#download">Download</a> ·
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#installing">Installing</a> ·
+  <a href="#trying-it-alone">Trying it alone</a> ·
+  <a href="#settings">Settings</a> ·
+  <a href="#problems">Problems</a>
+</p>
+
+## What it does
+
+### Everyone at a glance
+
+![Mika and Ben in a forest of giant trees, each with a bar above their head. The list at the top left shows the stamina and effects of all three friends, with an arrow, the distance and the height beside each bar.](docs/images/climbing.jpg)
+
+Stamina, extra stamina and effects such as hunger or injury, in exact numbers. The list also says where everyone is: which way, how far, and how high above or below you. Press **F7** to switch between the list, bars above heads, both and off.
+
+### A friend is down
+
+![Mika lies passed out near Ben in the desert. Messages say that Mika passed out 7 metres away, and their bar counts 43 seconds and says "heal 20 to wake".](docs/images/needs-help.jpg)
+
+You see how many seconds are left and exactly how much healing wakes them. Whoever has the least time is at the top of the list. Messages follow the whole rescue, from `Mika is about to pass out` to `Ben is carrying Mika` and `Mika is awake again`.
+
+![Ben carries Mika along the beach, past the crashed plane. Mika's bar says "31 s (carried)" and "heal 10 to wake".](docs/images/carried.jpg)
+
+### You are down
+
+![You lie passed out in the shallow water. Below PEAK's own timer, a green line says "Ben is getting closer, 19 m".](docs/images/help-is-coming.jpg)
+
+Should you hold on or give up? A line below PEAK's timer says who is nearest, and turns green once someone is getting closer or carries you.
+
+### And the small things
+
+| | |
+| --- | --- |
+| ![An arrow at the edge of the screen with Mika's name and the distance.](docs/images/ping.jpg) | ![Noa lies on the ground. A message says "Noa fell 43 m".](docs/images/fall.jpg) |
+| **Pings you can't miss.** When a friend pings something behind you, an arrow shows which way to turn. | **Fall callouts.** After a big fall, a message says how far it was. |
+
+- **Item weight.** Look at an item to see how heavy it is, such as `7.5kg`, including what is in a backpack.
+- **Awards after the climb.** The end screen says who had the biggest fall, carried friends the longest, or passed out or died the most.
+- **Your own numbers.** PEAK's own stamina bar gets the same numbers as your friends'.
+
+Every part can be turned off in the [settings](#settings). [What everything means](docs/guide.md) explains each number, arrow and message.
+
+The pictures are real ones from the game. The friends in them are the pretend scouts from [Preview](#trying-it-alone), not real players. The mod has been tried mostly with them so far, so if something looks wrong in your lobby, please [open an issue](https://github.com/yurtemre7/FriendsBar/issues).
 
 ## Download
 
-Friends Bar is on three sites. The mod is the same on each, so pick the one you like best:
+The mod is the same on all three sites:
 
 | Site | Good for |
 | --- | --- |
 | [**Thunderstore**](https://thunderstore.io/c/peak/p/emredev/FriendsBar/) | Installing and updating with a mod manager |
-| [**Nexus Mods**](https://www.nexusmods.com/peak/mods/284) | Installing by hand, with a zip that has the right folders inside |
-| [**GitHub Releases**](https://github.com/yurtemre7/FriendsBar/releases) | Installing by hand, and finding older versions |
+| [**Nexus Mods**](https://www.nexusmods.com/peak/mods/284) | Installing by hand |
+| [**GitHub**](https://github.com/yurtemre7/FriendsBar/releases/latest/download/FriendsBar-manual-install.zip) | Installing by hand, and [older versions](https://github.com/yurtemre7/FriendsBar/releases) |
 
-You also need BepInEx, the mod loader. [Installing](#installing) explains every step.
-
-To make sure that your file is the real one, see [Checking the files](#checking-the-files).
-
-## Friends' stamina bars
-
-See each friend's stamina, extra stamina and effects such as hunger or injury, in a list in a screen corner, above their heads, or both.
-
-Your friends don't need the mod, because PEAK already sends these values to every player. The bars have been tried in the game with pretend friends, but not yet in a lobby with real ones.
-
-The corner list also shows where each friend is: how far away, in which direction, and how far above or below you.
-
-When a friend passes out, their bar counts down the seconds left to help them and says how much healing wakes them. Messages follow the whole rescue, from `Mika is about to pass out` to `Mika is awake again`.
-
-When you pass out yourself, a line says which friend is nearest and whether they are getting closer.
-
-When someone falls 15 metres or more, a message says how far, such as `Mika fell 43 m`. After the climb, a note on the end screen gives everyone an award.
-
-When a friend pings something you can't see, an arrow at the edge of the screen shows which way to turn.
-
-![Two pretend friends in the airport. The list at the top left shows their bars, with an arrow, distance and height beside them, and one also has a bar above their head.](docs/images/corner-and-overhead.jpg)
-
-![Close-up of the corner list: a friend 30 metres away and 6 metres higher, and a dead friend without an arrow.](docs/images/corner-list.jpg)
-
-The friends in these pictures are the pretend ones from the [Preview setting](#settings).
+You also need BepInEx, the mod loader. A mod manager installs it for you.
 
 ## Installing
 
@@ -48,7 +82,10 @@ You need PEAK on Windows from Steam. The mod was made for PEAK 3.2.0.
 2. Open [Friends Bar on Thunderstore](https://thunderstore.io/c/peak/p/emredev/FriendsBar/) and choose **Install with App**. This installs BepInExPack PEAK too.
 3. Start PEAK from the mod manager, not from Steam.
 
-The mod manager also updates and removes the mod, and has an editor for its [settings](#settings). To install by hand instead, follow the steps below.
+The mod manager also updates and removes the mod, and has an editor for its [settings](#settings).
+
+<details>
+<summary><b>Installing by hand, step by step</b></summary>
 
 ### 1. Get the mod
 
@@ -95,41 +132,27 @@ PEAK/
 
 To see the bars without a friend, turn on [Preview](#settings) and start an offline game.
 
-## Using it
+</details>
 
-Press **F7** to step through the corner list, bars above heads, both and off.
+## Trying it alone
 
-Numbers such as `64 / 80%  +20%` mean that 64% of the whole bar is left, effects limit it to 80%, and there is 20% extra stamina. The number on each effect is how much of the bar it takes up, in percent.
+You don't need a lobby to see what the mod does. Set `Preview` to `true` in the [settings](#settings) and start an offline game. Pretend scouts join you: Mika, Ben and Noa. Only you can see them, nothing about them is sent to anyone, and you never really pass out.
 
-The arrow beside a bar points towards that friend. Up means straight ahead of the camera, and down means behind you. Two stacked signs instead of an arrow mean the friend is almost directly above or below. The larger number is the distance, and the smaller one, shown from 5 metres, is how much higher or lower they are. Dead friends have no arrow.
+It starts with a tour of two minutes. To stay with one moment, press a key on the number pad, or **F8** for the next one:
 
-Beside a passed-out friend's name is the number of seconds until they die. `43 s (carried)` means that someone is carrying them, which stops the countdown. `zombie in 20 s` means that they have so many spores that they become a zombie, and carrying them doesn't stop that. The number is orange for the last 15 seconds, and whoever has the least time left is at the top of the list. It gets shorter when nobody is left to help. A friend can also give up sooner. If you join while they are passed out, it says `under 60 s`, because PEAK doesn't tell you how much time is really left.
-
-The line below the bar says what helps. A friend wakes up once their effects no longer fill the whole bar, so `heal 20 to wake` means that any effects have to go down by 20% of the bar. `may wake up alone` means that enough of them can go away without help, such as poison, heat or drowsiness.
-
-While you're passed out, the line below PEAK's timer says one of these:
-
-| Line | Meaning |
+| Key | Scene |
 | --- | --- |
-| `Ben is nearest, 41 m` | Nobody is clearly heading your way |
-| `Ben is getting closer, 21 m` | Ben came at least 3 metres closer within 5 seconds. It stays until Ben moves 5 metres away again or gets no closer for 8 seconds |
-| `Ben is beside you` | Ben is within about 4 metres |
-| `Ben is carrying you` | The smaller text below says whether your time is paused |
-| `Nobody is awake to help` | Everyone else has passed out or died, which usually makes your time run six times as fast |
+| 1 | Climbing together |
+| 2 | Mika is about to pass out, then needs help |
+| 3 | Ben picks Mika up and carries them |
+| 4 | The last seconds: one friend nearly out of time, one turning into a zombie |
+| 5 | You're passed out and Ben gets closer |
+| 6 | You're passed out and Ben carries you |
+| 7 | Pings out of your view |
+| 8 | Noa falls 43 metres |
+| 0 | Back to the tour |
 
-The mod sees only where friends are, not what they plan, so a friend who just walks past can be "getting closer" for a moment. Distances are in a straight line.
-
-The game's own bar shows the same numbers for you, or for the friend you're spectating.
-
-The arrow for a ping has the friend's name, the distance to the spot and the friend's colour. It lasts 6 seconds. Once you look the right way, it points down at the spot and PEAK's own hand taps there. Pings that were in view from the start get no arrow. PEAK itself hides pings from friends who are far away, and those stay hidden.
-
-When you look at an item, its weight is after its name, such as `(7.5kg)`. While you carry it, 1kg takes up 1% of your stamina bar. A backpack's weight includes what is in it. The number on your bar is rounded, so 7.5kg shows up there as 8. Items that weigh nothing show no weight. A few items, such as balloons and the passport you hold in the airport, weigh less than nothing and cancel out some of the weight you carry.
-
-A message about a fall counts the metres from the highest point to where the fall ended. Tumbling on over a ledge is part of the same fall. Being carried, climbing down and floating down don't count. Friends' positions reach you with a short delay, so their falls can be off by a little.
-
-The awards on the end screen are for the biggest fall, carrying friends the longest, passing out the most and dying the most. Whoever has none of these sees how they got through, such as `Never passed out`. The mod counts only what happens while you're playing, so if you join late, earlier events are missing.
-
-You aren't in the list, and neither is a friend you're spectating, because the game's own bar already shows them.
+Stand in front of a cliff or a tree, and the climbers hold on to it. Each scene stays for as long as you like, which also makes it easy to take screenshots.
 
 ## Settings
 
@@ -154,7 +177,8 @@ Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.Frie
 | Awards after the climb | true | Shows everyone's award on the end screen, even while the bars are off |
 | Ping hints | true | Points to friends' pings that are out of your view, even while the bars are off |
 | Item weight | true | Shows how much an item weighs when you look at it, even while the bars are off |
-| Preview | false | Adds two pretend friends, who stand near you as capsules, and pings on surfaces around you. In a loop of two minutes, first one of them needs help, then you do. Only you can see it, and you aren't really passed out |
+| Preview | false | Adds pretend friends near you, who only you can see. See [Trying it alone](#trying-it-alone) |
+| Preview next scene key | F8 | Goes to the next scene while Preview is on |
 
 ## Updating
 
@@ -170,8 +194,8 @@ Your settings are kept when you update. The [changelog](CHANGELOG.md) lists what
 **By hand**
 
 1. Close PEAK. Windows can't replace the file while the game is running.
-2. [Download the new zip](#1-get-the-mod).
-3. [Install it](#3-install-friends-bar) the same way as before, and choose to replace the old file.
+2. [Download the new zip](https://github.com/yurtemre7/FriendsBar/releases/latest/download/FriendsBar-manual-install.zip).
+3. [Install it](#installing) the same way as before, and choose to replace the old file.
 4. Start PEAK.
 
 To see which version you have, look in `BepInEx/LogOutput.log` for a line such as `Loading [Friends Bar 0.8.1]`.
@@ -193,98 +217,11 @@ With a mod manager, uninstall the mod there. If you installed it by hand, close 
 
 ## Checking the files
 
-The mod is built on the author's side and not by GitHub, because building it needs PEAK's own files. You don't have to take our word for what is in it. These checks go from quick to thorough:
-
-| Check | What it shows | What you need |
-| --- | --- | --- |
-| [Virus scan](#virus-scan) | Antivirus programs don't recognise anything bad. It doesn't prove that a file is safe | A browser |
-| [Compare with GitHub](#compare-with-github) | Your file is the published one, and nobody changed it on the way to you | Windows |
-| [Rebuild from the source](#rebuild-from-the-source) | The code in your file is the public code in this repository | PEAK and the .NET SDK |
-
-None of them reads the code for you. The [source](src/FriendsBar) is there for that, and a free tool such as [ILSpy](https://github.com/icsharpcode/ILSpy) shows the code inside the `.dll` itself.
-
-### Virus scan
-
-The `.dll` of version 0.8.2 was found clean by all 69 scanners in [its VirusTotal report](https://www.virustotal.com/gui/file/d541f2ec3e768adf2f0df0cf469ac914a5314d3a44ddfb9bff4d4bc1da31bc3b) on 31 December 2026. For another version, upload `yurtemre7.FriendsBar.dll` to [VirusTotal](https://www.virustotal.com/) yourself, or use the link that the script below prints. That link only works if someone has uploaded the same file before.
-
-### Compare with GitHub
-
-1. Download [`verify.ps1`](https://raw.githubusercontent.com/yurtemre7/FriendsBar/main/tools/verify.ps1) (right-click, **Save link as**). It is a text file, so you can read it first.
-2. Open PowerShell in the folder with the script and run:
-
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File verify.ps1
-   ```
-
-It checks the mod in PEAK's default Steam folder. For a file somewhere else, such as a download or a mod manager's profile, add `-File` and the path of the `.dll` or the zip:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File verify.ps1 -File "$HOME\Downloads\FriendsBar-manual-install.zip"
-```
-
-The script compares the SHA-256 of the `.dll`, because the zips on the three sites are packed differently and only the `.dll` inside is the same. It works for version 0.2.0 and newer. Without the script, run `Get-FileHash yurtemre7.FriendsBar.dll` on your file and on the one from [GitHub Releases](https://github.com/yurtemre7/FriendsBar/releases), and compare the two.
-
-### Rebuild from the source
-
-This needs PEAK and the [.NET SDK](https://dotnet.microsoft.com/en-us/download) 10 or newer. Add `-Rebuild`:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File verify.ps1 -Rebuild
-```
-
-If PEAK isn't in the default Steam folder, also add `-PeakFolder` and the folder with `PEAK.exe`. The script downloads the source of your version, builds it in a temporary folder and compares all the code in both files. Your game folder is only read.
-
-- **Up to version 0.8.1, the SHA-256 of your own build will be different**, even though the code is the same. Those files also hold debug data, which isn't code and comes out differently on each computer. The script therefore compares the code, texts and built-in data, and leaves out the debug data and the file's header. Newer versions have no debug data, so your build should be exactly the published file.
-- **After a PEAK update**, an older version may not build anymore, or may build differently. That alone doesn't mean that something is wrong with the file.
-
-If the script gives a warning for a file from one of the three sites, please [open an issue](https://github.com/yurtemre7/FriendsBar/issues) with its output.
+You don't have to take our word for what is in the mod. [Checking the files](docs/checking-the-files.md) shows how to scan your file for viruses, compare it with the published one, and rebuild it from the source.
 
 ## Building
 
-Requires the [.NET SDK](https://dotnet.microsoft.com/en-us/download) 10 or newer.
-
-1. Copy `Config.Build.user.props.template` to `Config.Build.user.props`. This file is ignored by git.
-2. If PEAK isn't in the default Steam folder, set `PEAKGameRootDir` in it. If BepInEx is in a mod manager profile, set `PEAKBepInExDir` to that profile's `BepInEx` folder.
-3. Run `dotnet build`. The mod is copied to `BepInEx/plugins/`.
-
-The mod uses PEAK's own classes, so it only builds on a computer with the game installed.
-
-`dotnet test tests/FriendsBar.Tests` runs the unit tests, which don't need the game.
-
-`dotnet build -c Release` also creates a Thunderstore package in `artifacts/thunderstore/`.
-
-## Releasing a new version
-
-You need a computer with PEAK installed and the project [set up for building](#building). GitHub can't build the mod, because it doesn't have the game's files.
-
-1. Change the code and try it in the game.
-2. Choose the new version number: `0.2.1` for a fix, `0.3.0` for something new. A number can be used only once on Thunderstore.
-3. Set it in `<Version>` in `src/FriendsBar/FriendsBar.csproj`.
-4. Add an entry at the top of `CHANGELOG.md`. It becomes the text of the GitHub release:
-
-   ```
-   ## [0.2.1] - 2027-01-31
-
-   - Fixed the bars being in the wrong corner.
-   ```
-
-5. Run `dotnet test tests/FriendsBar.Tests`, then `dotnet build -c Release`.
-6. Delete the old zip in `package/` and copy the new one there from `artifacts/thunderstore/release/`.
-7. Commit everything and merge it into `main`.
-
-The **Release** workflow then creates the GitHub release with this zip and one for manual installs, and uploads this zip to Thunderstore, using the repository secret `THUNDERSTORE_TOKEN`. Players can only [rebuild the published file](#rebuild-from-the-source) if the zip was built from exactly the code you commit, so build it last. Look at the workflow's result in the [Actions tab](https://github.com/yurtemre7/FriendsBar/actions). If it fails, the log says why, and you can run it again there. A push that keeps the version number publishes no new version.
-
-### Nexus Mods
-
-The workflow can also add each new version to a Nexus Mods page. The page and its first file have to be made by hand. Until the first two of these are set in the repository's [Actions secrets and variables](https://github.com/yurtemre7/FriendsBar/settings/secrets/actions), it skips Nexus Mods:
-
-| Name | Kind | Value |
-| --- | --- | --- |
-| `NEXUSMODS_API_KEY` | Secret | Your personal key from [Nexus Mods' API key page](https://www.nexusmods.com/settings/api-keys) |
-| `NEXUSMODS_FILE_ID` | Variable | The file ID, shown under **Advanced** beside the file in the page's **Files** tab |
-| `NEXUSMODS_MOD_ID` | Variable | The mod ID, shown in the same place. Without it, only the changelog on Nexus Mods is left out |
-
-The zip for Nexus Mods is the one for manual installs from the GitHub release, under another name. It holds `BepInEx/plugins/yurtemre7.FriendsBar.dll`, so players can put it straight into the game folder. The workflow makes it from the zip in `package/`. The page's description and pictures don't change by themselves.
+[Building and releasing](docs/building.md) explains how to build the mod yourself and how new versions come out.
 
 Created from the [PEAK BepInEx template](https://github.com/PEAKModding/BepInExTemplate).
 

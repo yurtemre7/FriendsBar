@@ -6,7 +6,9 @@
 - A passed-out friend's bar now says what helps: how much healing wakes them, whether they may wake up alone, and whether they are turning into a zombie. The last 15 seconds are orange, and the friend with the least time left is at the top of the list. The new setting "What helps" turns off the line below the bar.
 - If you join while a friend is passed out, their countdown says "under 60 s", because PEAK doesn't tell you how much time is really left.
 - Messages now follow the whole rescue: when a friend is about to pass out, where they passed out, who carries them, when they are awake again, and when they turn into a zombie. They have their own colours, and bad news comes with a short sound. The new setting "Alert sound" turns the sound off.
-- With Preview on, a loop of two minutes shows all of this. First a pretend friend needs help, then you do.
+- The list in the top left corner moves down while messages are shown, so they no longer cover each other.
+- The bar of a passed-out friend is no longer faded, so it's easier to read.
+- Preview now has scouts instead of capsules: Mika, Ben and Noa climb, pass out and carry each other. A tour of two minutes shows everything. The keys 1 to 8 on the number pad, or F8 for the next one, each stay with one moment, and 0 goes back to the tour.
 
 ## [0.8.2] - 2027-01-01
 

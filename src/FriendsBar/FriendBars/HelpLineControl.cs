@@ -63,11 +63,11 @@ internal sealed class HelpLineControl
                 : null;
         }
 
-        if (previewFrom is Vector3 place && !data.dead && PretendFriend.YourRescue(Time.time) is { } rescue)
+        if (previewFrom is Vector3 place && !data.dead && PreviewStage.YourRescue is { } rescue)
         {
             return Find(
                 friends.Where(friend => friend is PretendFigure), place,
-                PretendFriend.YourCarrier(Time.time), turning: false) is { } line
+                PreviewStage.YourCarrier, turning: false) is { } line
                 ? (line, $"Preview: you are passed out, {rescue.Text}")
                 : null;
         }

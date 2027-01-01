@@ -9,6 +9,9 @@ namespace FriendsBar.FriendBars;
 /// <summary>Decides which friends get a bar and where it goes. Only reads game state.</summary>
 internal sealed class FriendBarsController : MonoBehaviour
 {
+    // In canvas units a second. Quick, but not a jump.
+    private const float ListSpeed = 400f;
+
     // Leaves room for the game's name tag below the bars.
     private const float OverheadGap = 45f;
 
@@ -22,9 +25,12 @@ internal sealed class FriendBarsController : MonoBehaviour
     private readonly AlertSound alertSound = new();
 
     private readonly List<PretendFigure> pretendFriends =
-        Enumerable.Range(0, PretendFriend.Count).Select(index => new PretendFigure(index)).ToList();
+        Enumerable.Range(0, PretendScene.Friends).Select(index => new PretendFigure(index)).ToList();
 
     private FriendBarsConfig config = null!;
+    private float listMoved;
+    private int previewRun;
+    private bool toldFall;
 
     internal static void Launch(FriendBarsConfig config)
     {
@@ -73,6 +79,10 @@ internal sealed class FriendBarsController : MonoBehaviour
         }
 
         UpdateOwnNumbers(gui.bar);
+        if (config.Preview.Value)
+        {
+            UpdatePreview();
+        }
         FindListed();
         Camera? camera = MainCamera.instance != null ? MainCamera.instance.cam : null;
         TellNews(camera);
@@ -80,6 +90,29 @@ internal sealed class FriendBarsController : MonoBehaviour
         BarPlacement placement = config.Placement.Value;
         UpdateCorner(gui.hudCanvas, camera, BarRules.ShowsCorner(placement));
         UpdateOverhead(gui.hudCanvas, camera, BarRules.ShowsOverhead(placement));
+    }
+
+    private void UpdatePreview()
+    {
+        PreviewStage.ReadKeys(config);
+        if (previewRun != PreviewStage.Run)
+        {
+            previewRun = PreviewStage.Run;
+            toldFall = false;
+            // What changes from one scene to the next isn't news.
+            states.Clear();
+            helpLine.Remove();
+        }
+
+        // Real falls are measured from real scouts, so this one is made up.
+        if (PreviewStage.Scene == PreviewScene.BigFall && !toldFall && PreviewStage.Age >= PretendScene.Happens)
+        {
+            toldFall = true;
+            if (config.FallCallouts.Value)
+            {
+                MessageLog.Add([$"{PretendScene.Name(2)} fell {PretendScene.FallMetres} m"]);
+            }
+        }
     }
 
     private void UpdateOwnNumbers(StaminaBar bar)
@@ -107,9 +140,10 @@ internal sealed class FriendBarsController : MonoBehaviour
                 .OrderBy(character => character.photonView.OwnerActorNr)
                 .Select(character => new RealFriend(character)));
 
-        foreach (PretendFigure friend in pretendFriends)
+        for (int i = 0; i < pretendFriends.Count; i++)
         {
-            if (preview)
+            PretendFigure friend = pretendFriends[i];
+            if (preview && i < PreviewStage.Friends)
             {
                 friend.StandNear(Character.localCharacter);
                 listed.Add(friend);
@@ -182,12 +216,15 @@ internal sealed class FriendBarsController : MonoBehaviour
             corner is ScreenCorner.TopLeft or ScreenCorner.BottomLeft ? 0f : 1f,
             corner is ScreenCorner.BottomLeft or ScreenCorner.BottomRight ? 0f : 1f);
 
+        float room = BarRules.RoomForMessages(corner, MessageLog.Depth((RectTransform)canvas.transform));
+        listMoved = Mathf.MoveTowards(listMoved, room, ListSpeed * Time.unscaledDeltaTime);
+
         for (int row = 0; row < listed.Count; row++)
         {
             FriendBar bar = GetOrCreate(cornerBars, listed[row], canvas);
             (float x, float y) = BarRules.CornerOffset(corner, row, FriendBar.Height * scale);
             bar.Rect.anchorMin = bar.Rect.anchorMax = bar.Rect.pivot = anchor;
-            bar.Rect.anchoredPosition = new Vector2(x, y);
+            bar.Rect.anchoredPosition = new Vector2(x, y - listMoved);
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
             FriendValues values = listed[row].Read();
             bar.Show(

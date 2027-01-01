@@ -27,9 +27,9 @@ public class PretendFriendTests
     }
 
     [Fact]
-    public void First_friend_uses_up_and_regains_stamina_and_extra_stamina()
+    public void Climber_uses_up_and_regains_stamina_and_extra_stamina()
     {
-        List<FriendValues> loop = Loop(0).Take(800).ToList();
+        List<FriendValues> loop = Loop(1).Take(800).ToList();
         Assert.All(loop, values => Assert.Equal(FriendState.Fine, values.State));
         Assert.Contains(loop, values => values.Stamina < 0.05f);
         Assert.Contains(loop, values => values.Stamina > 0.6f);
@@ -38,14 +38,14 @@ public class PretendFriendTests
     }
 
     [Fact]
-    public void Second_friend_goes_through_every_state() =>
+    public void Casualty_goes_through_every_state() =>
         Assert.Equal(
             [FriendState.Fine, FriendState.PassedOut, FriendState.Dead],
-            Loop(1).Select(values => values.State).Distinct().Order());
+            Loop(0).Select(values => values.State).Distinct().Order());
 
     [Fact]
-    public void Second_friend_has_a_countdown_only_while_passed_out() =>
-        Assert.All(Loop(1), values => Assert.Equal(values.State == FriendState.PassedOut, values.Rescue != null));
+    public void Casualty_has_a_countdown_only_while_passed_out() =>
+        Assert.All(Loop(0), values => Assert.Equal(values.State == FriendState.PassedOut, values.Rescue != null));
 
     /// <summary>Everything the messages can say, in the order it happens.</summary>
     [Fact]
@@ -58,16 +58,16 @@ public class PretendFriendTests
             float time = step * 0.1f;
             messages.AddRange(watch.Update(time, Enumerable.Range(0, PretendFriend.Count)
                 .Select(index => (index, PretendFriend.At(index, time, StatusCount), (Whereabouts?)null)))
-                .Select(news => news.Text.Replace("Pretend ", "")));
+                .Select(news => news.Text));
         }
         Assert.Equal(
             [
-                "casualty is about to pass out", "casualty passed out", "climber is carrying casualty",
-                "casualty is awake again", "casualty is about to pass out", "casualty passed out",
-                "casualty is awake again", "casualty is about to pass out", "casualty passed out",
-                "casualty turned into a zombie",
-                "climber is about to pass out", "casualty is about to pass out",
-                "climber passed out", "casualty passed out",
+                "Mika is about to pass out", "Mika passed out", "Ben is carrying Mika",
+                "Mika is awake again", "Mika is about to pass out", "Mika passed out",
+                "Mika is awake again", "Mika is about to pass out", "Mika passed out",
+                "Mika turned into a zombie",
+                "Mika is about to pass out", "Ben is about to pass out",
+                "Mika passed out", "Ben passed out",
             ],
             messages);
     }
@@ -81,9 +81,9 @@ public class PretendFriendTests
     [InlineData(40.05f, "60 s", "heal 5, may wake up alone")]
     [InlineData(57.05f, "zombie in 18 s", "heal 11 to wake")]
     [InlineData(74.95f, "zombie in 1 s", "heal 11 to wake")]
-    public void Second_friends_countdown_says_what_helps(float time, string text, string advice)
+    public void Casualtys_countdown_says_what_helps(float time, string text, string advice)
     {
-        FriendValues values = PretendFriend.At(1, time, StatusCount);
+        FriendValues values = PretendFriend.At(0, time, StatusCount);
         Assert.Equal(text, values.Rescue?.Text);
         Assert.Equal(advice, values.Rescue?.Advice(values.StatusSum));
     }

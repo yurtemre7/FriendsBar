@@ -37,6 +37,7 @@ public static class BarRules
 {
     private const float SideMargin = 30f;
     private const float TopMargin = 30f;
+    private const float MessagesGap = 10f;
 
     // The game's own bar and inventory sit along the bottom edge.
     private const float BottomMargin = 260f;
@@ -151,6 +152,15 @@ public static class BarRules
 
     public static float ExtraOutlineWidth(float extraWidth, float barWidth, bool petrified) =>
         Math.Max(20f, (petrified ? barWidth : extraWidth) + 12f);
+
+    /// <summary>
+    /// How far the list moves down to stay clear of the game's messages, which are in the top left corner too.
+    /// </summary>
+    /// <param name="messagesDepth">From the top of the screen to the end of the last message, or 0.</param>
+    public static float RoomForMessages(ScreenCorner corner, float messagesDepth) =>
+        corner == ScreenCorner.TopLeft && messagesDepth > 0f
+            ? Math.Max(0f, messagesDepth + MessagesGap - TopMargin)
+            : 0f;
 
     /// <summary>Offset of a row from its screen corner, in canvas units.</summary>
     public static (float X, float Y) CornerOffset(ScreenCorner corner, int row, float rowHeight)

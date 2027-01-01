@@ -25,6 +25,7 @@ internal sealed class FriendBarsConfig
     internal ConfigEntry<bool> PingHints { get; }
     internal ConfigEntry<bool> ItemWeight { get; }
     internal ConfigEntry<bool> Preview { get; }
+    internal ConfigEntry<KeyCode> NextSceneKey { get; }
 
     internal FriendBarsConfig(ConfigFile config)
     {
@@ -95,7 +96,11 @@ internal sealed class FriendBarsConfig
             + "stamina bar. A backpack's weight includes what is in it. Also works while the bars are off.");
         Preview = config.Bind(
             Section, "Preview", false,
-            "For trying the mod alone: adds two pretend friends, who stand near you as capsules, and pings "
-            + "around you. In a loop of two minutes, first one of them needs help, then you do. Only you see it.");
+            "For trying the mod alone: adds pretend friends near you, who only you can see. It starts with a "
+            + "tour of two minutes. The keys 1 to 8 on the number pad each show one moment for as long as you "
+            + "like, such as a friend who needs help, and 0 goes back to the tour.");
+        NextSceneKey = config.Bind(
+            Section, "Preview next scene key", KeyCode.F8,
+            "With Preview on, goes to the next scene. Works without a number pad.");
     }
 }
