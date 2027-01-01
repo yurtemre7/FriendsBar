@@ -11,7 +11,9 @@ The friends in these pictures are the pretend ones from the Preview setting.
 - **Only you need the mod.** Your friends can play without it.
 - **Exact numbers.** `64 / 80%  +20%` means that 64% of the whole bar is left, effects limit it to 80%, and there is 20% extra stamina. Each effect shows its own percentage. Your own bar gets the same numbers, which you can turn off.
 - **Find your friends.** The corner list shows how far away each friend is, an arrow towards them, and how far above or below you they are. You can turn this off.
-- **Rescue countdown.** See how many seconds are left to help a passed-out friend, and get a message when someone passes out or dies. You can turn both off.
+- **Rescue countdown.** See how many seconds are left to help a passed-out friend, and how much healing wakes them. You can turn this off.
+- **Messages that follow the rescue.** From `Mika is about to pass out` to `Ben is carrying Mika` and `Mika is awake again`. You can turn them or only their sound off.
+- **Is help coming?** While you're passed out, a line says who is nearest and whether they are getting closer, such as `Ben is getting closer, 21 m`. You can turn this off.
 - **Pings you can't miss.** When a friend pings something out of your view, an arrow at the edge of the screen shows which way to turn. You can turn this off.
 - **Fall callouts.** After a big fall, a message says how far, such as `Mika fell 43 m`. You can turn this off.
 - **Awards after the climb.** The end screen says who had the biggest fall, carried friends the longest, or passed out or died the most. You can turn this off.
@@ -34,4 +36,4 @@ You can check that the mod's file is the published one, and that it was made fro
 
 Start PEAK with the mod once. Then change the settings in your mod manager's config editor, or in `BepInEx/config/yurtemre7.FriendsBar.cfg`. Changes apply the next time you start the game.
 
-You can choose the corner, the size, the key, how far away bars above heads are shown, and whether numbers on friends' bars and your own, distance and direction, the rescue countdown, alerts, fall callouts, awards, ping hints and item weights are shown. Turn on `Preview` to try the bars alone: it adds two pretend friends that only you can see. All settings are listed [on GitHub](https://github.com/yurtemre7/FriendsBar#settings).
+You can choose the corner, the size, the key, how far away bars above heads are shown, and whether numbers on friends' bars and your own, distance and direction, the rescue countdown, what helps, the line while you're passed out, alerts and their sound, fall callouts, awards, ping hints and item weights are shown. Turn on `Preview` to try the bars alone: it adds two pretend friends that only you can see. All settings are listed [on GitHub](https://github.com/yurtemre7/FriendsBar#settings).

@@ -7,10 +7,12 @@
 
   <ItemGroup>
     <!-- Compiled in directly, so the tests run without Unity or the game. -->
+    <Compile Include="../../src/FriendsBar/FriendBars/AlertTone.cs" Link="AlertTone.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/BarRules.cs" Link="BarRules.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/ClimbLog.cs" Link="ClimbLog.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/FailureLimit.cs" Link="FailureLimit.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/FallWatch.cs" Link="FallWatch.cs" />
+    <Compile Include="../../src/FriendsBar/FriendBars/HelpWatch.cs" Link="HelpWatch.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/ItemWeight.cs" Link="ItemWeight.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/PointerShapes.cs" Link="PointerShapes.cs" />
     <Compile Include="../../src/FriendsBar/FriendBars/Whereabouts.cs" Link="Whereabouts.cs" />

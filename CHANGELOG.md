@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.0] - 2027-01-01
+
+- While you're passed out, a line below PEAK's timer says which friend is nearest and whether they are getting closer, such as "Ben is getting closer, 21 m". It also says when someone carries you and whether that stops your time. The new setting "Is help coming" turns this off.
+- A passed-out friend's bar now says what helps: how much healing wakes them, whether they may wake up alone, and whether they are turning into a zombie. The last 15 seconds are orange, and the friend with the least time left is at the top of the list. The new setting "What helps" turns off the line below the bar.
+- If you join while a friend is passed out, their countdown says "under 60 s", because PEAK doesn't tell you how much time is really left.
+- Messages now follow the whole rescue: when a friend is about to pass out, where they passed out, who carries them, when they are awake again, and when they turn into a zombie. They have their own colours, and bad news comes with a short sound. The new setting "Alert sound" turns the sound off.
+- With Preview on, a loop of two minutes shows all of this. First a pretend friend needs help, then you do.
+
 ## [0.8.2] - 2027-01-01
 
 - Nothing changes in the game. You can now check that the mod's file is the published one and was made from the public source code. "Checking the files" on the GitHub page explains how.

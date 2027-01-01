@@ -56,32 +56,44 @@ internal sealed record RealFriend(Character Character) : IFriend
             afflictions.currentStatuses,
             Shielded: data.isInvincible,
             SafeFromHunger: !afflictions.canGetHungry,
-            Rescue: state == FriendState.PassedOut ? ReadRescue() : null);
+            Rescue: state == FriendState.PassedOut ? ReadRescue() : null,
+            CarriedBy: data.carrier != null && !data.carrier.IsLocal ? data.carrier.characterName : null,
+            CanPassOut: !data.isSkeleton);
     }
 
     /// <summary>
     /// Every player's game runs this timer for every friend. It can't see a friend holding the button to
     /// give up, so they may die sooner.
     /// </summary>
-    private Rescue ReadRescue() =>
-        Rescue.From(
+    private Rescue ReadRescue()
+    {
+        bool mayWakeAlone = Character.HasMeaningfulTempStatuses();
+        return Rescue.From(
             Character.data.deathTimer,
-            nobodyLeftToHelp: !Character.HasMeaningfulTempStatuses() && Character.NobodyIsAlive(),
+            nobodyLeftToHelp: !mayWakeAlone && Character.NobodyIsAlive(),
             carried: Character.data.carrier != null,
-            turning: Character.refs.afflictions.willZombify);
+            turning: Character.refs.afflictions.willZombify,
+            // Only set when the friend passes out while we're in the lobby. The timer isn't sent to people
+            // who join later, so it starts from the beginning for them.
+            atMost: Character.data.lastPassedOut <= 0f,
+            mayWakeAlone);
+    }
 }
 
 /// <summary>A plain capsule standing near you, visible only on this screen, with made-up values.</summary>
 internal sealed class PretendFigure : IFriend
 {
     // Far enough to have been left behind, for example after the plane crash.
-    private const float MaxDistance = 40f;
+    private const float MaxDistance = 30f;
 
     private readonly int index;
     private GameObject? body;
-    private Vector3 ground;
+    private Vector3 ahead;
 
     internal PretendFigure(int index) => this.index = index;
+
+    /// <summary>Where the player was when the figure appeared. Its places are measured from here.</summary>
+    internal Vector3 Origin { get; private set; }
 
     public Vector3 Position => body!.transform.position;
 
@@ -95,11 +107,10 @@ internal sealed class PretendFigure : IFriend
     /// <summary>Puts the figure in front of the player, unless it's already nearby.</summary>
     internal void StandNear(Character player)
     {
-        if (body == null || Vector3.Distance(ground, player.Center) >= MaxDistance)
+        if (body == null || Vector3.Distance(Origin, player.Center) >= MaxDistance)
         {
-            Vector3 forward = Vector3.ProjectOnPlane(player.data.lookDirection, Vector3.up).normalized;
-            Vector3 right = Vector3.Cross(Vector3.up, forward);
-            ground = player.Center + forward * (5f + index * 4f) + right * (index == 0 ? -1.5f : 2f);
+            Origin = player.Center;
+            ahead = Vector3.ProjectOnPlane(player.data.lookDirection, Vector3.up).normalized;
         }
 
         if (body == null)
@@ -113,7 +124,9 @@ internal sealed class PretendFigure : IFriend
             body.transform.localScale = new Vector3(0.6f, 0.9f, 0.6f);
         }
 
-        body.transform.position = ground + Vector3.up * PretendFriend.ClimbedHeight(index, Time.time);
+        (float forward, float right, float up) = PretendFriend.Place(index, Time.time);
+        body.transform.position =
+            Origin + ahead * forward + Vector3.Cross(Vector3.up, ahead) * right + Vector3.up * up;
     }
 
     internal void Remove()

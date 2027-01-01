@@ -56,12 +56,20 @@ public class WhereaboutsTests
     [Fact]
     public void Only_the_pretend_climber_climbs_and_far_enough_to_show_height()
     {
-        List<float> heights = Enumerable.Range(0, 600)
-            .Select(step => PretendFriend.ClimbedHeight(0, step * 0.1f)).ToList();
-        Assert.InRange(heights.Min(), 0f, 0.2f);
+        List<float> heights = Enumerable.Range(0, 1210)
+            .Select(step => PretendFriend.Place(0, step * 0.1f).Up).ToList();
+        Assert.Equal(0f, heights.Min());
         Assert.InRange(heights.Max(), 11.8f, 12f);
-        Assert.Equal(0f, PretendFriend.ClimbedHeight(1, 7f));
+        Assert.Equal(0f, PretendFriend.Place(1, 7f).Up);
     }
+
+    [Theory]
+    [InlineData(0f, -25f, 0f, ", 40 m below you")]
+    [InlineData(0f, 20f, 5f, ", 32 m above you")]
+    [InlineData(0f, -5f, 20f, ", 33 m away")]
+    [InlineData(0f, 0f, 2f, "")]
+    public void Says_where_a_friend_is(float right, float up, float forward, string end) =>
+        Assert.Equal(end, Whereabouts.From(right, up, forward, 1.6f).Description);
 
     [Theory]
     [InlineData(PointerShape.Arrow)]

@@ -16,7 +16,10 @@ internal sealed class FriendBarsConfig
     internal ConfigEntry<bool> OwnBarNumbers { get; }
     internal ConfigEntry<bool> DistanceAndDirection { get; }
     internal ConfigEntry<bool> RescueCountdown { get; }
+    internal ConfigEntry<bool> RescueAdvice { get; }
+    internal ConfigEntry<bool> HelpLine { get; }
     internal ConfigEntry<bool> Alerts { get; }
+    internal ConfigEntry<bool> AlertSound { get; }
     internal ConfigEntry<bool> FallCallouts { get; }
     internal ConfigEntry<bool> ClimbAwards { get; }
     internal ConfigEntry<bool> PingHints { get; }
@@ -59,10 +62,21 @@ internal sealed class FriendBarsConfig
             Section, "Rescue countdown", true,
             "Show how many seconds are left to help a passed-out friend. It takes the place of their "
             + "stamina percentage.");
+        RescueAdvice = config.Bind(
+            Section, "What helps", true,
+            "Show below a passed-out friend's bar how much healing wakes them, and whether they may wake up "
+            + "without help.");
+        HelpLine = config.Bind(
+            Section, "Is help coming", true,
+            "While you're passed out, show below the game's timer which friend is nearest and whether they "
+            + "are getting closer. Also works while the bars are off.");
         Alerts = config.Bind(
             Section, "Alerts", true,
-            "Show a message when a friend passes out or dies, where the game tells you who joined or left. "
-            + "Also works while the bars are off.");
+            "Show a message when a friend is about to pass out, passes out, is carried, wakes up or dies, "
+            + "where the game tells you who joined or left. Also works while the bars are off.");
+        AlertSound = config.Bind(
+            Section, "Alert sound", true,
+            "Play a short sound with the alerts that are bad news.");
         FallCallouts = config.Bind(
             Section, "Fall callouts", true,
             "Show a message when you or a friend falls 15 metres or more, such as \"Mika fell 43 m\". Also "
@@ -81,7 +95,7 @@ internal sealed class FriendBarsConfig
             + "stamina bar. A backpack's weight includes what is in it. Also works while the bars are off.");
         Preview = config.Bind(
             Section, "Preview", false,
-            "For trying the bars alone: adds two pretend friends, who stand near you "
-            + "as capsules, and pings around you. Only you see them.");
+            "For trying the mod alone: adds two pretend friends, who stand near you as capsules, and pings "
+            + "around you. In a loop of two minutes, first one of them needs help, then you do. Only you see it.");
     }
 }

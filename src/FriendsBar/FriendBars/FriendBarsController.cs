@@ -18,6 +18,8 @@ internal sealed class FriendBarsController : MonoBehaviour
     private readonly StateWatch<IFriend> states = new();
     private readonly FailureLimit failures = new();
     private readonly OwnBarNumbers ownNumbers = new();
+    private readonly HelpLineControl helpLine = new();
+    private readonly AlertSound alertSound = new();
 
     private readonly List<PretendFigure> pretendFriends =
         Enumerable.Range(0, PretendFriend.Count).Select(index => new PretendFigure(index)).ToList();
@@ -72,9 +74,10 @@ internal sealed class FriendBarsController : MonoBehaviour
 
         UpdateOwnNumbers(gui.bar);
         FindListed();
-        TellNews();
-        BarPlacement placement = config.Placement.Value;
         Camera? camera = MainCamera.instance != null ? MainCamera.instance.cam : null;
+        TellNews(camera);
+        UpdateHelpLine(gui);
+        BarPlacement placement = config.Placement.Value;
         UpdateCorner(gui.hudCanvas, camera, BarRules.ShowsCorner(placement));
         UpdateOverhead(gui.hudCanvas, camera, BarRules.ShowsOverhead(placement));
     }
@@ -116,18 +119,45 @@ internal sealed class FriendBarsController : MonoBehaviour
                 friend.Remove();
             }
         }
+
+        // Keeps the order of everyone who isn't passed out.
+        List<IFriend> ranked = listed.OrderBy(friend => Rescue.Rank(friend.Read().Rescue)).ToList();
+        listed.Clear();
+        listed.AddRange(ranked);
     }
 
-    private void TellNews()
+    private void TellNews(Camera? camera)
     {
-        List<string> news = states.Update(listed.Select(friend =>
+        // "40 m below you" is only true while you watch from your own body. It follows the same setting as
+        // the distances in the list, because finding each other may be meant to stay a challenge.
+        bool placed = config.DistanceAndDirection.Value && camera != null && Character.localCharacter.IsObserved;
+        List<News> news = states.Update(Time.time, listed.Select(friend =>
         {
             FriendValues values = friend.Read();
-            return (friend, values.Name, values.State);
+            return (friend, values, placed ? Locate(friend, camera!) : (Whereabouts?)null);
         }));
-        if (config.Alerts.Value)
+        if (!config.Alerts.Value)
         {
-            MessageLog.Add(news);
+            return;
+        }
+
+        MessageLog.Add(news);
+        if (config.AlertSound.Value && news.Any(item => !item.Good))
+        {
+            alertSound.Play();
+        }
+    }
+
+    private void UpdateHelpLine(GUIManager gui)
+    {
+        if (config.HelpLine.Value)
+        {
+            // You're always the one being watched while passed out, so the list has everyone else.
+            helpLine.Update(gui, listed, config.Preview.Value ? pretendFriends[0].Origin : null);
+        }
+        else
+        {
+            helpLine.Remove();
         }
     }
 
@@ -160,7 +190,9 @@ internal sealed class FriendBarsController : MonoBehaviour
             bar.Rect.anchoredPosition = new Vector2(x, y);
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
             FriendValues values = listed[row].Read();
-            bar.Show(values, showName: true, config.Percentages.Value, config.RescueCountdown.Value);
+            bar.Show(
+                values, showName: true, config.Percentages.Value, config.RescueCountdown.Value,
+                config.RescueAdvice.Value);
 
             bool located = config.DistanceAndDirection.Value && camera != null && values.State != FriendState.Dead;
             bar.ShowWhereabouts(
@@ -226,7 +258,7 @@ internal sealed class FriendBarsController : MonoBehaviour
             bar.Rect.localScale = new Vector3(scale, scale, 1f);
             bar.Show(
                 values, showName: !friend.HasVisibleNameTag, config.Percentages.Value,
-                config.RescueCountdown.Value);
+                config.RescueCountdown.Value, config.RescueAdvice.Value);
         }
     }
 
@@ -273,6 +305,7 @@ internal sealed class FriendBarsController : MonoBehaviour
         Clear(cornerBars);
         Clear(overheadBars);
         ownNumbers.Remove();
+        helpLine.Remove();
         pretendFriends.ForEach(friend => friend.Remove());
     }
 

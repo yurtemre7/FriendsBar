@@ -24,7 +24,9 @@ Your friends don't need the mod, because PEAK already sends these values to ever
 
 The corner list also shows where each friend is: how far away, in which direction, and how far above or below you.
 
-When a friend passes out, their bar counts down the seconds left to help them. A message also tells you when a friend passes out or dies.
+When a friend passes out, their bar counts down the seconds left to help them and says how much healing wakes them. Messages follow the whole rescue, from `Mika is about to pass out` to `Mika is awake again`.
+
+When you pass out yourself, a line says which friend is nearest and whether they are getting closer.
 
 When someone falls 15 metres or more, a message says how far, such as `Mika fell 43 m`. After the climb, a note on the end screen gives everyone an award.
 
@@ -101,7 +103,21 @@ Numbers such as `64 / 80%  +20%` mean that 64% of the whole bar is left, effects
 
 The arrow beside a bar points towards that friend. Up means straight ahead of the camera, and down means behind you. Two stacked signs instead of an arrow mean the friend is almost directly above or below. The larger number is the distance, and the smaller one, shown from 5 metres, is how much higher or lower they are. Dead friends have no arrow.
 
-Beside a passed-out friend's name is the number of seconds until they die. `43 s (carried)` means that someone is carrying them, which stops the countdown. It gets shorter when nobody is left to help. A friend can also give up sooner, and if you join while they are passed out, the number is too high.
+Beside a passed-out friend's name is the number of seconds until they die. `43 s (carried)` means that someone is carrying them, which stops the countdown. `zombie in 20 s` means that they have so many spores that they become a zombie, and carrying them doesn't stop that. The number is orange for the last 15 seconds, and whoever has the least time left is at the top of the list. It gets shorter when nobody is left to help. A friend can also give up sooner. If you join while they are passed out, it says `under 60 s`, because PEAK doesn't tell you how much time is really left.
+
+The line below the bar says what helps. A friend wakes up once their effects no longer fill the whole bar, so `heal 20 to wake` means that any effects have to go down by 20% of the bar. `may wake up alone` means that enough of them can go away without help, such as poison, heat or drowsiness.
+
+While you're passed out, the line below PEAK's timer says one of these:
+
+| Line | Meaning |
+| --- | --- |
+| `Ben is nearest, 41 m` | Nobody is clearly heading your way |
+| `Ben is getting closer, 21 m` | Ben came at least 3 metres closer within 5 seconds. It stays until Ben moves 5 metres away again or gets no closer for 8 seconds |
+| `Ben is beside you` | Ben is within about 4 metres |
+| `Ben is carrying you` | The smaller text below says whether your time is paused |
+| `Nobody is awake to help` | Everyone else has passed out or died, which usually makes your time run six times as fast |
+
+The mod sees only where friends are, not what they plan, so a friend who just walks past can be "getting closer" for a moment. Distances are in a straight line.
 
 The game's own bar shows the same numbers for you, or for the friend you're spectating.
 
@@ -130,12 +146,15 @@ Start PEAK with the mod once, close it, then open `BepInEx/config/yurtemre7.Frie
 | Numbers on your own bar | true | Shows the numbers on the game's own stamina bar, even while friends' bars are off |
 | Distance and direction | true | Shows the distance, arrow and height in the corner list |
 | Rescue countdown | true | Shows the seconds left to help a passed-out friend, in place of their stamina percentage |
-| Alerts | true | Shows a message when a friend passes out or dies, even while the bars are off |
+| What helps | true | Shows below a passed-out friend's bar how much healing wakes them, and whether they may wake up alone |
+| Is help coming | true | Shows who is nearest and whether they are getting closer while you're passed out, even while the bars are off |
+| Alerts | true | Shows a message when a friend is about to pass out, passes out, is carried, wakes up or dies, even while the bars are off |
+| Alert sound | true | Plays a short sound with the alerts that are bad news |
 | Fall callouts | true | Shows a message when you or a friend falls 15 metres or more, even while the bars are off |
 | Awards after the climb | true | Shows everyone's award on the end screen, even while the bars are off |
 | Ping hints | true | Points to friends' pings that are out of your view, even while the bars are off |
 | Item weight | true | Shows how much an item weighs when you look at it, even while the bars are off |
-| Preview | false | Adds two pretend friends, who stand near you as capsules, and pings on surfaces around you. Only you can see them |
+| Preview | false | Adds two pretend friends, who stand near you as capsules, and pings on surfaces around you. In a loop of two minutes, first one of them needs help, then you do. Only you can see it, and you aren't really passed out |
 
 ## Updating
 
